@@ -15,6 +15,8 @@ static_function bool IsClientSideDisconnect(ENetworkDisconnectionReason reason)
 	switch (reason)
 	{
 		case NETWORK_DISCONNECT_DISCONNECT_BY_USER:
+		// The netchan closes the connection with this when either side sends more than its limits allow.
+		case NETWORK_DISCONNECT_OVERFLOW:
 		case NETWORK_DISCONNECT_LOST:
 		case NETWORK_DISCONNECT_STEAM_DROPPED:
 		case NETWORK_DISCONNECT_TIMEDOUT:

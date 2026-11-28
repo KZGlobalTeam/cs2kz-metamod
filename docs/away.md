@@ -20,6 +20,7 @@ This away state stays until one of the following happens:
 
 When the state is let go, the plugin runs the normal leave and frees the slot.
 Kicks and bans never stay.
+A connection that overflowed counts as a drop, because CS2 closes it when either side sends more than the network limits allow (for example a large paste of `setinfo` lines).
 
 A player who reconnects from the same address before the engine noticed the drop gets the old connection kicked, which counts as reconnecting.
 
