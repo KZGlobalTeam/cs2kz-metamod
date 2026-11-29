@@ -860,7 +860,7 @@ void KZGlobalService::WS::InitiateHandshake()
 	}
 
 	KZGlobalService::WS::handshakeMapName = currentMapName.c_str();
-	KZ::api::messages::handshake::Hello hello(g_KZPlugin.GetMD5(), currentMapName.c_str());
+	KZ::api::messages::handshake::Hello hello(g_KZPlugin.GetMD5(), currentMapName.c_str(), /* FIXME */ 42);
 
 	for (Player *player : g_pPlayerManager->GetAllSlots())
 	{
