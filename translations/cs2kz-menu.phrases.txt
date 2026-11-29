@@ -2052,6 +2052,20 @@
 		"ru"		"{grey}Импортировано {default}{count}{grey} настроек."
 		"nl"		"{grey}{default}{count}{grey} voorkeuren geïmporteerd."
 	}
+	"Prefs - Export Lines Note"
+	{
+		"en"		"Each line holds one menu page. Leave out a line or a key=value pair to skip it.\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+	}
+	"Prefs - Unknown Section"
+	{
+		"#format"	"name:s"
+		"en"		"{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+	}
+	"Prefs - Section List"
+	{
+		"#format"	"names:s"
+		"en"		"Preference pages: {names}"
+	}
 	"Menu - Unavailable"
 	{
 		"en"		"{grey}The options menu is currently unavailable."

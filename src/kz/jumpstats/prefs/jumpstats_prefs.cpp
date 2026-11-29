@@ -120,7 +120,7 @@ static_function void ResetFields(KZPlayer *player, i64)
 void KZJumpstatsService::RegisterMenu()
 {
 	KZOptNode *cat = KZ::menu::AddCategory("Menu - Jumpstats");
-	KZOptNode *general = KZ::menu::AddSub(cat, "Menu - General");
+	KZOptNode *general = KZ::menu::AddSub(cat, "Menu - General", "jumpstats");
 	KZ::menu::AddToggle(general, "Menu - JS Reporting", "jsReporting", true);
 	KZ::menu::AddChoice(general, "Menu - JS Report Type", GetReportTypeChoices, GetCurrentReportType, PickReportType);
 	KZ::menu::SetItemPref(general, "jsReportType", KZOptStorage::Int, JSReportType_Hud);
@@ -145,7 +145,7 @@ void KZJumpstatsService::RegisterMenu()
 	}
 
 	// Shared by the chat report and the HUD panel.
-	fieldsNode = KZ::menu::AddSub(cat, "Menu - JS Fields");
+	fieldsNode = KZ::menu::AddSub(cat, "Menu - JS Fields", "jumpstatsFields");
 	KZ::menu::AddOrder(fieldsNode, "Menu - JS Field Order", GetFieldOrderChoices, MoveField);
 	KZ::menu::SetItemPref(fieldsNode, "jsFieldOrder", KZOptStorage::Str, 0, JS_DEFAULT_FIELD_ORDER);
 	KZ::menu::SetItemSubtext(fieldsNode, "Menu - JS Field Order Sub");

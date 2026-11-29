@@ -81,6 +81,9 @@ struct KZOptItem
 struct KZOptNode
 {
 	const char *phraseKey {};
+	// The page's line in an export (setinfo kzp_<prefName>).
+	// Required on a page with preferences.
+	const char *prefName {};
 	std::vector<KZOptItem> items;
 	std::vector<KZOptNode *> subs; // heap nodes: pointers stay valid as the registry grows
 };
@@ -89,8 +92,9 @@ namespace KZ::menu
 {
 	// Call from a service's Init.
 	// Returns heap nodes with stable addresses.
-	KZOptNode *AddCategory(const char *phraseKey);
-	KZOptNode *AddSub(KZOptNode *parent, const char *phraseKey);
+	// prefName can be left out on a page that only holds subcategories or buttons.
+	KZOptNode *AddCategory(const char *phraseKey, const char *prefName = nullptr);
+	KZOptNode *AddSub(KZOptNode *parent, const char *phraseKey, const char *prefName = nullptr);
 
 	void AddToggle(KZOptNode *node, const char *phraseKey, const char *prefKey, bool def, i64 tag = 0);
 	// A toggle whose state and flip run through callbacks instead of a raw preference.

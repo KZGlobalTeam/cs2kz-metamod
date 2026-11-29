@@ -3,14 +3,17 @@
 
 #include "tier0/tier0_strtools.h"
 
+#include <algorithm>
 #include <cmath>
+#include <string>
 
 #include "tier0/memdbgon.h"
 
 static_global std::vector<KZ::prefs::Entry> registry;
+static_global std::vector<KZ::prefs::Section> sections;
 static_global bool registryBuilt = false;
 
-static_function void AddEntry(const char *key, const KZOptItem &item, bool isY)
+static_function void AddEntry(const char *key, const KZOptItem &item, bool isY, i32 section)
 {
 	if (!key || item.storage == KZOptStorage::None)
 	{
@@ -18,12 +21,30 @@ static_function void AddEntry(const char *key, const KZOptItem &item, bool isY)
 	}
 	for (const KZ::prefs::Entry &entry : registry)
 	{
-		if (V_strcmp(entry.key, key) == 0)
+		if (KZ_STREQ(entry.key, key))
 		{
 			return;
 		}
 	}
-	registry.push_back({key, item.storage, &item, isY});
+	if (section >= 0)
+	{
+		sections[section].entries.push_back((i32)registry.size());
+	}
+	registry.push_back({key, item.storage, &item, isY, section});
+}
+
+// Two pages with the same name share one line.
+static_function i32 FindOrAddSection(const char *name)
+{
+	for (i32 i = 0; i < (i32)sections.size(); i++)
+	{
+		if (KZ_STREQ(sections[i].name, name))
+		{
+			return i;
+		}
+	}
+	sections.push_back({name, {}});
+	return (i32)sections.size() - 1;
 }
 
 static_function void CollectNode(KZOptNode *node)
@@ -32,10 +53,16 @@ static_function void CollectNode(KZOptNode *node)
 	{
 		return;
 	}
+	const i32 section = node->prefName ? FindOrAddSection(node->prefName) : -1;
+	const size_t count = registry.size();
 	for (const KZOptItem &item : node->items)
 	{
-		AddEntry(item.prefKey, item, false);
-		AddEntry(item.yKey, item, true);
+		AddEntry(item.prefKey, item, false, section);
+		AddEntry(item.yKey, item, true, section);
+	}
+	if (section < 0 && registry.size() > count)
+	{
+		KZ_LOG_WARN(LogChannel::Option, "Menu page %s has preferences but no prefName and is left out of exports\n", node->phraseKey);
 	}
 	for (KZOptNode *sub : node->subs)
 	{
@@ -43,24 +70,44 @@ static_function void CollectNode(KZOptNode *node)
 	}
 }
 
-const std::vector<KZ::prefs::Entry> &KZ::prefs::GetRegistry()
+static_function void BuildRegistry()
 {
-	if (!registryBuilt)
+	if (registryBuilt)
 	{
-		registryBuilt = true;
-		for (KZOptNode *category : KZ::menu::GetTree())
+		return;
+	}
+	registryBuilt = true;
+	for (KZOptNode *category : KZ::menu::GetTree())
+	{
+		CollectNode(category);
+	}
+	// The import reads kzp_<name> as a single preference if a key has that name.
+	for (const KZ::prefs::Section &section : sections)
+	{
+		if (KZ::prefs::FindEntry(section.name))
 		{
-			CollectNode(category);
+			KZ_LOG_WARN(LogChannel::Option, "Menu page name %s is also a preference key\n", section.name);
 		}
 	}
+}
+
+const std::vector<KZ::prefs::Entry> &KZ::prefs::GetRegistry()
+{
+	BuildRegistry();
 	return registry;
+}
+
+const std::vector<KZ::prefs::Section> &KZ::prefs::GetSections()
+{
+	BuildRegistry();
+	return sections;
 }
 
 const KZ::prefs::Entry *KZ::prefs::FindEntry(const char *key)
 {
 	for (const KZ::prefs::Entry &entry : KZ::prefs::GetRegistry())
 	{
-		if (V_strcmp(entry.key, key) == 0)
+		if (KZ_STREQ(entry.key, key))
 		{
 			return &entry;
 		}
@@ -68,7 +115,7 @@ const KZ::prefs::Entry *KZ::prefs::FindEntry(const char *key)
 	return NULL;
 }
 
-// The value the preference reads as while the player has never set it (the same console token ReadValue writes).
+// The value the preference reads as while the player has never set it (written the same way as ReadValue).
 // Exporting these lets a pasted block replace a recipient's whole set instead of only the keys the sender happened to touch.
 static_function bool ReadDefaultValue(const KZ::prefs::Entry &entry, char *out, i32 outLen)
 {
@@ -90,7 +137,7 @@ static_function bool ReadDefaultValue(const KZ::prefs::Entry &entry, char *out, 
 			V_snprintf(out, outLen, "%i", entry.isY ? item->iydef : item->idef);
 			return true;
 		case KZOptItemType::Vector:
-			V_snprintf(out, outLen, "\"%f %f %f\"", (f32)item->idef, (f32)item->iydef, (f32)item->izdef);
+			V_snprintf(out, outLen, "%i,%i,%i", item->idef, item->iydef, item->izdef);
 			return true;
 		case KZOptItemType::Size:
 			if (item->storage == KZOptStorage::Int)
@@ -117,12 +164,12 @@ static_function bool ReadDefaultValue(const KZ::prefs::Entry &entry, char *out, 
 			V_snprintf(out, outLen, "%i", item->idef);
 			return true;
 		case KZOptStorage::Str:
-			// An empty value cannot travel because setinfo with one is how a player clears the convar.
+			// An empty value cannot travel because the import skips empty values.
 			if (!item->sdef || !item->sdef[0])
 			{
 				return false;
 			}
-			V_snprintf(out, outLen, "\"%s\"", item->sdef);
+			V_snprintf(out, outLen, "%s", item->sdef);
 			return true;
 		default:
 			return false;
@@ -150,14 +197,17 @@ bool KZ::prefs::ReadValue(KZPlayer *player, const KZ::prefs::Entry &entry, char 
 		case KZOptStorage::Str:
 		{
 			const char *value = opts->GetPreferenceStr(entry.key);
-			V_snprintf(out, outLen, "\"%s\"", value ? value : "");
+			if (!value || !value[0])
+			{
+				return false;
+			}
+			V_snprintf(out, outLen, "%s", value);
 			return true;
 		}
 		case KZOptStorage::Vector:
 		{
-			// The layout the engine uses for vector convars.
 			const Vector value = opts->GetPreferenceVector(entry.key);
-			V_snprintf(out, outLen, "\"%f %f %f\"", value.x, value.y, value.z);
+			V_snprintf(out, outLen, "%g,%g,%g", value.x, value.y, value.z);
 			return true;
 		}
 		default:
@@ -248,8 +298,11 @@ bool KZ::prefs::ApplyValue(KZPlayer *player, const KZ::prefs::Entry &entry, cons
 			return true;
 		case KZOptStorage::Vector:
 		{
+			// The export separates the components with commas and the parser wants spaces.
+			std::string text = value;
+			std::replace(text.begin(), text.end(), ',', ' ');
 			Vector parsed;
-			if (!V_StringToValue<Vector>(value, parsed) || !parsed.IsValid())
+			if (!V_StringToValue<Vector>(text.c_str(), parsed) || !parsed.IsValid())
 			{
 				return false;
 			}
