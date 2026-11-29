@@ -23,8 +23,12 @@ namespace KZ::api::messages
 			std::string_view checksum;
 			std::string_view currentMapName;
 			std::unordered_map<u64, PlayerInfo> players;
+			u8 maxPlayers;
 
-			Hello(std::string_view checksum, std::string_view currentMapName) : checksum(checksum), currentMapName(currentMapName) {}
+			Hello(std::string_view checksum, std::string_view currentMapName, u8 maxPlayers)
+				: checksum(checksum), currentMapName(currentMapName), maxPlayers(maxPlayers)
+			{
+			}
 
 			void AddPlayer(u64 id, std::string_view name)
 			{
