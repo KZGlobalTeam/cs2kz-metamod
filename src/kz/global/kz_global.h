@@ -54,13 +54,16 @@ public:
 	};
 
 private:
+	static std::chrono::seconds GetDefaultResponseTimeout();
+
 	class MessageCallbackInternal
 	{
 	public:
 		using CancelReason = MessageCallbackCancelReason;
 
-		std::chrono::time_point<std::chrono::system_clock> sentAt;
-		std::chrono::seconds expiresAfter = std::chrono::seconds(5);
+		const char *requestEvent = "";
+		std::chrono::time_point<std::chrono::steady_clock> sentAt;
+		std::chrono::seconds expiresAfter = GetDefaultResponseTimeout();
 
 		virtual void OnResponse(u32 messageID, const Json &payload) = 0;
 
@@ -88,7 +91,9 @@ private:
 				break;
 			}
 
-			KZ_LOG_INFO(LogChannel::Global, "Cancelled WebSocket message (id=%i, %s)\n", messageID, reasonStr);
+			const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - sentAt);
+			KZ_LOG_INFO(LogChannel::Global, "Cancelled WebSocket message (id=%u, event=%s, %s, elapsed_ms=%lld)\n", messageID, requestEvent,
+						reasonStr, static_cast<long long>(elapsed.count()));
 		}
 	};
 
@@ -362,7 +367,8 @@ private:
 				return false;
 			}
 
-			erasedCallback->sentAt = std::chrono::system_clock::now();
+			erasedCallback->requestEvent = messageType;
+			erasedCallback->sentAt = std::chrono::steady_clock::now();
 
 			{
 				std::lock_guard _guard(messageCallbacks.mutex);
@@ -408,15 +414,20 @@ private:
 			}
 
 			std::string encodedPayload = messagePayload.ToString();
-			socket->send(encodedPayload);
-
-			// clang-format off
-			KZ_LOG_DEBUG(LogChannel::Global, "Sent WebSocket message. (id=%i, type=%s)\n"
+			if (!socket->send(encodedPayload).success)
+			{
+				KZ_LOG_WARN(LogChannel::Global, "WebSocket send failed (id=%u, event=%s)\n", messageID, messageType);
+			}
+			else
+			{
+				// clang-format off
+				KZ_LOG_DEBUG(LogChannel::Global, "Sent WebSocket message. (id=%i, type=%s)\n"
 					"------------------------------------\n"
 					"%s\n"
 					"------------------------------------\n",
 					messageID, messageType, encodedPayload.c_str());
-			// clang-format on
+				// clang-format on
+			}
 
 			return true;
 		}

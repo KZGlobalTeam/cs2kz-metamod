@@ -137,6 +137,10 @@
 
 	"apiUrl"	"https://api.cs2kz.org"
 	"apiKey"	""
+	// Seconds between client WebSocket pings. A missing pong at the next check closes the connection.
+	"apiPingIntervalSeconds"	"15"
+	// Default time to wait for a Global API response after sending a request.
+	"apiResponseTimeoutSeconds"	"5"
 	// Where global replays are downloaded from. {id} is replaced with the record ID.
 	"replayDownloadUrl"	"https://replays.cs2kz.org/{id}"
 
