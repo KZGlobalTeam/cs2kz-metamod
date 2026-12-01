@@ -23,6 +23,9 @@ public:
 	// The language codes the loaded phrase files actually carry with a display name where config.txt names one.
 	// Built on first use.
 	static const std::vector<AvailableLanguage> &GetAvailableLanguages();
+	// The phrase code for a code or a Steam language name (english -> en).
+	// Returns NULL if no loaded phrase file carries it.
+	static const char *ResolveLanguage(const char *language);
 	static void LoadLanguages();
 	static void LoadTranslations();
 	static void Cleanup();

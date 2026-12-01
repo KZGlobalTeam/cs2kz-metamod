@@ -146,6 +146,23 @@ const std::vector<KZLanguageService::AvailableLanguage> &KZLanguageService::GetA
 	return availableLanguages;
 }
 
+const char *KZLanguageService::ResolveLanguage(const char *language)
+{
+	if (!language || !language[0])
+	{
+		return NULL;
+	}
+	const char *code = languagesKV ? languagesKV->GetString(language, language) : language;
+	for (const AvailableLanguage &available : KZLanguageService::GetAvailableLanguages())
+	{
+		if (KZ_STREQI(available.code.c_str(), code))
+		{
+			return available.code.c_str();
+		}
+	}
+	return NULL;
+}
+
 void KZLanguageService::LoadLanguages()
 {
 	char fullPath[1024];
@@ -185,9 +202,10 @@ void KZLanguageService::LoadTranslations()
 
 void KZLanguageService::OnPlayerPreferencesLoaded()
 {
-	const char *language = this->player->optionService->GetPreferenceStr("preferredLanguage");
+	// An unknown code would override the client's own cl_language with the default language.
+	const char *language = KZLanguageService::ResolveLanguage(this->player->optionService->GetPreferenceStr("preferredLanguage"));
 	bool shouldReconnect = !(this->player->checkpointService->GetCheckpointCount() || this->player->timerService->GetTimerRunning());
-	if (language[0])
+	if (language)
 	{
 		KZLanguageService::UpdateLanguage(this->player->GetSteamId64(false), language, LanguageInfo::CacheLevel::CACHE_PREF, shouldReconnect);
 		if (!shouldReconnect)
@@ -300,9 +318,12 @@ SCMD(kz_language, SCFL_PREFERENCE)
 		player->languageService->PrintChat(true, false, "Language Command Usage");
 		return true;
 	}
-	char language[32] {};
-	V_snprintf(language, sizeof(language), "%s", args->Arg(1));
-	V_strlower(language);
+	const char *language = KZLanguageService::ResolveLanguage(args->Arg(1));
+	if (!language)
+	{
+		player->languageService->PrintChat(true, false, "Language Command Usage");
+		return true;
+	}
 	bool shouldReconnect = !(player->checkpointService->GetCheckpointCount() || player->timerService->GetTimerRunning());
 	KZLanguageService::UpdateLanguage(player->GetSteamId64(false), language, KZLanguageService::LanguageInfo::CacheLevel::CACHE_OVERRIDE,
 									  shouldReconnect);
