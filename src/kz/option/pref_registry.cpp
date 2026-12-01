@@ -232,6 +232,26 @@ static_function bool GetValueRange(const KZ::prefs::Entry &entry, f64 &lo, f64 &
 	}
 }
 
+// A stored value with no row would show an empty label in the menu and follow the player through the global API.
+static_function bool IsChoiceId(KZPlayer *player, const KZ::prefs::Entry &entry, int64 value)
+{
+	const KZOptItem *item = entry.item;
+	if (!item || item->type != KZOptItemType::Choice || !item->getChoices)
+	{
+		return true;
+	}
+	std::vector<KZChoice> choices;
+	item->getChoices(player, item->tag, choices);
+	for (const KZChoice &choice : choices)
+	{
+		if (choice.id == value)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 bool KZ::prefs::ApplyValue(KZPlayer *player, const KZ::prefs::Entry &entry, const char *value)
 {
 	// Only a string can be empty.
@@ -256,7 +276,7 @@ bool KZ::prefs::ApplyValue(KZPlayer *player, const KZ::prefs::Entry &entry, cons
 		case KZOptStorage::Int:
 		{
 			int64 parsed = 0;
-			if (!V_StringToValue<int64>(value, parsed))
+			if (!V_StringToValue<int64>(value, parsed) || !IsChoiceId(player, entry, parsed))
 			{
 				return false;
 			}

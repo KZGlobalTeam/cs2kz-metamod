@@ -119,6 +119,7 @@ namespace KZ::menu
 	void SetItemSubtext(KZOptNode *node, const char *phraseKey);
 	void SetItemDivider(KZOptNode *node);
 	// Declares the preference an action toggle or a choice persists to for export and import.
+	// An Int choice must store the id of the picked row because the import only accepts those ids.
 	void SetItemPref(KZOptNode *node, const char *prefKey, KZOptStorage storage, i32 idef = 0, const char *sdef = NULL);
 	// Greys the item out and ignores clicks on it while the named bool preference is off.
 	// Call it twice to require both.
