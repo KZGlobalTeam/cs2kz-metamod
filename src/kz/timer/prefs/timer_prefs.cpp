@@ -64,7 +64,7 @@ static_function void ToggleStopSound(KZPlayer *player, i64)
 
 void KZTimerService::RegisterMenu()
 {
-	KZOptNode *cat = KZ::menu::AddCategory("Menu - Timer Category");
+	KZOptNode *cat = KZ::menu::AddCategory("Menu - Timer Category", "timer");
 	KZ::menu::AddToggle(cat, "Menu - Map Overlay", "mapOverlay", false);
 	KZ::menu::SetItemSubtext(cat, "Menu - Map Overlay Sub");
 	KZ::menu::AddActionToggle(cat, "Menu - Timer Stop Sound", GetStopSoundState, ToggleStopSound);

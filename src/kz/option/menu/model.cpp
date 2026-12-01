@@ -107,18 +107,20 @@ namespace KZ::menu
 		}
 	}
 
-	KZOptNode *AddCategory(const char *phraseKey)
+	KZOptNode *AddCategory(const char *phraseKey, const char *prefName)
 	{
 		KZOptNode *node = new KZOptNode();
 		node->phraseKey = phraseKey;
+		node->prefName = prefName;
 		g_tree.push_back(node);
 		return node;
 	}
 
-	KZOptNode *AddSub(KZOptNode *parent, const char *phraseKey)
+	KZOptNode *AddSub(KZOptNode *parent, const char *phraseKey, const char *prefName)
 	{
 		KZOptNode *node = new KZOptNode();
 		node->phraseKey = phraseKey;
+		node->prefName = prefName;
 		parent->subs.push_back(node);
 		return node;
 	}
