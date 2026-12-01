@@ -38,7 +38,7 @@ namespace KZ::menu
 		item.prefKey = prefKey;
 		item.storage = storage;
 		// Every other item type already fills idef/sdef from its own Add call.
-		if (item.type == KZOptItemType::Choice || (item.type == KZOptItemType::Toggle && item.getCurrent))
+		if (item.type == KZOptItemType::Choice || item.type == KZOptItemType::Order || (item.type == KZOptItemType::Toggle && item.getCurrent))
 		{
 			item.idef = idef;
 			item.sdef = sdef;
