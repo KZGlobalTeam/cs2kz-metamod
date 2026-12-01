@@ -218,9 +218,7 @@ namespace KZ::menu
 		item.prefKey = prefKey;
 		item.lo = lo;
 		item.hi = hi;
-		item.idef = (i32)def.x;
-		item.iydef = (i32)def.y;
-		item.izdef = (i32)def.z;
+		item.vdef = def;
 		item.tag = tag;
 		item.onEdit = onEdit;
 		node->items.push_back(item);
@@ -290,7 +288,7 @@ namespace KZ::menu
 					opts->SetPreferenceFloat(item.yKey, (f32)item.iydef);
 					break;
 				case KZOptItemType::Vector:
-					opts->SetPreferenceVector(item.prefKey, Vector((f32)item.idef, (f32)item.iydef, (f32)item.izdef));
+					opts->SetPreferenceVector(item.prefKey, item.vdef);
 					break;
 				case KZOptItemType::Size:
 					if (item.storage == KZOptStorage::Int)

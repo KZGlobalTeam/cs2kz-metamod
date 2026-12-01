@@ -58,7 +58,7 @@ struct KZOptItem
 	i32 hi {};                       // Size/Position range high
 	i32 idef {};                     // Size/Toggle default; Position x default
 	i32 iydef {};                    // Position y default
-	i32 izdef {};                    // Vector z default
+	Vector vdef {};                  // Vector default
 	Color cdef {255, 255, 255, 255}; // Color default
 	const char *sdef {};             // Font default slug
 	const char *unit {};             // the suffix a Size item shows after the value

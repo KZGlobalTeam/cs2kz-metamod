@@ -90,7 +90,7 @@ static_function bool ReadDefaultValue(const KZ::prefs::Entry &entry, char *out, 
 			V_snprintf(out, outLen, "%i", entry.isY ? item->iydef : item->idef);
 			return true;
 		case KZOptItemType::Vector:
-			V_snprintf(out, outLen, "\"%f %f %f\"", (f32)item->idef, (f32)item->iydef, (f32)item->izdef);
+			V_snprintf(out, outLen, "\"%f %f %f\"", item->vdef.x, item->vdef.y, item->vdef.z);
 			return true;
 		case KZOptItemType::Size:
 			if (item->storage == KZOptStorage::Int)
