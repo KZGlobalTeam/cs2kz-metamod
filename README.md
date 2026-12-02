@@ -11,7 +11,7 @@ Automated translation linter reports for cs2kz-metamod.
 | **Total Languages** | 15 |
 | **Total Phrases** | 1272 |
 | **Phrases Missing Translations** | 1054 |
-| **Total Missing Entries** | 8559 |
+| **Total Missing Entries** | 8556 |
 | **Menu Files** | 11 |
 
 ## Language Coverage (Phrases)
@@ -25,7 +25,7 @@ Automated translation linter reports for cs2kz-metamod.
   it (italian)         [███░░░░░░░░░░░░░░░░░]  17.8% (227/1272)
   ko (koreana)         [██████████░░░░░░░░░░]  51.5% (655/1272)
   lv (latvian)         [█████░░░░░░░░░░░░░░░]  25.9% (329/1272)
-  nl (dutch)           [███████████████████░]  99.8% (1269/1272)
+  nl (dutch)           [████████████████████] 100.0% (1272/1272)
   pl (polish)          [████████░░░░░░░░░░░░]  41.1% (523/1272)
   ru (russian)         [███████████████░░░░░]  78.3% (996/1272)
   sv (swedish)         [██████░░░░░░░░░░░░░░]  30.9% (393/1272)
@@ -81,9 +81,9 @@ Automated translation linter reports for cs2kz-metamod.
 
 ## Last Updated
 
-- **Commit:** [`1b809833`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/1b8098333e53d270b9e5a5123db5cd3c75c0bb53)
-- **Time:** 2026-12-02 07:46:43 UTC
-- **Message:** Reject imported choice values that match no menu row
+- **Commit:** [`8fd92726`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/8fd92726dbaa386dd1e8378cd49d7717a6181f46)
+- **Time:** 2026-12-02 18:02:28 UTC
+- **Message:** Update Dutch translations (#687)
 
 ---
 

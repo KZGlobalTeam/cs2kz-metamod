@@ -8,7 +8,7 @@ SUMMARY
 Total languages: 15
 Total phrases: 1272
 Phrases with missing translations: 1054
-Total missing translation entries: 8559
+Total missing translation entries: 8556
 
 LANGUAGE COVERAGE (Phrases)
 ----------------------------------------------------------------------
@@ -21,7 +21,7 @@ LANGUAGE COVERAGE (Phrases)
   it (italian)         [███░░░░░░░░░░░░░░░░░]  17.8% (227/1272)
   ko (koreana)         [██████████░░░░░░░░░░]  51.5% (655/1272)
   lv (latvian)         [█████░░░░░░░░░░░░░░░]  25.9% (329/1272)
-  nl (dutch)           [███████████████████░]  99.8% (1269/1272)
+  nl (dutch)           [████████████████████] 100.0% (1272/1272)
   pl (polish)          [████████░░░░░░░░░░░░]  41.1% (523/1272)
   ru (russian)         [███████████████░░░░░]  78.3% (996/1272)
   sv (swedish)         [██████░░░░░░░░░░░░░░]  30.9% (393/1272)
@@ -1331,122 +1331,122 @@ translations/cs2kz-menu.phrases.txt
   Line 2045: "Prefs - Imported"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
   Line 2055: "Prefs - Export Lines Note"
-    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
-  Line 2059: "Prefs - Unknown Section"
-    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
-  Line 2064: "Prefs - Section List"
-    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
-  Line 2069: "Menu - Unavailable"
+    Missing (13): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, ua, zho
+  Line 2060: "Prefs - Unknown Section"
+    Missing (13): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, ua, zho
+  Line 2066: "Prefs - Section List"
+    Missing (13): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, ua, zho
+  Line 2072: "Menu - Unavailable"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2078: "Menu - Move Elements"
+  Line 2081: "Menu - Move Elements"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2087: "Menu - Move Elements Sub"
+  Line 2090: "Menu - Move Elements Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2096: "Menu - Move With Mouse"
+  Line 2099: "Menu - Move With Mouse"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2105: "Menu - Screen Aspect"
+  Line 2108: "Menu - Screen Aspect"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2114: "Menu - Screen Aspect Sub"
+  Line 2117: "Menu - Screen Aspect Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2123: "Menu - JS Compact"
+  Line 2126: "Menu - JS Compact"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2132: "Menu - JS Compact Sub"
+  Line 2135: "Menu - JS Compact Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2141: "Menu - JS History"
+  Line 2144: "Menu - JS History"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2150: "Menu - JS History Sub"
+  Line 2153: "Menu - JS History Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2159: "Menu - JS History Below"
+  Line 2162: "Menu - JS History Below"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2168: "Menu - JS History Below Sub"
+  Line 2171: "Menu - JS History Below Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2177: "Menu - JS Duration"
+  Line 2180: "Menu - JS Duration"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2186: "Menu - JS Duration Sub"
+  Line 2189: "Menu - JS Duration Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2195: "Menu - JS Field Block"
+  Line 2198: "Menu - JS Field Block"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2204: "Menu - JS Field Strafes"
+  Line 2207: "Menu - JS Field Strafes"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2213: "Menu - JS Field Sync"
+  Line 2216: "Menu - JS Field Sync"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2222: "Menu - JS Field Pre Max"
+  Line 2225: "Menu - JS Field Pre Max"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2231: "Menu - JS Field Height"
+  Line 2234: "Menu - JS Field Height"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2240: "Menu - JS Field Air Time"
+  Line 2243: "Menu - JS Field Air Time"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2249: "Menu - JS Field Width"
+  Line 2252: "Menu - JS Field Width"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2258: "Menu - JS Field Gain Efficiency"
+  Line 2261: "Menu - JS Field Gain Efficiency"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2267: "Menu - JS Field Air Path"
+  Line 2270: "Menu - JS Field Air Path"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2276: "Menu - JS Field Bad Angles"
+  Line 2279: "Menu - JS Field Bad Angles"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2285: "Menu - JS Field Release"
+  Line 2288: "Menu - JS Field Release"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2294: "Menu - JS Field Offset"
+  Line 2297: "Menu - JS Field Offset"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2303: "Menu - JS Field Edge"
+  Line 2306: "Menu - JS Field Edge"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2312: "Menu - JS Field Deviation"
+  Line 2315: "Menu - JS Field Deviation"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2321: "Menu - JS Field Miss"
+  Line 2324: "Menu - JS Field Miss"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2330: "Menu - JS Fields"
+  Line 2333: "Menu - JS Fields"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2339: "Menu - JS Field Order"
+  Line 2342: "Menu - JS Field Order"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2348: "Menu - JS Field Order Sub"
+  Line 2351: "Menu - JS Field Order Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2357: "Menu - JS Field Extended Sub"
+  Line 2360: "Menu - JS Field Extended Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2366: "Menu - JS Extended Stats Sub"
+  Line 2369: "Menu - JS Extended Stats Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2375: "Menu - Course Info"
+  Line 2378: "Menu - Course Info"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2384: "Menu - W Release"
+  Line 2387: "Menu - W Release"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2393: "Menu - Course Show Map"
+  Line 2396: "Menu - Course Show Map"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2402: "Menu - Course Show Pro"
+  Line 2405: "Menu - Course Show Pro"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2411: "Menu - Course Show Pro Sub"
+  Line 2414: "Menu - Course Show Pro Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2420: "Menu - Course Show Splits"
+  Line 2423: "Menu - Course Show Splits"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2429: "Menu - Course Show Splits Sub"
+  Line 2432: "Menu - Course Show Splits Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2438: "Menu - Color Early"
+  Line 2441: "Menu - Color Early"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2447: "Menu - Color Perfect"
+  Line 2450: "Menu - Color Perfect"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2456: "Menu - Color Late"
+  Line 2459: "Menu - Color Late"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2465: "Menu - Course Show Progress"
+  Line 2468: "Menu - Course Show Progress"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2474: "Menu - Course Show Progress Sub"
+  Line 2477: "Menu - Course Show Progress Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2483: "Menu - Course Show Route"
+  Line 2486: "Menu - Course Show Route"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2489: "Menu - Course Show Route Sub"
+  Line 2492: "Menu - Course Show Route Sub"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2495: "Menu - Course Show Route Label"
+  Line 2498: "Menu - Course Show Route Label"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2501: "Menu - Course Show Records"
+  Line 2504: "Menu - Course Show Records"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2510: "Menu - Course Show Records Sub"
+  Line 2513: "Menu - Course Show Records Sub"
     Missing (9): de, es, fi, it, ko, lv, pl, sv, tr
-  Line 2519: "Menu - Race"
+  Line 2522: "Menu - Race"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2525: "Menu - Race Time Left"
+  Line 2528: "Menu - Race Time Left"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2531: "Menu - Race Time Left Sub"
+  Line 2534: "Menu - Race Time Left Sub"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2537: "Menu - Race PB"
+  Line 2540: "Menu - Race PB"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
-  Line 2543: "Menu - Race PB Sub"
+  Line 2546: "Menu - Race PB Sub"
     Missing (12): chi, de, es, fi, it, ko, lv, pl, ru, sv, tr, zho
 
 translations/cs2kz-paint.phrases.txt
