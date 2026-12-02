@@ -10,7 +10,7 @@
 
 void KZMenuService::RegisterChromePrefs()
 {
-	KZOptNode *cat = KZ::menu::AddCategory("Menu - Menu");
+	KZOptNode *cat = KZ::menu::AddCategory("Menu - Menu", "menu");
 	KZ::menu::AddFont(cat, "Menu - Font", "menuFont", KZ_UI_DEFAULT_FONT);
 	KZ::menu::AddColor(cat, "Menu - Color", "menuColor", KZ_UI_DEFAULT_COLOR);
 	KZ::menu::AddToggle(cat, "Menu - Sounds", "menuSounds", true);

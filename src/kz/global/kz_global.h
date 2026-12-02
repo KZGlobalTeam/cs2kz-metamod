@@ -355,7 +355,12 @@ private:
 			u32 messageID;
 			const char *messageType;
 			Json messagePayload;
-			return SendMessageImpl(messageID, messageType, messagePayload, payload);
+			if (!SendMessageImpl(messageID, messageType, messagePayload, payload))
+			{
+				KZ_LOG_WARN(LogChannel::Global, "WebSocket send failed (id=%u, event=%s)\n", messageID, messageType);
+				return false;
+			}
+			return true;
 		}
 
 		/**
@@ -425,7 +430,6 @@ private:
 			std::string encodedPayload = messagePayload.ToString();
 			if (!socket->send(encodedPayload).success)
 			{
-				KZ_LOG_WARN(LogChannel::Global, "WebSocket send failed (id=%u, event=%s)\n", messageID, messageType);
 				return false;
 			}
 			else

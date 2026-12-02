@@ -331,9 +331,9 @@ void KZMenuService::RenderItems(CCSCustomHudLayout *layout)
 				}
 				case KZOptItemType::Vector:
 				{
-					const Vector v = opts->GetPreferenceVector(it.prefKey, Vector((f32)it.idef, (f32)it.iydef, (f32)it.izdef));
-					char buf[32];
-					V_snprintf(buf, sizeof(buf), "%i, %i, %i", (i32)v.x, (i32)v.y, (i32)v.z);
+					const Vector v = opts->GetPreferenceVector(it.prefKey, it.vdef);
+					char buf[48];
+					V_snprintf(buf, sizeof(buf), "%g, %g, %g", v.x, v.y, v.z);
 					value = buf;
 					break;
 				}
@@ -509,11 +509,11 @@ void KZMenuService::RenderStepPopup(CCSCustomHudLayout *layout)
 		KZ::ui::SetClass(layout, "m_step_z", "hidden", !zstep);
 	}
 	auto *opts = this->player->optionService;
-	char readout[32];
+	char readout[48];
 	if (zstep)
 	{
-		const Vector v = opts->GetPreferenceVector(it->prefKey, Vector((f32)it->idef, (f32)it->iydef, (f32)it->izdef));
-		V_snprintf(readout, sizeof(readout), "%i, %i, %i", (i32)v.x, (i32)v.y, (i32)v.z);
+		const Vector v = opts->GetPreferenceVector(it->prefKey, it->vdef);
+		V_snprintf(readout, sizeof(readout), "%g, %g, %g", v.x, v.y, v.z);
 	}
 	else if (vstep)
 	{
@@ -827,9 +827,10 @@ void KZMenuService::Step(i32 axis, f32 delta)
 	}
 	else if (it->type == KZOptItemType::Vector)
 	{
-		Vector value = opts->GetPreferenceVector(it->prefKey, Vector((f32)it->idef, (f32)it->iydef, (f32)it->izdef));
+		Vector value = opts->GetPreferenceVector(it->prefKey, it->vdef);
 		f32 &component = axis == 2 ? value.z : (axis == 1 ? value.y : value.x);
-		component = (f32)panorama::SnapToStep((i32)component + (i32)delta, it->lo, it->hi);
+		// Not a CSS class value, so it keeps its fraction and skips the class snapping.
+		component = Clamp(component + (f32)delta, (f32)it->lo, (f32)it->hi);
 		opts->SetPreferenceVector(it->prefKey, value);
 	}
 	else if (it->type == KZOptItemType::Size)

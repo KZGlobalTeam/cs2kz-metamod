@@ -6,7 +6,7 @@
 
 void KZCheckpointService::RegisterMenu()
 {
-	KZOptNode *cat = KZ::menu::AddCategory("Menu - Checkpoints");
+	KZOptNode *cat = KZ::menu::AddCategory("Menu - Checkpoints", "checkpoints");
 	KZ::menu::AddToggle(cat, "Menu - Checkpoint Message", "checkpointMessage", true);
 	KZ::menu::AddToggle(cat, "Menu - Checkpoint Sound", "checkpointSound", true);
 	KZ::menu::AddToggle(cat, "Menu - Teleport Sound", "teleportSound", true);

@@ -8,7 +8,6 @@
 #include "kz/anticheat/kz_anticheat.h"
 #include "kz/language/kz_language.h"
 #include "kz/timer/kz_timer.h"
-#include "kz/telemetry/kz_telemetry.h"
 #include "utils/ctimer.h"
 #include "utils/cvarquery.h"
 
@@ -30,6 +29,7 @@ bool KZAnticheatService::ShouldRunDetections() const
 #define KICK_DELAY                      5.0f
 #define MINIMUM_FPS_MAX                 64.0f
 #define MAXIMUM_FPS_MAX                 1000.0f
+#define FPS_MAX_SETTLE_TIME             60.0f
 #define MAXIMUM_M_YAW                   0.3f
 #define SV_CHEATS_MAX_PROPAGATION_DELAY 30.0f
 
@@ -152,9 +152,9 @@ static_function void ValidateQueriedCvar(CPlayerSlot nSlot, cvarquery::Status eS
 		}
 		else if (fabs(fps - player->anticheatService->currentMaxFps) > 0.01f)
 		{
-			// Players shouldn't be able to change fps_max during gameplay and must be using a cheat.
-			// It seems to be somehow possible upon joining a server?
-			if (player->telemetryService->GetTimeInServer() < 60.0f)
+			// The client rejects fps_max changes while connected to a remote server, so a change during gameplay means a cheat.
+			// The value can still settle while the connection is new.
+			if (Plat_FloatTime() - player->anticheatService->clientConnectTime < FPS_MAX_SETTLE_TIME)
 			{
 				player->anticheatService->currentMaxFps = fps;
 			}

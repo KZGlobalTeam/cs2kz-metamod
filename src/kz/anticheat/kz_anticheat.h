@@ -171,6 +171,8 @@ public:
 		recentJumps.clear();
 		recentLandingEvents.clear();
 		lastValidMoveTypeTime = -1.0f;
+		currentMaxFps = 0.0f;
+		clientConnectTime = 0.0;
 		ClearTurnTracking();
 	}
 
@@ -423,6 +425,8 @@ public:
 
 public:
 	f32 currentMaxFps = 0.0f;
+	// When the current client connection fully connected, from Plat_FloatTime().
+	f64 clientConnectTime = 0.0;
 
 	// Infraction stuff
 	static Infraction *GetPendingInfraction(const UUID_t &infractionId);

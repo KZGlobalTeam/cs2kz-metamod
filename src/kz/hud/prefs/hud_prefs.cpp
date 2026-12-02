@@ -13,6 +13,11 @@ static_global constexpr const char *elementPhrase[(i32)MHUDElement::Count] = {
 	// The indicators share one flattened page and these entries only name them.
 	"Menu - Ind Perf", "Menu - Ind CJ", "Menu - Ind JB"};
 
+// The indicators export as hud_indicators.
+static_global constexpr const char *elementPrefName[(i32)MHUDElement::Count] = {
+	"hud_timer", "hud_speed", "hud_prespeed", "hud_keys", "hud_checkpoint", "hud_jumpstats", "hud_course", "hud_release",
+	"hud_race",  NULL,        NULL,           NULL};
+
 // Kept from registration so the reset buttons hand the nodes straight back to the model.
 static_global KZOptNode *generalNode {};
 static_global KZOptNode *gameHudNode {};
@@ -198,7 +203,7 @@ static_function void PickAlign(KZPlayer *player, i64 tag, i64 id)
 // Every row carries the indicator's own label because all three indicators share one page.
 static_function void RegisterIndicators(KZOptNode *hud)
 {
-	KZOptNode *sub = KZ::menu::AddSub(hud, "Menu - Indicators");
+	KZOptNode *sub = KZ::menu::AddSub(hud, "Menu - Indicators", "hud_indicators");
 	// Only the first index points at the shared node so ResetAll resets the page once and not three times.
 	elementNodes[(i32)MHUDElement::Perf] = sub;
 
@@ -249,7 +254,7 @@ void KZHUDService::RegisterMenu()
 {
 	KZOptNode *hud = KZ::menu::AddCategory("Menu - HUD");
 
-	KZOptNode *general = KZ::menu::AddSub(hud, "Menu - General");
+	KZOptNode *general = KZ::menu::AddSub(hud, "Menu - General", "hud_general");
 	generalNode = general;
 	KZ::menu::AddChoice(general, "Menu - Style", GetStyleChoices, GetCurrentStyle, PickStyle);
 	// Both run through callbacks and naming the preference is what makes them transferable.
@@ -270,7 +275,7 @@ void KZHUDService::RegisterMenu()
 	KZ::menu::SetItemDivider(general);
 	KZ::menu::AddButton(general, "Menu - Reset All", ResetAll);
 
-	gameHudNode = KZ::menu::AddSub(hud, "Menu - Game HUD");
+	gameHudNode = KZ::menu::AddSub(hud, "Menu - Game HUD", "hud_game");
 	for (const GameHudPartDef &part : gameHudParts)
 	{
 		KZ::menu::AddToggle(gameHudNode, part.phraseKey, part.prefKey, false);
@@ -286,7 +291,7 @@ void KZHUDService::RegisterMenu()
 			continue; // flattened onto the one Indicators page below
 		}
 		const MHUDElementDef &def = mhudElements[e];
-		KZOptNode *sub = KZ::menu::AddSub(hud, elementPhrase[e]);
+		KZOptNode *sub = KZ::menu::AddSub(hud, elementPhrase[e], elementPrefName[e]);
 		elementNodes[e] = sub;
 
 		// Everything below the Enabled toggle only affects a visible element and greys out with it.

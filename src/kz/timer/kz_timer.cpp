@@ -1752,7 +1752,7 @@ void KZTimerService::Init()
 
 void KZTimerService::ApplyPreferences()
 {
-	if (this->player->optionService->GetPreferenceInt("preferredCompareType", COMPARE_GPB) > COMPARETYPE_COUNT)
+	if (this->player->optionService->GetPreferenceInt("preferredCompareType", COMPARE_GPB) >= COMPARETYPE_COUNT)
 	{
 		this->preferredCompareType = COMPARE_GPB;
 		return;

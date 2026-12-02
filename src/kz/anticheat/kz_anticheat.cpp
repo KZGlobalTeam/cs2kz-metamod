@@ -91,6 +91,10 @@ void KZAnticheatService::OnPlayerFullyConnect()
 	{
 		return;
 	}
+	// fps_max can change while the client is disconnected, and a player who was away keeps this service.
+	// Every connection starts a new baseline.
+	this->currentMaxFps = 0.0f;
+	this->clientConnectTime = Plat_FloatTime();
 	this->InitCvarMonitor();
 }
 

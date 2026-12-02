@@ -58,7 +58,7 @@ struct KZOptItem
 	i32 hi {};                       // Size/Position range high
 	i32 idef {};                     // Size/Toggle default; Position x default
 	i32 iydef {};                    // Position y default
-	i32 izdef {};                    // Vector z default
+	Vector vdef {};                  // Vector default
 	Color cdef {255, 255, 255, 255}; // Color default
 	const char *sdef {};             // Font default slug
 	const char *unit {};             // the suffix a Size item shows after the value
@@ -81,6 +81,9 @@ struct KZOptItem
 struct KZOptNode
 {
 	const char *phraseKey {};
+	// The page's line in an export (setinfo kzp_<prefName>).
+	// Required on a page with preferences.
+	const char *prefName {};
 	std::vector<KZOptItem> items;
 	std::vector<KZOptNode *> subs; // heap nodes: pointers stay valid as the registry grows
 };
@@ -89,8 +92,9 @@ namespace KZ::menu
 {
 	// Call from a service's Init.
 	// Returns heap nodes with stable addresses.
-	KZOptNode *AddCategory(const char *phraseKey);
-	KZOptNode *AddSub(KZOptNode *parent, const char *phraseKey);
+	// prefName can be left out on a page that only holds subcategories or buttons.
+	KZOptNode *AddCategory(const char *phraseKey, const char *prefName = nullptr);
+	KZOptNode *AddSub(KZOptNode *parent, const char *phraseKey, const char *prefName = nullptr);
 
 	void AddToggle(KZOptNode *node, const char *phraseKey, const char *prefKey, bool def, i64 tag = 0);
 	// A toggle whose state and flip run through callbacks instead of a raw preference.
@@ -115,6 +119,7 @@ namespace KZ::menu
 	void SetItemSubtext(KZOptNode *node, const char *phraseKey);
 	void SetItemDivider(KZOptNode *node);
 	// Declares the preference an action toggle or a choice persists to for export and import.
+	// An Int choice must store the id of the picked row because the import only accepts those ids.
 	void SetItemPref(KZOptNode *node, const char *prefKey, KZOptStorage storage, i32 idef = 0, const char *sdef = NULL);
 	// Greys the item out and ignores clicks on it while the named bool preference is off.
 	// Call it twice to require both.

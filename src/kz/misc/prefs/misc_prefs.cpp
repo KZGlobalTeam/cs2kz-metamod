@@ -185,7 +185,7 @@ static_function void PickLanguage(KZPlayer *player, i64, i64 id)
 
 void KZ::misc::RegisterMenu()
 {
-	KZOptNode *cat = KZ::menu::AddCategory("Menu - Misc");
+	KZOptNode *cat = KZ::menu::AddCategory("Menu - Misc", "misc");
 	KZ::menu::AddChoice(cat, "Menu - Mode", GetModeChoices, GetCurrentMode, PickMode);
 	KZ::menu::SetItemPref(cat, "preferredMode", KZOptStorage::Str);
 	KZ::menu::AddChoice(cat, "Menu - Styles", GetStyleChoices, NULL, PickStyle);
