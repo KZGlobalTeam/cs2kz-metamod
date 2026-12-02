@@ -68,6 +68,32 @@ static_function bool GetApiKey(std::string &key)
 	return true;
 }
 
+static_function i32 GetApiResponseTimeoutSeconds()
+{
+	const i32 seconds = static_cast<i32>(KZOptionService::GetOptionInt("apiResponseTimeoutSeconds", 5));
+	if (seconds < 1 || seconds > 30)
+	{
+		KZ_LOG_WARN(LogChannel::Global, "Invalid apiResponseTimeoutSeconds (%i); expected 1-30 seconds, using 5 seconds.\n", seconds);
+		return 5;
+	}
+	return seconds;
+}
+
+static_function i32 GetApiPingIntervalSeconds()
+{
+	const i32 seconds = static_cast<i32>(KZOptionService::GetOptionInt("apiPingIntervalSeconds", 15));
+	// IXWebSocket also uses this interval as its send timeout. Leave at least 5 seconds to flush,
+	// and 5 seconds of headroom below the API's 30-second heartbeat timeout.
+	if (seconds < 5 || seconds > 25)
+	{
+		KZ_LOG_WARN(LogChannel::Global, "Invalid apiPingIntervalSeconds (%i); expected 5-25 seconds, using 15 seconds.\n", seconds);
+		return 15;
+	}
+	return seconds;
+}
+
+KZGlobalService::MessageCallbackInternal::MessageCallbackInternal() : expiresAfter(GetApiResponseTimeoutSeconds()) {}
+
 void KZGlobalService::Init()
 {
 	if (KZGlobalService::state.load() != KZGlobalService::State::Uninitialized)
@@ -98,7 +124,7 @@ void KZGlobalService::Init()
 	KZGlobalService::WS::socket->setUrl(apiUrl);
 	KZGlobalService::WS::socket->setExtraHeaders({{"Authorization", std::string("Bearer ") + apiKey}});
 	KZGlobalService::WS::socket->setOnMessageCallback(KZGlobalService::WS::OnMessage);
-	KZGlobalService::WS::socket->setPingInterval(15);
+	KZGlobalService::WS::socket->setPingInterval(GetApiPingIntervalSeconds());
 
 	KZGlobalService::state.store(KZGlobalService::State::Configured);
 }
@@ -151,6 +177,7 @@ void KZGlobalService::ReloadConfig()
 		KZGlobalService::WS::socket->stop();
 
 		KZGlobalService::WS::socket->setUrl(apiUrl);
+		KZGlobalService::WS::socket->setPingInterval(GetApiPingIntervalSeconds());
 		KZGlobalService::WS::socket->setExtraHeaders({{"Authorization", std::string("Bearer ") + apiKey}});
 
 		// Reset the automatic reconnection to its initial state
@@ -439,7 +466,7 @@ void KZGlobalService::OnServerGamePostSimulate()
 						continue;
 					}
 
-					KZ_LOG_INFO(LogChannel::Global, "Running callback for message %i...\n", it->id);
+					KZ_LOG_INFO(LogChannel::Global, "Running callback for message %u...\n", it->id);
 
 					if (it->isError)
 					{
@@ -451,10 +478,10 @@ void KZGlobalService::OnServerGamePostSimulate()
 						}
 						else
 						{
-							KZ_LOG_WARN(LogChannel::Global, "Failed to decode `error` message (messageID=%i)\n", it->id);
+							KZ_LOG_WARN(LogChannel::Global, "Failed to decode `error` message (messageID=%u)\n", it->id);
 						}
 					}
-					else if ((std::chrono::system_clock::now() - callbackHandle.mapped()->sentAt) > callbackHandle.mapped()->expiresAfter)
+					else if ((std::chrono::steady_clock::now() - callbackHandle.mapped()->sentAt) > callbackHandle.mapped()->expiresAfter)
 					{
 						callbackHandle.mapped()->OnCancelled(it->id, KZGlobalService::MessageCallbackCancelReason::Timeout);
 					}
@@ -470,7 +497,7 @@ void KZGlobalService::OnServerGamePostSimulate()
 
 				// Time out callbacks whose response never arrived.
 				// Without this they would sit in the map forever on a connection that stays open.
-				const auto now = std::chrono::system_clock::now();
+				const auto now = std::chrono::steady_clock::now();
 				for (auto it = messageCallbacks.begin(); it != messageCallbacks.end();)
 				{
 					if ((now - it->second->sentAt) > it->second->expiresAfter)
