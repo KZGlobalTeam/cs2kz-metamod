@@ -432,16 +432,14 @@ private:
 			{
 				return false;
 			}
-			else
-			{
-				// clang-format off
-				KZ_LOG_DEBUG(LogChannel::Global, "Sent WebSocket message. (id=%u, type=%s)\n"
-					"------------------------------------\n"
-					"%s\n"
-					"------------------------------------\n",
-					messageID, messageType, encodedPayload.c_str());
-				// clang-format on
-			}
+
+			// clang-format off
+			KZ_LOG_DEBUG(LogChannel::Global, "Sent WebSocket message. (id=%u, type=%s)\n"
+				"------------------------------------\n"
+				"%s\n"
+				"------------------------------------\n",
+				messageID, messageType, encodedPayload.c_str());
+			// clang-format on
 
 			return true;
 		}
