@@ -68,23 +68,31 @@ static_function bool GetApiKey(std::string &key)
 	return true;
 }
 
-std::chrono::seconds KZGlobalService::GetDefaultResponseTimeout()
+static_function i32 GetApiResponseTimeoutSeconds()
 {
-	const auto seconds = KZOptionService::GetOptionInt("apiResponseTimeoutSeconds", 5);
-	return std::chrono::seconds(seconds > 0 ? seconds : 5);
+	const i32 seconds = static_cast<i32>(KZOptionService::GetOptionInt("apiResponseTimeoutSeconds", 5));
+	if (seconds < 1 || seconds > 30)
+	{
+		KZ_LOG_WARN(LogChannel::Global, "Invalid apiResponseTimeoutSeconds (%i); expected 1-30 seconds, using 5 seconds.\n", seconds);
+		return 5;
+	}
+	return seconds;
 }
 
-static_function int GetApiPingIntervalSeconds()
+static_function i32 GetApiPingIntervalSeconds()
 {
-	const auto seconds = KZOptionService::GetOptionInt("apiPingIntervalSeconds", 15);
-	// IXWebSocket converts seconds to milliseconds using integer multiplication.
-	if (seconds < 1 || seconds > INT_MAX / 1000)
+	const i32 seconds = static_cast<i32>(KZOptionService::GetOptionInt("apiPingIntervalSeconds", 15));
+	// IXWebSocket also uses this interval as its send timeout. Leave at least 5 seconds to flush,
+	// and 5 seconds of headroom below the API's 30-second heartbeat timeout.
+	if (seconds < 5 || seconds > 25)
 	{
-		KZ_LOG_WARN(LogChannel::Global, "Invalid apiPingIntervalSeconds; using 15 seconds.\n");
+		KZ_LOG_WARN(LogChannel::Global, "Invalid apiPingIntervalSeconds (%i); expected 5-25 seconds, using 15 seconds.\n", seconds);
 		return 15;
 	}
-	return static_cast<int>(seconds);
+	return seconds;
 }
+
+KZGlobalService::MessageCallbackInternal::MessageCallbackInternal() : expiresAfter(GetApiResponseTimeoutSeconds()) {}
 
 void KZGlobalService::Init()
 {
@@ -458,7 +466,7 @@ void KZGlobalService::OnServerGamePostSimulate()
 						continue;
 					}
 
-					KZ_LOG_INFO(LogChannel::Global, "Running callback for message %i...\n", it->id);
+					KZ_LOG_INFO(LogChannel::Global, "Running callback for message %u...\n", it->id);
 
 					if (it->isError)
 					{
@@ -470,7 +478,7 @@ void KZGlobalService::OnServerGamePostSimulate()
 						}
 						else
 						{
-							KZ_LOG_WARN(LogChannel::Global, "Failed to decode `error` message (messageID=%i)\n", it->id);
+							KZ_LOG_WARN(LogChannel::Global, "Failed to decode `error` message (messageID=%u)\n", it->id);
 						}
 					}
 					else if ((std::chrono::steady_clock::now() - callbackHandle.mapped()->sentAt) > callbackHandle.mapped()->expiresAfter)

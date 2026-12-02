@@ -26,6 +26,7 @@ public:
 	{
 		Timeout,
 		Disconnect,
+		SendFailed,
 	};
 
 	struct PlayerIdentifier
@@ -54,22 +55,23 @@ public:
 	};
 
 private:
-	static std::chrono::seconds GetDefaultResponseTimeout();
-
 	class MessageCallbackInternal
 	{
 	public:
 		using CancelReason = MessageCallbackCancelReason;
 
+		MessageCallbackInternal();
+		virtual ~MessageCallbackInternal() = default;
+
 		const char *requestEvent = "";
 		std::chrono::time_point<std::chrono::steady_clock> sentAt;
-		std::chrono::seconds expiresAfter = GetDefaultResponseTimeout();
+		std::chrono::seconds expiresAfter;
 
 		virtual void OnResponse(u32 messageID, const Json &payload) = 0;
 
 		virtual void OnError(u32 messageID, const KZ::api::messages::Error &error)
 		{
-			KZ_LOG_WARN(LogChannel::Global, "Received error response to WebSocket message (id=%i): %s\n", messageID, error.message.c_str());
+			KZ_LOG_WARN(LogChannel::Global, "Received error response to WebSocket message (id=%u): %s\n", messageID, error.message.c_str());
 		}
 
 		virtual void OnCancelled(u32 messageID, CancelReason reason)
@@ -87,6 +89,12 @@ private:
 				case CancelReason::Disconnect:
 				{
 					reasonStr = "disconnected";
+				}
+				break;
+
+				case CancelReason::SendFailed:
+				{
+					reasonStr = "send failed";
 				}
 				break;
 			}
@@ -115,7 +123,7 @@ public:
 			}
 			else
 			{
-				KZ_LOG_WARN(LogChannel::Global, "Received unknown payload as WebSocket response. (id=%i)\n", messageID);
+				KZ_LOG_WARN(LogChannel::Global, "Received unknown payload as WebSocket response. (id=%u)\n", messageID);
 			}
 		}
 
@@ -352,6 +360,7 @@ private:
 
 		/**
 		 * Sends the given payload as a WebSocket message and queues the given `callback` to be executed when a response is received.
+		 * On failure, cancels the callback synchronously and returns false without queuing it.
 		 */
 		template<typename Payload, typename Callback>
 		static bool SendMessage(const Payload &payload, Callback &&callback)
@@ -361,14 +370,14 @@ private:
 			Json messagePayload;
 
 			std::unique_ptr<MessageCallbackInternal> erasedCallback = std::make_unique<Callback>(std::move(callback));
+			erasedCallback->requestEvent = Payload::Name();
+			erasedCallback->sentAt = std::chrono::steady_clock::now();
 
 			if (!SendMessageImpl(messageID, messageType, messagePayload, payload))
 			{
+				erasedCallback->OnCancelled(messageID, MessageCallbackCancelReason::SendFailed);
 				return false;
 			}
-
-			erasedCallback->requestEvent = messageType;
-			erasedCallback->sentAt = std::chrono::steady_clock::now();
 
 			{
 				std::lock_guard _guard(messageCallbacks.mutex);
@@ -395,7 +404,7 @@ private:
 		static bool SendMessageImpl(u32 &messageID, const char *&messageType, Json &messagePayload, const Payload &payload)
 		{
 			messageID = NextMessageID();
-			KZ_LOG_DEBUG(LogChannel::Global, "assigned message ID %i\n", messageID);
+			KZ_LOG_DEBUG(LogChannel::Global, "assigned message ID %u\n", messageID);
 			messageType = Payload::Name();
 
 			if (!messagePayload.Set("id", messageID))
@@ -417,11 +426,12 @@ private:
 			if (!socket->send(encodedPayload).success)
 			{
 				KZ_LOG_WARN(LogChannel::Global, "WebSocket send failed (id=%u, event=%s)\n", messageID, messageType);
+				return false;
 			}
 			else
 			{
 				// clang-format off
-				KZ_LOG_DEBUG(LogChannel::Global, "Sent WebSocket message. (id=%i, type=%s)\n"
+				KZ_LOG_DEBUG(LogChannel::Global, "Sent WebSocket message. (id=%u, type=%s)\n"
 					"------------------------------------\n"
 					"%s\n"
 					"------------------------------------\n",
