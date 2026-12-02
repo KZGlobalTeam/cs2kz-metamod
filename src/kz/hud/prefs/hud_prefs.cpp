@@ -15,7 +15,8 @@ static_global constexpr const char *elementPhrase[(i32)MHUDElement::Count] = {
 
 // The indicators export as hud_indicators.
 static_global constexpr const char *elementPrefName[(i32)MHUDElement::Count] = {
-	"hud_timer", "hud_speed", "hud_prespeed", "hud_keys", "hud_checkpoint", "hud_jumpstats", "hud_course", "hud_release", "hud_race", NULL, NULL, NULL};
+	"hud_timer", "hud_speed", "hud_prespeed", "hud_keys", "hud_checkpoint", "hud_jumpstats", "hud_course", "hud_release",
+	"hud_race",  NULL,        NULL,           NULL};
 
 // Kept from registration so the reset buttons hand the nodes straight back to the model.
 static_global KZOptNode *generalNode {};

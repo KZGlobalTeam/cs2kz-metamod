@@ -408,8 +408,8 @@ static_function void ExportPrefs(KZPlayer *player, const char *filter)
 				}
 				else if (line.size() + 1 + pair.size() > KZ_PREF_LINE_LIMIT)
 				{
-					KZ_LOG_WARN(LogChannel::Option, "Page %s is too long for %i export lines and leaves out %s\n", section.name,
-								KZ_PREF_MAX_LINES, entry.key);
+					KZ_LOG_WARN(LogChannel::Option, "Page %s is too long for %i export lines and leaves out %s\n", section.name, KZ_PREF_MAX_LINES,
+								entry.key);
 					continue;
 				}
 			}
