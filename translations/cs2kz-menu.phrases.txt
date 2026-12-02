@@ -2030,7 +2030,7 @@
 		"zho"		"----- 結束. 若要阻止某項偏好設定跟隨你, 請運行: setinfo kzp_<name> \"\" -----"
 		"ua"		"----- кінець. Щоб зупинити відстеження налаштування, виконайте: setinfo kzp_<name> \"\" -----"
 		"ru"		"----- конец. Чтобы открепить от вас настройку, напишите: setinfo kzp_<название> \"\" -----"
-		"nl"		"----- einde. Om te voorkomen dat een voorkeur je blijft volgen, gebruik: setinfo kzp_<name> \"\" -----"
+		"nl"		"----- einde. Om te voorkomen dat een pagina je blijft volgen, gebruik: setinfo kzp_<page> \"\" -----"
 	}
 	"Prefs - Exported"
 	{
@@ -2055,16 +2055,19 @@
 	"Prefs - Export Lines Note"
 	{
 		"en"		"Each line holds one menu page. Leave out a line or a key=value pair to skip it.\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+		"nl"		"Elke regel bevat één menupagina. Laat een regel of een key=value-paar weg om die over te slaan.\nkz_exportprefs <page> exporteert alleen de pagina's waarvan de naam begint met <page>, bijvoorbeeld kz_exportprefs hud."
 	}
 	"Prefs - Unknown Section"
 	{
 		"#format"	"name:s"
 		"en"		"{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+		"nl"		"{grey}Er is geen voorkeurspagina die begint met {default}{name}{grey}. De paginanamen staan in je console."
 	}
 	"Prefs - Section List"
 	{
 		"#format"	"names:s"
 		"en"		"Preference pages: {names}"
+		"nl"		"Voorkeurspagina's: {names}"
 	}
 	"Menu - Unavailable"
 	{
