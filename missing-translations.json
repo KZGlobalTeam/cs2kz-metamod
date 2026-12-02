@@ -1,9 +1,9 @@
 {
   "summary": {
     "total_languages": 15,
-    "total_phrases": 1269,
-    "phrases_with_missing": 1051,
-    "total_missing_entries": 8517,
+    "total_phrases": 1272,
+    "phrases_with_missing": 1054,
+    "total_missing_entries": 8559,
     "all_languages": [
       "chi",
       "de",
@@ -59,9 +59,9 @@
   "languages": {
     "chi": {
       "name": "schinese",
-      "coverage_percent": 79.91,
+      "coverage_percent": 79.72,
       "translated": 1014,
-      "missing": 255,
+      "missing": 258,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -701,50 +701,68 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Export Lines Note",
+          "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -1607,9 +1625,9 @@
     },
     "de": {
       "name": "german",
-      "coverage_percent": 41.06,
+      "coverage_percent": 40.96,
       "translated": 521,
-      "missing": 748,
+      "missing": 751,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -4477,7 +4495,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -4493,338 +4511,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -6109,7 +6145,7 @@
     "en": {
       "name": "english",
       "coverage_percent": 100.0,
-      "translated": 1269,
+      "translated": 1272,
       "missing": 0,
       "missing_phrases": [],
       "menu": {
@@ -6120,9 +6156,9 @@
     },
     "es": {
       "name": "spanish",
-      "coverage_percent": 38.22,
+      "coverage_percent": 38.13,
       "translated": 485,
-      "missing": 784,
+      "missing": 787,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -8660,7 +8696,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -8676,338 +8712,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -10837,9 +10891,9 @@
     },
     "fi": {
       "name": "finnish",
-      "coverage_percent": 18.52,
+      "coverage_percent": 18.47,
       "translated": 235,
-      "missing": 1034,
+      "missing": 1037,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -14397,7 +14451,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -14413,338 +14467,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -17059,9 +17131,9 @@
     },
     "it": {
       "name": "italian",
-      "coverage_percent": 17.89,
+      "coverage_percent": 17.85,
       "translated": 227,
-      "missing": 1042,
+      "missing": 1045,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -20637,7 +20709,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -20653,338 +20725,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -23329,9 +23419,9 @@
     },
     "ko": {
       "name": "koreana",
-      "coverage_percent": 51.62,
+      "coverage_percent": 51.49,
       "translated": 655,
-      "missing": 614,
+      "missing": 617,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -25803,7 +25893,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -25819,338 +25909,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -27026,9 +27134,9 @@
     },
     "lv": {
       "name": "latvian",
-      "coverage_percent": 25.93,
+      "coverage_percent": 25.86,
       "translated": 329,
-      "missing": 940,
+      "missing": 943,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -30310,7 +30418,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -30326,338 +30434,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -32679,10 +32805,29 @@
     },
     "nl": {
       "name": "dutch",
-      "coverage_percent": 100.0,
+      "coverage_percent": 99.76,
       "translated": 1269,
-      "missing": 0,
-      "missing_phrases": [],
+      "missing": 3,
+      "missing_phrases": [
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Export Lines Note",
+          "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        }
+      ],
       "menu": {
         "file_exists": true,
         "missing_groups": [],
@@ -32691,9 +32836,9 @@
     },
     "pl": {
       "name": "polish",
-      "coverage_percent": 41.21,
+      "coverage_percent": 41.12,
       "translated": 523,
-      "missing": 746,
+      "missing": 749,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -35549,7 +35694,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -35565,338 +35710,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -37180,9 +37343,9 @@
     },
     "ru": {
       "name": "russian",
-      "coverage_percent": 78.49,
+      "coverage_percent": 78.3,
       "translated": 996,
-      "missing": 273,
+      "missing": 276,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -37930,50 +38093,68 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Export Lines Note",
+          "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -38831,9 +39012,9 @@
     },
     "sv": {
       "name": "swedish",
-      "coverage_percent": 30.97,
+      "coverage_percent": 30.9,
       "translated": 393,
-      "missing": 876,
+      "missing": 879,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -41845,7 +42026,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -41861,338 +42042,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -44100,9 +44299,9 @@
     },
     "tr": {
       "name": "turkish",
-      "coverage_percent": 20.8,
+      "coverage_percent": 20.75,
       "translated": 264,
-      "missing": 1005,
+      "missing": 1008,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -47618,7 +47817,7 @@
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----"
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
@@ -47634,338 +47833,356 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
-          "phrase": "Menu - Unavailable",
+          "phrase": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable."
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -50148,10 +50365,29 @@
     },
     "ua": {
       "name": "ukrainian",
-      "coverage_percent": 100.0,
+      "coverage_percent": 99.76,
       "translated": 1269,
-      "missing": 0,
-      "missing_phrases": [],
+      "missing": 3,
+      "missing_phrases": [
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Export Lines Note",
+          "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        }
+      ],
       "menu": {
         "file_exists": true,
         "missing_groups": [],
@@ -50160,9 +50396,9 @@
     },
     "zho": {
       "name": "tchinese",
-      "coverage_percent": 84.24,
+      "coverage_percent": 84.04,
       "translated": 1069,
-      "missing": 200,
+      "missing": 203,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -50460,50 +50696,68 @@
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Export Lines Note",
+          "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
+          "phrase": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}"
+        },
+        {
+          "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best"
         },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race"
         },
         {
@@ -60521,7 +60775,7 @@
       ]
     },
     "translations/cs2kz-menu.phrases.txt": {
-      "phrases_with_missing": 285,
+      "phrases_with_missing": 288,
       "phrases": [
         {
           "name": "Menu - Title Options",
@@ -65950,7 +66204,7 @@
         {
           "name": "Prefs - Export Footer",
           "line": 2026,
-          "english_text": "----- end. To stop a preference from following you, run: setinfo kzp_<name> \\\"\\\" -----",
+          "english_text": "----- end. To stop a page from following you, run: setinfo kzp_<page> \\\"\\\" -----",
           "existing_languages": [
             "chi",
             "en",
@@ -66020,8 +66274,80 @@
           ]
         },
         {
-          "name": "Menu - Unavailable",
+          "name": "Prefs - Export Lines Note",
           "line": 2055,
+          "english_text": "Each line holds one menu page. Leave out a line or a key=value pair to skip it.\\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud.",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
+          ]
+        },
+        {
+          "name": "Prefs - Unknown Section",
+          "line": 2059,
+          "english_text": "{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console.",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
+          ]
+        },
+        {
+          "name": "Prefs - Section List",
+          "line": 2064,
+          "english_text": "Preference pages: {names}",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
+          ]
+        },
+        {
+          "name": "Menu - Unavailable",
+          "line": 2069,
           "english_text": "{grey}The options menu is currently unavailable.",
           "existing_languages": [
             "chi",
@@ -66045,7 +66371,7 @@
         },
         {
           "name": "Menu - Move Elements",
-          "line": 2064,
+          "line": 2078,
           "english_text": "Move elements",
           "existing_languages": [
             "chi",
@@ -66069,7 +66395,7 @@
         },
         {
           "name": "Menu - Move Elements Sub",
-          "line": 2073,
+          "line": 2087,
           "english_text": "Drag HUD elements into place with the mouse",
           "existing_languages": [
             "chi",
@@ -66093,7 +66419,7 @@
         },
         {
           "name": "Menu - Move With Mouse",
-          "line": 2082,
+          "line": 2096,
           "english_text": "Move with mouse",
           "existing_languages": [
             "chi",
@@ -66117,7 +66443,7 @@
         },
         {
           "name": "Menu - Screen Aspect",
-          "line": 2091,
+          "line": 2105,
           "english_text": "Screen aspect ratio",
           "existing_languages": [
             "chi",
@@ -66141,7 +66467,7 @@
         },
         {
           "name": "Menu - Screen Aspect Sub",
-          "line": 2100,
+          "line": 2114,
           "english_text": "Match your resolution so Move elements drags and snaps evenly on both axes",
           "existing_languages": [
             "chi",
@@ -66165,7 +66491,7 @@
         },
         {
           "name": "Menu - JS Compact",
-          "line": 2109,
+          "line": 2123,
           "english_text": "Compact",
           "existing_languages": [
             "chi",
@@ -66189,7 +66515,7 @@
         },
         {
           "name": "Menu - JS Compact Sub",
-          "line": 2118,
+          "line": 2132,
           "english_text": "Only the pills, with no panel. The history is always on",
           "existing_languages": [
             "chi",
@@ -66213,7 +66539,7 @@
         },
         {
           "name": "Menu - JS History",
-          "line": 2127,
+          "line": 2141,
           "english_text": "Show history",
           "existing_languages": [
             "chi",
@@ -66237,7 +66563,7 @@
         },
         {
           "name": "Menu - JS History Sub",
-          "line": 2136,
+          "line": 2150,
           "english_text": "Your last few jumps, stacked next to the panel",
           "existing_languages": [
             "chi",
@@ -66261,7 +66587,7 @@
         },
         {
           "name": "Menu - JS History Below",
-          "line": 2145,
+          "line": 2159,
           "english_text": "History below the panel",
           "existing_languages": [
             "chi",
@@ -66285,7 +66611,7 @@
         },
         {
           "name": "Menu - JS History Below Sub",
-          "line": 2154,
+          "line": 2168,
           "english_text": "Stack the history under the panel instead of above it",
           "existing_languages": [
             "chi",
@@ -66309,7 +66635,7 @@
         },
         {
           "name": "Menu - JS Duration",
-          "line": 2163,
+          "line": 2177,
           "english_text": "Panel duration",
           "existing_languages": [
             "chi",
@@ -66333,7 +66659,7 @@
         },
         {
           "name": "Menu - JS Duration Sub",
-          "line": 2172,
+          "line": 2186,
           "english_text": "How long the panel stays up after a jump",
           "existing_languages": [
             "chi",
@@ -66357,7 +66683,7 @@
         },
         {
           "name": "Menu - JS Field Block",
-          "line": 2181,
+          "line": 2195,
           "english_text": "Block",
           "existing_languages": [
             "chi",
@@ -66381,7 +66707,7 @@
         },
         {
           "name": "Menu - JS Field Strafes",
-          "line": 2190,
+          "line": 2204,
           "english_text": "Strafes",
           "existing_languages": [
             "chi",
@@ -66405,7 +66731,7 @@
         },
         {
           "name": "Menu - JS Field Sync",
-          "line": 2199,
+          "line": 2213,
           "english_text": "Sync",
           "existing_languages": [
             "chi",
@@ -66429,7 +66755,7 @@
         },
         {
           "name": "Menu - JS Field Pre Max",
-          "line": 2208,
+          "line": 2222,
           "english_text": "Pre and max speed",
           "existing_languages": [
             "chi",
@@ -66453,7 +66779,7 @@
         },
         {
           "name": "Menu - JS Field Height",
-          "line": 2217,
+          "line": 2231,
           "english_text": "Height",
           "existing_languages": [
             "chi",
@@ -66477,7 +66803,7 @@
         },
         {
           "name": "Menu - JS Field Air Time",
-          "line": 2226,
+          "line": 2240,
           "english_text": "Air time",
           "existing_languages": [
             "chi",
@@ -66501,7 +66827,7 @@
         },
         {
           "name": "Menu - JS Field Width",
-          "line": 2235,
+          "line": 2249,
           "english_text": "Width",
           "existing_languages": [
             "chi",
@@ -66525,7 +66851,7 @@
         },
         {
           "name": "Menu - JS Field Gain Efficiency",
-          "line": 2244,
+          "line": 2258,
           "english_text": "Gain efficiency",
           "existing_languages": [
             "chi",
@@ -66549,7 +66875,7 @@
         },
         {
           "name": "Menu - JS Field Air Path",
-          "line": 2253,
+          "line": 2267,
           "english_text": "Air path",
           "existing_languages": [
             "chi",
@@ -66573,7 +66899,7 @@
         },
         {
           "name": "Menu - JS Field Bad Angles",
-          "line": 2262,
+          "line": 2276,
           "english_text": "Bad angles, overlap and dead air",
           "existing_languages": [
             "chi",
@@ -66597,7 +66923,7 @@
         },
         {
           "name": "Menu - JS Field Release",
-          "line": 2271,
+          "line": 2285,
           "english_text": "W release",
           "existing_languages": [
             "chi",
@@ -66621,7 +66947,7 @@
         },
         {
           "name": "Menu - JS Field Offset",
-          "line": 2280,
+          "line": 2294,
           "english_text": "Offset",
           "existing_languages": [
             "chi",
@@ -66645,7 +66971,7 @@
         },
         {
           "name": "Menu - JS Field Edge",
-          "line": 2289,
+          "line": 2303,
           "english_text": "Edge",
           "existing_languages": [
             "chi",
@@ -66669,7 +66995,7 @@
         },
         {
           "name": "Menu - JS Field Deviation",
-          "line": 2298,
+          "line": 2312,
           "english_text": "Deviation",
           "existing_languages": [
             "chi",
@@ -66693,7 +67019,7 @@
         },
         {
           "name": "Menu - JS Field Miss",
-          "line": 2307,
+          "line": 2321,
           "english_text": "Miss",
           "existing_languages": [
             "chi",
@@ -66717,7 +67043,7 @@
         },
         {
           "name": "Menu - JS Fields",
-          "line": 2316,
+          "line": 2330,
           "english_text": "Fields",
           "existing_languages": [
             "chi",
@@ -66741,7 +67067,7 @@
         },
         {
           "name": "Menu - JS Field Order",
-          "line": 2325,
+          "line": 2339,
           "english_text": "Order",
           "existing_languages": [
             "chi",
@@ -66765,7 +67091,7 @@
         },
         {
           "name": "Menu - JS Field Order Sub",
-          "line": 2334,
+          "line": 2348,
           "english_text": "Only the fields that are on are listed. The chat and the HUD panel share the order",
           "existing_languages": [
             "chi",
@@ -66789,7 +67115,7 @@
         },
         {
           "name": "Menu - JS Field Extended Sub",
-          "line": 2343,
+          "line": 2357,
           "english_text": "In chat, only on the extended stats line",
           "existing_languages": [
             "chi",
@@ -66813,7 +67139,7 @@
         },
         {
           "name": "Menu - JS Extended Stats Sub",
-          "line": 2352,
+          "line": 2366,
           "english_text": "Adds a second chat line with the fields that are marked for it",
           "existing_languages": [
             "chi",
@@ -66837,7 +67163,7 @@
         },
         {
           "name": "Menu - Course Info",
-          "line": 2361,
+          "line": 2375,
           "english_text": "Course Info",
           "existing_languages": [
             "chi",
@@ -66861,7 +67187,7 @@
         },
         {
           "name": "Menu - W Release",
-          "line": 2370,
+          "line": 2384,
           "english_text": "W Release",
           "existing_languages": [
             "chi",
@@ -66885,7 +67211,7 @@
         },
         {
           "name": "Menu - Course Show Map",
-          "line": 2379,
+          "line": 2393,
           "english_text": "Map and course",
           "existing_languages": [
             "chi",
@@ -66909,7 +67235,7 @@
         },
         {
           "name": "Menu - Course Show Pro",
-          "line": 2388,
+          "line": 2402,
           "english_text": "Pro record",
           "existing_languages": [
             "chi",
@@ -66933,7 +67259,7 @@
         },
         {
           "name": "Menu - Course Show Pro Sub",
-          "line": 2397,
+          "line": 2411,
           "english_text": "A second row for the record without teleports",
           "existing_languages": [
             "chi",
@@ -66957,7 +67283,7 @@
         },
         {
           "name": "Menu - Course Show Splits",
-          "line": 2406,
+          "line": 2420,
           "english_text": "Zone times",
           "existing_languages": [
             "chi",
@@ -66981,7 +67307,7 @@
         },
         {
           "name": "Menu - Course Show Splits Sub",
-          "line": 2415,
+          "line": 2429,
           "english_text": "A pill for every split, checkpoint and stage, against your !comparelevel time",
           "existing_languages": [
             "chi",
@@ -67005,7 +67331,7 @@
         },
         {
           "name": "Menu - Color Early",
-          "line": 2424,
+          "line": 2438,
           "english_text": "Early",
           "existing_languages": [
             "chi",
@@ -67029,7 +67355,7 @@
         },
         {
           "name": "Menu - Color Perfect",
-          "line": 2433,
+          "line": 2447,
           "english_text": "Perfect",
           "existing_languages": [
             "chi",
@@ -67053,7 +67379,7 @@
         },
         {
           "name": "Menu - Color Late",
-          "line": 2442,
+          "line": 2456,
           "english_text": "Late",
           "existing_languages": [
             "chi",
@@ -67077,7 +67403,7 @@
         },
         {
           "name": "Menu - Course Show Progress",
-          "line": 2451,
+          "line": 2465,
           "english_text": "Zone progress",
           "existing_languages": [
             "chi",
@@ -67101,7 +67427,7 @@
         },
         {
           "name": "Menu - Course Show Progress Sub",
-          "line": 2460,
+          "line": 2474,
           "english_text": "Stages, checkpoints and splits reached, on courses that have them",
           "existing_languages": [
             "chi",
@@ -67125,7 +67451,7 @@
         },
         {
           "name": "Menu - Course Show Route",
-          "line": 2469,
+          "line": 2483,
           "english_text": "Route progress",
           "existing_languages": [
             "en",
@@ -67149,7 +67475,7 @@
         },
         {
           "name": "Menu - Course Show Route Sub",
-          "line": 2475,
+          "line": 2489,
           "english_text": "How far along the course you are, measured on the record run's route",
           "existing_languages": [
             "en",
@@ -67173,7 +67499,7 @@
         },
         {
           "name": "Menu - Course Show Route Label",
-          "line": 2481,
+          "line": 2495,
           "english_text": "Route progress label",
           "existing_languages": [
             "en",
@@ -67197,7 +67523,7 @@
         },
         {
           "name": "Menu - Course Show Records",
-          "line": 2487,
+          "line": 2501,
           "english_text": "Records",
           "existing_languages": [
             "chi",
@@ -67221,7 +67547,7 @@
         },
         {
           "name": "Menu - Course Show Records Sub",
-          "line": 2496,
+          "line": 2510,
           "english_text": "The world record and your gap to it, or the server record on a non-global map",
           "existing_languages": [
             "chi",
@@ -67245,7 +67571,7 @@
         },
         {
           "name": "Menu - Race",
-          "line": 2505,
+          "line": 2519,
           "english_text": "Race",
           "existing_languages": [
             "en",
@@ -67269,7 +67595,7 @@
         },
         {
           "name": "Menu - Race Time Left",
-          "line": 2511,
+          "line": 2525,
           "english_text": "Time left",
           "existing_languages": [
             "en",
@@ -67293,7 +67619,7 @@
         },
         {
           "name": "Menu - Race Time Left Sub",
-          "line": 2517,
+          "line": 2531,
           "english_text": "Count down the time left instead of showing the time limit once a race starts",
           "existing_languages": [
             "en",
@@ -67317,7 +67643,7 @@
         },
         {
           "name": "Menu - Race PB",
-          "line": 2523,
+          "line": 2537,
           "english_text": "Personal best",
           "existing_languages": [
             "en",
@@ -67341,7 +67667,7 @@
         },
         {
           "name": "Menu - Race PB Sub",
-          "line": 2529,
+          "line": 2543,
           "english_text": "Your fastest time in the current race, in a fastest time race",
           "existing_languages": [
             "en",
