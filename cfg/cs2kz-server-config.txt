@@ -81,27 +81,47 @@
 			"deleteGlobalRunsAfterUpload"	"false"
 		}
 
-		// Uncomment to upload every replay to an HTTP store (see docs/replay-store.md).
-		// New replays then stay on this server only until they're uploaded.
-		// Replays already on disk are left for you to move.
-		// The plugin never deletes anything from the store.
+		// Uncomment to use an HTTP or S3 replay store (see docs/replay-store.md).
+		// Keep store inside replays. R2 setup: docs/replay-r2.md.
+		// Existing local replays are not uploaded automatically.
 		//"store"
 		//{
-		//	// Where replays are uploaded with PUT ({id} = replay UUID, {map} = map name).
-		//	"uploadUrl"		"https://replays.example.com/kz/{map}/{id}.replay"
+		//	"provider"		"http" // http (default) or s3.
 		//
-		//	// Where replays are downloaded with GET and checked with HEAD (same placeholders).
-		//	"downloadUrl"	"https://replays.example.com/kz/{map}/{id}.replay"
+		//	// HTTP only: required PUT URL; supports {id} and {map}.
+		//	"uploadUrl"		"https://replays.example.com/replays/{id}.replay"
 		//
-		//	// Optional search endpoint that lets !replays and menus list stored replays.
+		//	// GET/HEAD URL; supports {id} and {map}. Include the object prefix when using an S3 CDN.
+		//	// Empty: HTTP uploads only; S3 uses signed downloads.
+		//	"downloadUrl"	"https://replays.example.com/replays/{id}.replay"
+		//
+		//	// Optional query service, independent of the provider.
 		//	"queryUrl"		""
 		//
-		//	// Value of the Authorization header (e.g. "Basic a3o6c2VjcmV0").
+		//	// Authorization header: all HTTP-provider requests; only queries for the S3 provider.
 		//	"auth"			""
 		//
-		//	// Whether to also upload global runs the API already has (false = only when the API upload fails).
+		//	// Also store global replays after official upload success; false stores them only on failure.
 		//	"includeGlobal"	"true"
+		//
+		//	// S3 only: retry failed public GET/HEAD once via signed S3.
+		//	"downloadFallbackToS3"	"false"
+		//	// S3 settings (Cloudflare R2 example); ignored by the HTTP provider.
+		//	// R2 CDN needs a custom domain and cache rule; GET/HEAD must not require browser challenges.
+		//	// Server console: kz_replay_store_test checks PUT/HEAD/GET/DELETE with a temporary object.
+		//	"s3"
+		//	{
+		//		// HTTPS origin only; configure the bucket separately.
+		//		"endpoint"		"https://ACCOUNT_ID.r2.cloudflarestorage.com"
+		//		"bucket"		"cs2kz-replays"
+		//		"region"		"auto" // R2: auto; other services: their signing region.
+		//		// S3 client credentials, not the Cloudflare API token.
+		//		"accessKeyId"	"YOUR_S3_ACCESS_KEY_ID"
+		//		"secretAccessKey"	"YOUR_S3_SECRET_ACCESS_KEY"
+		//		"prefix"		"replays"
+		//	}
 		//}
+
 	}
 
 	// Lowest distance tier a jump needs to be saved in the database (1 = meh, 2 = impressive, 3 = perfect, 4 = godlike, 5 = ownage, 6 = wrecker).

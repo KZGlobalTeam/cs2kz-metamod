@@ -11,7 +11,7 @@ Each server runs in one of three modes:
 
 | Mode                       | When                                                        | The disk keeps                                                                        |
 | -------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [Store](#store-mode)       | the `store` block has an `uploadUrl`                        | replays still waiting for an upload, and replays from before the store was configured |
+| [Store](#store-mode)       | the `store` block has an `uploadUrl` or `provider "s3"`     | replays still waiting for an upload, and replays from before the store was configured |
 | [Database](#database-mode) | no store, and `db` is configured with the SQL plugin loaded | replays the database references                                                       |
 | [Files](#files-mode)       | neither store or database was configured                    | replays the header rules keep                                                         |
 
@@ -21,7 +21,7 @@ Every mode keeps downloaded replays for `downloadRetentionDays`.
 
 ## Store mode
 
-Every replay recorded while the store is configured is uploaded to the store, then deleted from disk if the upload succeeds.
+New replays follow the store's [`includeGlobal` policy](replay-store.md#what-the-server-uploads). With `includeGlobal "false"`, global replays uploaded successfully to the official API are not copied to the store. Local files become eligible for cleanup after pending uploads finish and a stored copy is available.
 
 Replays that were on disk before the store was set up are left alone.
 

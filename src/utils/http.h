@@ -33,10 +33,13 @@ namespace HTTP
 	{
 		GET,
 		HEAD,
+		DELETE_,
 		POST,
 		PUT,
 		PATCH,
 	};
+
+	const char *MethodName(Method method);
 
 	// An HTTP request.
 	class Request
@@ -54,6 +57,11 @@ namespace HTTP
 		// Only JSON bodies are printed by the debug log.
 		void SetBody(std::string body, std::string contentType = "application/json");
 
+		void RequireVerifiedCertificate()
+		{
+			requireVerifiedCertificate = true;
+		}
+
 		// Send the request.
 		void Send(ResponseCallback onResponse, ErrorCallback onError = nullptr) const;
 
@@ -61,6 +69,7 @@ namespace HTTP
 		const Method method;
 		std::string url {};
 		bool hasQueryParams {};
+		bool requireVerifiedCertificate {};
 		HeaderMap headers {};
 		std::string body {};
 		std::string contentType = "application/json";

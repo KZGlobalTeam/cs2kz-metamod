@@ -7,6 +7,7 @@
 #include "utils/async_file_io.h"
 #include "utils/http.h"
 #include "utils/json.h"
+#include "utils/s3.h"
 #include "filesystem/ifilesystem.h"
 
 #include <memory>
@@ -73,6 +74,281 @@ namespace KZ::replaysystem::store
 		{
 			request.SetHeader("Authorization", auth);
 		}
+	}
+
+	static_function bool IsS3()
+	{
+		return !V_stricmp(KZOptionService::GetOptionStr("replays/store/provider", "http"), "s3");
+	}
+
+	static_function S3::Config GetS3Config()
+	{
+		return {KZOptionService::GetOptionStr("replays/store/s3/endpoint", ""),
+				KZOptionService::GetOptionStr("replays/store/s3/bucket", ""),
+				KZOptionService::GetOptionStr("replays/store/s3/accessKeyId", ""),
+				KZOptionService::GetOptionStr("replays/store/s3/secretAccessKey", ""),
+				KZOptionService::GetOptionStr("replays/store/s3/prefix", "replays"),
+				KZOptionService::GetOptionStr("replays/store/s3/region", "auto")};
+	}
+
+	static_function bool HasUploadURL()
+	{
+		return KZOptionService::GetOptionStr("replays/store/uploadUrl", "")[0] != '\0';
+	}
+
+	static_function bool HasDownloadURL()
+	{
+		return KZOptionService::GetOptionStr("replays/store/downloadUrl", "")[0] != '\0';
+	}
+
+	static_function bool CanDownload()
+	{
+		return IsS3() || (HasUploadURL() && HasDownloadURL());
+	}
+
+	enum class ObjectRoute
+	{
+		Http,
+		S3,
+	};
+
+	static_function const char *ObjectRouteName(ObjectRoute route)
+	{
+		return route == ObjectRoute::S3 ? "S3" : "HTTP";
+	}
+
+	struct ObjectRoutes
+	{
+		ObjectRoute primary;
+		std::optional<ObjectRoute> fallback;
+	};
+
+	static_function ObjectRoutes SelectObjectRoutes(HTTP::Method method)
+	{
+		const bool s3 = IsS3();
+		const bool reading = method == HTTP::Method::GET || method == HTTP::Method::HEAD;
+		const ObjectRoute primary = s3 && (!reading || !HasDownloadURL()) ? ObjectRoute::S3 : ObjectRoute::Http;
+		const bool fallback =
+			s3 && reading && primary == ObjectRoute::Http && KZOptionService::GetOptionInt("replays/store/downloadFallbackToS3", false);
+		return {primary, fallback ? std::make_optional(ObjectRoute::S3) : std::nullopt};
+	}
+
+	struct ObjectResponse
+	{
+		HTTP::Response http;
+		std::optional<std::vector<char>> body;
+		ObjectRoute route;
+	};
+
+	using ObjectCallback = std::function<void(ObjectResponse)>;
+
+	static_function void LogCloudflareHeaders(const HTTP::Response &response)
+	{
+		for (const char *name : {"CF-Ray", "CF-Mitigated", "CF-Cache-Status"})
+		{
+			if (auto value = response.Header(name); value.has_value())
+			{
+				KZ_LOG_INFO(LogChannel::Replays, "[Store] %s: %s\n", name, value->c_str());
+			}
+		}
+	}
+
+	static_function void SendObjectOnce(ObjectRoute route, HTTP::Method method, const UUID_t &uuid, const std::string &map, std::string body,
+										ObjectCallback onResponse, HTTP::ErrorCallback onError)
+	{
+		const char *verb = HTTP::MethodName(method);
+		S3::SignedRequest signedRequest;
+		std::string url;
+		if (route == ObjectRoute::S3)
+		{
+			std::string error;
+			if (!S3::Sign(GetS3Config(), verb, uuid.ToString() + ".replay", body, std::time(nullptr), signedRequest, error))
+			{
+				static f64 nextWarning = 0;
+				if (Plat_FloatTime() >= nextWarning)
+				{
+					KZ_LOG_WARN(LogChannel::Replays, "S3 replay store: %s. Pending uploads are kept on disk.\n", error.c_str());
+					nextWarning = Plat_FloatTime() + 60.0;
+				}
+				onError();
+				return;
+			}
+			url = signedRequest.url;
+		}
+		else
+		{
+			const char *option = method == HTTP::Method::PUT ? "replays/store/uploadUrl" : "replays/store/downloadUrl";
+			url = FillURL(KZOptionService::GetOptionStr(option, ""), uuid, map);
+		}
+		HTTP::Request request(method, url);
+		if (route == ObjectRoute::S3 || IsS3())
+		{
+			request.RequireVerifiedCertificate();
+			// Public HTTP downloads never receive private credentials, including when fallback is enabled.
+			if (route == ObjectRoute::S3)
+			{
+				request.SetHeader("x-amz-date", signedRequest.date);
+				request.SetHeader("x-amz-content-sha256", signedRequest.payloadHash);
+				request.SetHeader("Authorization", signedRequest.authorization);
+			}
+		}
+		else
+		{
+			SetAuthorization(request);
+		}
+		if (method == HTTP::Method::PUT)
+		{
+			request.SetBody(std::move(body), "application/octet-stream");
+		}
+		auto onResult = [method, route, onResponse](HTTP::Response response)
+		{
+			auto data = method == HTTP::Method::GET && response.status == 200 ? response.RawBody() : std::nullopt;
+			onResponse({response, std::move(data), route});
+		};
+		request.Send(std::move(onResult), std::move(onError));
+	}
+
+	static_function void SendObject(HTTP::Method method, const UUID_t &uuid, const std::string &map, std::string body, ObjectCallback onResponse,
+									HTTP::ErrorCallback onError)
+	{
+		const auto routes = SelectObjectRoutes(method);
+		if (!routes.fallback.has_value())
+		{
+			SendObjectOnce(routes.primary, method, uuid, map, std::move(body), std::move(onResponse), std::move(onError));
+			return;
+		}
+		const char *verb = HTTP::MethodName(method);
+		auto onFailure = [method, uuid, map, verb, route = *routes.fallback, onResponse, onError]()
+		{
+			KZ_LOG_INFO(LogChannel::Replays, "[%s] Retrying replay %s %s via signed S3 (downloadFallbackToS3 enabled).\n", ObjectRouteName(route),
+						uuid.ToString().c_str(), verb);
+			// A single request cannot schedule another fallback.
+			SendObjectOnce(route, method, uuid, map, {}, onResponse, onError);
+		};
+		auto onResult = [method, verb, onResponse, onFailure](ObjectResponse result)
+		{
+			if (result.http.status != 200 || (method == HTTP::Method::GET && (!result.body.has_value() || result.body->empty())))
+			{
+				KZ_LOG_WARN(LogChannel::Replays, "[%s] Replay %s failed (HTTP %u or unreadable/empty body).\n", ObjectRouteName(result.route), verb,
+							result.http.status);
+				LogCloudflareHeaders(result.http);
+				onFailure();
+				return;
+			}
+			onResponse(std::move(result));
+		};
+		SendObjectOnce(routes.primary, method, uuid, map, std::move(body), std::move(onResult), std::move(onFailure));
+	}
+
+	struct StoreTest
+	{
+		UUID_t uuid;
+		std::string map;
+		std::string payload;
+		std::string key;
+	};
+
+	static_function void FinishStoreTest(std::shared_ptr<StoreTest> test, bool passed)
+	{
+		auto onError = [test]()
+		{
+			KZ_LOG_WARN(LogChannel::Replays, "[Store test] FAILED to clean up diagnostic object %s; remove it from the bucket manually.\n",
+						test->key.c_str());
+		};
+		auto onResponse = [test, passed, onError](ObjectResponse result)
+		{
+			KZ_LOG_INFO(LogChannel::Replays, "[Store test] [S3] DELETE: HTTP %u.\n", result.http.status);
+			if ((result.http.status < 200 || result.http.status >= 300) && result.http.status != 404)
+			{
+				LogCloudflareHeaders(result.http);
+				onError();
+				return;
+			}
+			KZ_LOG_INFO(LogChannel::Replays, "[Store test] Diagnostic object removed.\n");
+			if (passed)
+			{
+				KZ_LOG_INFO(LogChannel::Replays, "[Store test] PASSED: upload, HEAD/GET, content verification and cleanup.\n");
+			}
+		};
+		// Delete only this test's fresh UUID, even if the PUT failed after reaching the service.
+		SendObjectOnce(ObjectRoute::S3, HTTP::Method::DELETE_, test->uuid, test->map, {}, onResponse, onError);
+	}
+
+	static_function void RunStoreTest(std::shared_ptr<StoreTest> test, HTTP::Method method)
+	{
+		const char *verb = HTTP::MethodName(method);
+		auto onResponse = [test, method, verb](ObjectResponse result)
+		{
+			const auto &response = result.http;
+			KZ_LOG_INFO(LogChannel::Replays, "[Store test] [%s] %s: HTTP %u.\n", ObjectRouteName(result.route), verb, response.status);
+			LogCloudflareHeaders(response);
+			const bool success = method == HTTP::Method::PUT ? response.status >= 200 && response.status < 300 : response.status == 200;
+			if (!success)
+			{
+				KZ_LOG_WARN(LogChannel::Replays, "[Store test] FAILED at %s. Check the endpoint, permissions and download URL/security rules.\n",
+							verb);
+				FinishStoreTest(test, false);
+				return;
+			}
+			if (method == HTTP::Method::GET)
+			{
+				if (!result.body.has_value() || std::string(result.body->begin(), result.body->end()) != test->payload)
+				{
+					KZ_LOG_WARN(LogChannel::Replays, "[Store test] FAILED: downloaded content does not match the uploaded payload (%zu bytes).\n",
+								test->payload.size());
+					FinishStoreTest(test, false);
+					return;
+				}
+				KZ_LOG_INFO(LogChannel::Replays, "[Store test] [%s] GET content verified (%zu bytes).\n", ObjectRouteName(result.route),
+							test->payload.size());
+				FinishStoreTest(test, true);
+				return;
+			}
+			RunStoreTest(test, method == HTTP::Method::PUT ? HTTP::Method::HEAD : HTTP::Method::GET);
+		};
+		auto onError = [test, verb]()
+		{
+			KZ_LOG_WARN(LogChannel::Replays, "[Store test] FAILED at %s: request setup or transport error (no HTTP response).\n", verb);
+			FinishStoreTest(test, false);
+		};
+		SendObject(method, test->uuid, test->map, method == HTTP::Method::PUT ? test->payload : std::string(), onResponse, onError);
+	}
+
+	void TestConnection()
+	{
+		// HTTP cleanup releases the callbacks and their test state, allowing a new test after reconnecting.
+		static std::weak_ptr<StoreTest> activeTest;
+		if (!activeTest.expired())
+		{
+			KZ_LOG_WARN(LogChannel::Replays, "[Store test] A test is already running.\n");
+			return;
+		}
+		if (!IsS3())
+		{
+			KZ_LOG_WARN(LogChannel::Replays, "[Store test] Set replays/store/provider to s3 before running this command.\n");
+			return;
+		}
+		const auto config = GetS3Config();
+		std::string error;
+		if (!S3::Validate(config, error))
+		{
+			KZ_LOG_WARN(LogChannel::Replays, "[Store test] Invalid S3 configuration: %s.\n", error.c_str());
+			return;
+		}
+		auto test = std::make_shared<StoreTest>();
+		test->map = GetCurrentMap();
+		test->payload = "CS2KZ replay store diagnostic: " + test->uuid.ToString() + "\n";
+		for (unsigned int i = 0; i < 256; i++)
+		{
+			test->payload += static_cast<char>(i);
+		}
+		activeTest = test;
+		test->key = (config.prefix.empty() ? "" : config.prefix + "/") + test->uuid.ToString() + ".replay";
+		KZ_LOG_INFO(LogChannel::Replays,
+					"[Store test] Starting PUT -> HEAD -> GET -> DELETE. Do not reload configuration while the test is running.\n");
+		KZ_LOG_INFO(LogChannel::Replays, "[Store test] Temporary diagnostic object: %s. Cleanup will be attempted after success or failure.\n",
+					test->key.c_str());
+		RunStoreTest(test, HTTP::Method::PUT);
 	}
 
 	// A replay file starts with the little-endian length of its header and the header itself.
@@ -186,16 +462,19 @@ namespace KZ::replaysystem::store
 			FinishUpload(uuid, false);
 			return;
 		}
-		HTTP::Request request(HTTP::Method::PUT, FillURL(KZOptionService::GetOptionStr("replays/store/uploadUrl", ""), uuid, header.map().name()));
-		SetAuthorization(request);
-		request.SetBody(std::string(data.begin(), data.end()), "application/octet-stream");
-		auto onResponse = [uuid](HTTP::Response response)
+		auto onResponse = [uuid, bytes = data.size()](ObjectResponse result)
 		{
+			const auto &response = result.http;
+			const bool s3 = result.route == ObjectRoute::S3;
 			uploadsInFlight--;
 			// A store that refuses to overwrite already has the replay because replay UUIDs are unique.
-			if ((response.status >= 200 && response.status < 300) || response.status == 409 || response.status == 412)
+			if ((response.status >= 200 && response.status < 300) || (!s3 && (response.status == 409 || response.status == 412)))
 			{
 				FinishUpload(uuid, true);
+				if (s3)
+				{
+					KZ_LOG_INFO(LogChannel::Replays, "[S3] Uploaded replay %s (%zu bytes).\n", uuid.ToString().c_str(), bytes);
+				}
 				return;
 			}
 			RetryUpload(uuid, response.status);
@@ -205,7 +484,7 @@ namespace KZ::replaysystem::store
 			uploadsInFlight--;
 			RetryUpload(uuid, 0);
 		};
-		request.Send(onResponse, onError);
+		SendObject(HTTP::Method::PUT, uuid, header.map().name(), std::string(data.begin(), data.end()), onResponse, onError);
 	}
 
 	static_function void StartUpload(const UUID_t &uuid)
@@ -254,12 +533,26 @@ namespace KZ::replaysystem::store
 
 	bool IsEnabled()
 	{
-		return KZOptionService::GetOptionStr("replays/store/uploadUrl", "")[0] != '\0';
+		return IsS3() || HasUploadURL();
 	}
 
 	void Init()
 	{
-		const bool enabled = IsEnabled();
+		const bool s3 = IsS3();
+		const bool enabled = s3 || HasUploadURL();
+		if (s3)
+		{
+			std::string error;
+			if (!S3::Validate(GetS3Config(), error))
+			{
+				KZ_LOG_WARN(LogChannel::Replays, "S3 replay store configuration: %s. Pending uploads are kept on disk.\n", error.c_str());
+			}
+			else
+			{
+				KZ_LOG_INFO(LogChannel::Replays,
+							"S3 replay store configuration is valid locally. Run kz_replay_store_test to verify connectivity and permissions.\n");
+			}
+		}
 		f64 nextAttempt = Plat_FloatTime();
 		for (const auto &[uuid, entry] : ledger::GetEntries())
 		{
@@ -517,11 +810,9 @@ namespace KZ::replaysystem
 			const auto [uuid, map] = search->queue.back();
 			search->queue.pop_back();
 			search->inFlight++;
-			HTTP::Request request(HTTP::Method::HEAD, store::FillURL(KZOptionService::GetOptionStr("replays/store/downloadUrl", ""), uuid,
-																	 map.empty() ? store::GetCurrentMap() : map));
-			store::SetAuthorization(request);
-			auto onResponse = [search, uuid](HTTP::Response response)
+			auto onResponse = [search, uuid](store::ObjectResponse result)
 			{
+				const auto &response = result.http;
 				search->inFlight--;
 				if (response.status == 200)
 				{
@@ -535,7 +826,7 @@ namespace KZ::replaysystem
 				search->inFlight--;
 				CheckNextReplays(search);
 			};
-			request.Send(onResponse, onError);
+			store::SendObject(HTTP::Method::HEAD, uuid, map.empty() ? store::GetCurrentMap() : map, {}, onResponse, onError);
 		}
 		if (search->queue.empty() && search->inFlight == 0 && !search->done)
 		{
@@ -548,7 +839,7 @@ namespace KZ::replaysystem
 	{
 		auto search = std::make_shared<AvailabilitySearch>();
 		search->callback = std::move(callback);
-		const bool storeReadable = store::IsEnabled() && KZOptionService::GetOptionStr("replays/store/downloadUrl", "")[0] != '\0';
+		const bool storeReadable = store::CanDownload();
 		const f64 now = Plat_FloatTime();
 		for (const auto &[uuid, map] : replays)
 		{
@@ -618,7 +909,7 @@ namespace KZ::replaysystem
 		}
 	}
 
-	static_function void SaveDownload(const UUID_t &uuid, std::vector<char> &&data)
+	static_function void SaveDownload(const UUID_t &uuid, std::vector<char> &&data, std::optional<store::ObjectRoute> route = std::nullopt)
 	{
 		const std::string path = std::string(KZ_REPLAY_DOWNLOADS_PATH) + "/" + uuid.ToString() + ".replay";
 		if (!g_asyncFileIO)
@@ -626,11 +917,16 @@ namespace KZ::replaysystem
 			FinishFetch(uuid, "");
 			return;
 		}
-		auto onWritten = [uuid, path](bool success)
+		auto onWritten = [uuid, path, route, bytes = data.size()](bool success)
 		{
 			if (success)
 			{
 				NotifyReplayFileChanged(uuid.ToString().c_str());
+				if (route.has_value())
+				{
+					KZ_LOG_INFO(LogChannel::Replays, "[%s] Downloaded replay %s (%zu bytes) to %s.\n", store::ObjectRouteName(*route),
+								uuid.ToString().c_str(), bytes, path.c_str());
+				}
 			}
 			FinishFetch(uuid, success ? path : "");
 		};
@@ -679,25 +975,21 @@ namespace KZ::replaysystem
 		{
 			return;
 		}
-		const std::string storeUrl = store::IsEnabled() ? std::string(KZOptionService::GetOptionStr("replays/store/downloadUrl", "")) : std::string();
-		if (storeUrl.empty())
+		if (!store::CanDownload())
 		{
 			DownloadReplayFromAPI(uuid);
 			return;
 		}
-		HTTP::Request request(HTTP::Method::GET, store::FillURL(storeUrl, uuid, store::GetCurrentMap()));
-		store::SetAuthorization(request);
-		auto onResponse = [uuid](HTTP::Response response)
+		auto onResponse = [uuid](store::ObjectResponse result)
 		{
-			std::optional<std::vector<char>> body = response.status == 200 ? response.RawBody() : std::nullopt;
-			if (body.has_value() && !body->empty())
+			if (result.body.has_value() && !result.body->empty())
 			{
-				SaveDownload(uuid, std::move(*body));
+				SaveDownload(uuid, std::move(*result.body), result.route);
 				return;
 			}
 			DownloadReplayFromAPI(uuid);
 		};
-		request.Send(onResponse, [uuid]() { DownloadReplayFromAPI(uuid); });
+		store::SendObject(HTTP::Method::GET, uuid, store::GetCurrentMap(), {}, onResponse, [uuid]() { DownloadReplayFromAPI(uuid); });
 	}
 
 	void OnAPIUploadFinished(const UUID_t &uuid, bool uploaded)

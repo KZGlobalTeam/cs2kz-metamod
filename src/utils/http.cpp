@@ -4,6 +4,26 @@ namespace HTTP
 {
 	std::vector<InFlightRequest *> g_InFlightRequests;
 
+	const char *MethodName(Method method)
+	{
+		switch (method)
+		{
+			case Method::GET:
+				return "GET";
+			case Method::HEAD:
+				return "HEAD";
+			case Method::DELETE_:
+				return "DELETE";
+			case Method::POST:
+				return "POST";
+			case Method::PUT:
+				return "PUT";
+			case Method::PATCH:
+				return "PATCH";
+		}
+		return "UNKNOWN";
+	}
+
 	void Request::SetQuery(std::string key, std::string value)
 	{
 		url += hasQueryParams ? "&" : "?";
@@ -47,6 +67,9 @@ namespace HTTP
 			case Method::HEAD:
 				volvoMethod = k_EHTTPMethodHEAD;
 				break;
+			case Method::DELETE_:
+				volvoMethod = k_EHTTPMethodDELETE;
+				break;
 			case Method::POST:
 				volvoMethod = k_EHTTPMethodPOST;
 				break;
@@ -59,24 +82,41 @@ namespace HTTP
 		}
 
 		auto handle = http->CreateHTTPRequest(volvoMethod, url.c_str());
+		auto fail = [http, handle, &onError]()
+		{
+			if (handle != INVALID_HTTPREQUEST_HANDLE)
+			{
+				http->ReleaseHTTPRequest(handle);
+			}
+			if (onError)
+			{
+				onError();
+			}
+		};
+		if (handle == INVALID_HTTPREQUEST_HANDLE || (requireVerifiedCertificate && !http->SetHTTPRequestRequiresVerifiedCertificate(handle, true)))
+		{
+			fail();
+			return;
+		}
 
 		if (method >= Method::POST)
 		{
 			if (!http->SetHTTPRequestRawPostBody(handle, contentType.c_str(), (u8 *)body.data(), body.size()))
 			{
 				KZ_LOG_WARN(LogChannel::General, "[HTTP] Failed to set request body.\n");
-				http->ReleaseHTTPRequest(handle);
-				if (onError)
-				{
-					onError();
-				}
+				fail();
 				return;
 			}
 		}
 
 		for (const auto &[name, value] : headers)
 		{
-			http->SetHTTPRequestHeaderValue(handle, name.c_str(), value.c_str());
+			if (!http->SetHTTPRequestHeaderValue(handle, name.c_str(), value.c_str()))
+			{
+				KZ_LOG_WARN(LogChannel::General, "[HTTP] Failed to set request header.\n");
+				fail();
+				return;
+			}
 		}
 
 		SteamAPICall_t steamCallHandle = k_uAPICallInvalid;
@@ -85,36 +125,13 @@ namespace HTTP
 		{
 			KZ_LOG_WARN(LogChannel::General, "[HTTP] Failed to send HTTP request.\n");
 			// Clean up here because the completion callback will never fire without a call handle.
-			http->ReleaseHTTPRequest(handle);
-			if (onError)
-			{
-				onError();
-			}
+			fail();
 			return;
 		}
 		// Log detailed HTTP requests for debugging.
 		if (LoggingSystem_IsChannelEnabled(GetServiceChannel(LogChannel::General), LS_DETAILED))
 		{
-			std::string methodStr;
-			switch (method)
-			{
-				case Method::GET:
-					methodStr = "GET";
-					break;
-				case Method::HEAD:
-					methodStr = "HEAD";
-					break;
-				case Method::POST:
-					methodStr = "POST";
-					break;
-				case Method::PUT:
-					methodStr = "PUT";
-					break;
-				case Method::PATCH:
-					methodStr = "PATCH";
-					break;
-			}
-			KZ_LOG_DEBUG(LogChannel::General, "[HTTP] Sending HTTP %s request to `%s`\n", methodStr.c_str(), url.c_str());
+			KZ_LOG_DEBUG(LogChannel::General, "[HTTP] Sending HTTP %s request to `%s`\n", MethodName(method), url.c_str());
 			if (!body.empty() && contentType == "application/json")
 			{
 				KZ_LOG_DEBUG(LogChannel::General, "[HTTP] Body: %s\n", body.c_str());
@@ -128,7 +145,8 @@ namespace HTTP
 				KZ_LOG_DEBUG(LogChannel::General, "[HTTP] Headers:\n");
 				for (const auto &[name, value] : headers)
 				{
-					KZ_LOG_DEBUG(LogChannel::General, "[HTTP]   %s: %s\n", name.c_str(), value.c_str());
+					const bool sensitive = !V_stricmp(name.c_str(), "Authorization") || !V_stricmp(name.c_str(), "X-Amz-Security-Token");
+					KZ_LOG_DEBUG(LogChannel::General, "[HTTP]   %s: %s\n", name.c_str(), sensitive ? "[redacted]" : value.c_str());
 				}
 			}
 		}

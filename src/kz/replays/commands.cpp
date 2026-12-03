@@ -26,6 +26,11 @@
 #include <functional>
 extern ReplayWatcher g_ReplayWatcher;
 
+CON_COMMAND_F(kz_replay_store_test, "Test S3 replay uploads and configured downloads, then delete the diagnostic object.", FCVAR_NONE)
+{
+	KZ::replaysystem::store::TestConnection();
+}
+
 namespace KZ::replaysystem::commands
 {
 
