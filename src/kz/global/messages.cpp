@@ -9,7 +9,7 @@ bool KZ::api::messages::handshake::Hello::PlayerInfo::ToJson(Json &json) const
 bool KZ::api::messages::handshake::Hello::ToJson(Json &json) const
 {
 	return json.Set("plugin_version", PLUGIN_FULL_VERSION) && json.Set("plugin_version_checksum", this->checksum)
-		   && json.Set("map", this->currentMapName) && json.Set("players", this->players);
+		   && json.Set("map", this->currentMapName) && json.Set("players", this->players) && json.Set("max_players", this->maxPlayers);
 }
 
 bool KZ::api::messages::handshake::HelloAck::ModeInfo::FromJson(const Json &json)
