@@ -12,6 +12,8 @@
 
 CConVar<bool> kz_replay_playback_skins_enable("kz_replay_playback_skins_enable", FCVAR_NONE, "Enables applying player skins during replay playback.",
 											  true);
+CConVar<bool> kz_replay_playback_weapons_enable("kz_replay_playback_weapons_enable", FCVAR_NONE,
+												"Enables giving and switching recorded weapons during replay playback.", true);
 
 static KZ::replaysystem::data::ReplayPlayback g_currentReplay = {};
 static KZ::replaysystem::data::AsyncLoadStatus g_loadStatus = {};
