@@ -544,6 +544,7 @@ namespace KZ::replaysystem::playback
 		}
 		EconInfo desiredWeapon = replay->weapons[found];
 		gear_slot_t desiredGearSlot = KZ::replaysystem::item::GetWeaponGearSlot(desiredWeapon.mainInfo.itemDef);
+		CHandle<CBasePlayerWeapon> &givenWeapon = replay->givenWeapons[found];
 		if (desiredGearSlot == gear_slot_t::GEAR_SLOT_C4)
 		{
 			// The bot can't keep hold of the C4.
@@ -562,15 +563,15 @@ namespace KZ::replaysystem::playback
 					&& KZ::replaysystem::item::GetWeaponGearSlot(invWeapon->m_AttributeManager().m_Item().m_iItemDefinitionIndex())
 						   == gear_slot_t::GEAR_SLOT_KNIFE)
 				{
-					desiredWeapon = EconInfo(invWeapon);
+					givenWeapon = invWeapon;
 					break;
 				}
 			}
 		}
 
-		EconInfo activeWeapon = player.GetPlayerPawn()->m_pWeaponServices()->m_hActiveWeapon().Get();
+		CBasePlayerWeapon *activeWeapon = player.GetPlayerPawn()->m_pWeaponServices()->m_hActiveWeapon().Get();
 
-		if (desiredWeapon != activeWeapon)
+		if (!activeWeapon || activeWeapon != givenWeapon.Get())
 		{
 			if (desiredWeapon.mainInfo.itemDef == 0)
 			{
@@ -584,7 +585,7 @@ namespace KZ::replaysystem::playback
 			for (i32 i = 0; i < weapons->Count(); i++)
 			{
 				CBasePlayerWeapon *invWeapon = weapons->Element(i).Get();
-				if (desiredWeapon == EconInfo(invWeapon))
+				if (invWeapon && invWeapon == givenWeapon.Get())
 				{
 					cmd.mutable_base()->set_weaponselect(invWeapon->entindex());
 					return;
@@ -619,6 +620,7 @@ namespace KZ::replaysystem::playback
 				newWeapon->m_nNextPrimaryAttackTick(newWeapon->m_nNextPrimaryAttackTick() + clockOffset);
 				newWeapon->m_nNextSecondaryAttackTick(newWeapon->m_nNextSecondaryAttackTick() + clockOffset);
 				KZ::replaysystem::item::ApplyItemAttributesToWeapon(*newWeapon, desiredWeapon);
+				givenWeapon = newWeapon;
 				cmd.mutable_base()->set_weaponselect(newWeapon->entindex());
 			}
 		}
@@ -627,6 +629,7 @@ namespace KZ::replaysystem::playback
 	void InitializeWeapons()
 	{
 		auto replay = data::GetCurrentReplay();
+		replay->givenWeapons.assign(replay->weaponTableSize, {});
 		CCSPlayerController *bot = bot::GetBot();
 		if (!bot)
 		{

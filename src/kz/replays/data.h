@@ -7,6 +7,7 @@
 #include <mutex>
 #include <atomic>
 #include <functional>
+#include <vector>
 
 namespace KZ::replaysystem::compression
 {
@@ -69,6 +70,9 @@ namespace KZ::replaysystem::data
 		bool hasLastMoveData;
 		// Raw bytes because the engine's CUtlVectors inside must not be copied or freed by ReplayPlayback.
 		alignas(CMoveData) u8 lastMoveData[sizeof(CMoveData)];
+		// The weapon given for each entry of weapons.
+		// Held weapons are matched by it rather than by their looks, which can differ from the recording.
+		std::vector<CHandle<CBasePlayerWeapon>> givenWeapons;
 	};
 
 	// Callback function types for async loading
