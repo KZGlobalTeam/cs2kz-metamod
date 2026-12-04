@@ -359,7 +359,7 @@
 	"Can't Finish Run (Missed a Checkpoint Zone)"
 	{
 		"en"		"{darkred}You can't finish your run, because you missed a checkpoint zone."
-		"chi"		"{darkred}你不能完成你的跑图, 因为你错过了一个检查点."
+		"chi"		"{darkred}你不能完成你的跑图, 因为你错过了一个存点."
 		"zho"		"{darkred}你不能完成你的跑圖, 因為你錯過了一個檢查點."
 		"pl"		"{darkred}Nie możesz zakończyć biegu, ponieważ ominąłeś strefę checkpointu."
 		"ru"		"{darkred}Вы не можете финишировать, потому что вы пропустили чекпоинт-зону."
@@ -376,7 +376,7 @@
 	{
 		"#format"	"missed_count:i"
 		"en"		"{darkred}You can't finish your run, because you missed {missed_count} checkpoint zones."
-		"chi"		"{darkred}你不能完成你的跑图, 因为你错过了 {missed_count} 检查点."
+		"chi"		"{darkred}你不能完成你的跑图, 因为你错过了 {missed_count} 存点."
 		"zho"		"{darkred}你不能完成你的跑圖, 因為你錯過了 {missed_count} 檢查點."
 		"pl"		"{darkred}Nie możesz zakończyć biegu, ponieważ ominąłeś {missed_count} stref(y) checkpointu."
 		"ru"		"{darkred}Вы не можете финишировать, потому что вы пропустили {missed_count} чекпоинт-зон."
@@ -667,7 +667,7 @@
 	{
 		"#format"	"time:s"
 		"en"		"{grey}You missed your best server {yellow}Overall{grey} time ({lightred}{time}{grey})."
-		"chi"		"{grey}你错过了你的最佳 {yellow}总{grey} 时长 ({lightred}{time}{grey})."
+		"chi"		"{grey}你错过了你的最佳 {yellow}总体{grey} 时长 ({lightred}{time}{grey})."
 		"zho"		"{grey}你錯過了你的最佳 {yellow}總{grey} 時長 ({lightred}{time}{grey})."
 		"pl"		"{grey}Pominąłeś swój najlepszy czas na serwerze {yellow}Ogólnie{grey} ({lightred}{time}{grey})."
 		"ru"		"{grey}Вы пропустили своё лучшее {yellow}Общее{grey} время на сервере ({lightred}{time}{grey})."
@@ -684,7 +684,7 @@
 	{
 		"#format"	"time:s"
 		"en"		"{grey}You missed your best global {yellow}Overall{grey} time ({lightred}{time}{grey})."
-		"chi"		"{grey}你错过了你的全球最佳 {yellow}总{grey} 时长 ({lightred}{time}{grey})."
+		"chi"		"{grey}你错过了你的全球最佳 {yellow}总体{grey} 时长 ({lightred}{time}{grey})."
 		"zho"		"{grey}你錯過了你的全球最佳 {yellow}總{grey} 時長 ({lightred}{time}{grey})."
 		"pl"		"{grey}Pominąłeś swój najlepszy globalny czas {yellow}Ogólnie{grey} ({lightred}{time}{grey})."
 		"ru"		"{grey}Вы пропустили свое лучшее глобальное {yellow}Общее{grey} время ({lightred}{time}{grey})."
@@ -701,7 +701,7 @@
 	{
 		"#format"	"time:s"
 		"en"		"{grey}You missed the {yellow}Overall{grey} server record time ({lightred}{time}{grey})."
-		"chi"		"{grey}你错过了 {yellow}总{grey} 服务器记录时长 ({lightred}{time}{grey})."
+		"chi"		"{grey}你错过了 {yellow}总体{grey} 服务器记录时长 ({lightred}{time}{grey})."
 		"zho"		"{grey}你錯過了 {yellow}總{grey} 伺服器紀錄時長 ({lightred}{time}{grey})."
 		"pl"		"{grey}Pominąłeś czas rekordu serwera {yellow}Ogólnie{grey} ({lightred}{time}{grey})."
 		"ru"		"{grey}Вы пропустили {yellow}Общий{grey} рекорд сервера ({lightred}{time}{grey})."
@@ -718,7 +718,7 @@
 	{
 		"#format"	"time:s"
 		"en"		"{grey}You missed the {yellow}Overall{grey} global record time ({lightred}{time}{grey})."
-		"chi"		"{grey}你错过了 {yellow}总{grey} 全球记录时长 ({lightred}{time}{grey})."
+		"chi"		"{grey}你错过了 {yellow}总体{grey} 全球记录时长 ({lightred}{time}{grey})."
 		"zho"		"{grey}你錯過了 {yellow}總{grey} 全球紀錄時長 ({lightred}{time}{grey})."
 		"pl"		"{grey}Pominąłeś czas globalnego rekordu {yellow}Ogólnie{grey} ({lightred}{time}{grey})."
 		"ru"		"{grey}Вы пропустили {yellow}Общий{grey} глобальный рекорд ({lightred}{time}{grey})."
@@ -1044,7 +1044,7 @@
 	{
 		"#format"	"volume:.1f"
 		"en"		"{grey}You have set the world record announcement volume to {default}{volume}%%{grey}."
-		"chi"		"{grey}你已将世界纪录的广播音量设置为 {default}{volume}%%{grey}."
+		"chi"		"{grey}你已将世界记录的广播音量设置为 {default}{volume}%%{grey}."
 		"zho"		"{grey}你已將世界紀錄的廣播音量設定為 {default}{volume}%%{grey}."
 		"pl"		"{grey}Ustawiłeś głośność ogłoszenia rekordu świata na {default}{volume}%%{grey}."
 		"ru"		"{grey}Вы установили громкость оповещения мирового рекорда на {default}{volume}%%{grey}."
@@ -1123,7 +1123,7 @@
 	"Safeguard - Enable (PRO)"
 	{
 		"en"		"{grey}Safeguard for {blue}PRO {grey}runs enabled. You can no longer use teleports or issue any command that would stop your timer during a valid run."
-		"chi"		"{grey}{blue}PRO {grey}跑图安全防护已启用. 在有效跑图中, 你将无法使用传送或任何会停止计时器的命令."
+		"chi"		"{grey}{blue}裸跳{grey}跑图安全防护已启用. 在有效跑图中, 你将无法使用传送或任何会停止计时器的命令."
 		"zho"		"{grey}{blue}PRO {grey}跑圖安全防護已啟用. 在有效跑圖中, 你將無法使用傳送或任何會停止計時器的指令."
 		"ru"		"{grey}Защита {blue}PRO {grey}таймера включена. Теперь телепорты и команды, сбрасывающие таймер, деактивированы."
 		"ua"		"{grey}Запобіжник для {blue}PRO {grey}проходжень увімкнено. Ви більше не зможете використовувати телепорти або виконувати команди, які можуть зупинити ваш таймер під час проходження."

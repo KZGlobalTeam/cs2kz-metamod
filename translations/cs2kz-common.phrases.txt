@@ -3,7 +3,7 @@
 	"No Steam Authentication Warning"
 	{
 		"en"		"{darkred}Warning{grey}: You are not currently authenticated with Steam. Your run might not be saved. Type {default}!pc{grey} to check your current authentication status."
-		"chi"		"{darkred}注意{grey}: 你当前未通过Steam身份验证. 你的跳跃可能不会被记录. 输入 {default}!pc{grey} 以检查你的身份认证状态."
+		"chi"		"{darkred}警告{grey}: 你当前未通过 Steam 身份验证. 你的跑图成绩可能不会被保存. 输入 {default}!pc{grey} 以检查你的身份验证状态."
 		"zho"		"{darkred}注意{grey}: 你目前尚未通過 Steam 身分驗證。你的跳躍紀錄可能不會被儲存。輸入 {default}!pc{grey} 以檢查目前的身分驗證狀態。"
 		"pl"		"{darkred}UWAGA!{grey}: Nie jesteś uwierzytelniony za pomocą Steam. Twój przebieg może nie być zapisany. Wpisz na czacie {default}!pc{grey} by sprawdzić swój status uwierzytelnienia."
 		"ru"		"{darkred}Внимание{grey}: Вы не аутентфицированы в Steam. Ваше прохождение может не сохраниться. Напишите {default}!pc{grey}, чтобы проверить ваш текущий статус аутентификации."
@@ -37,7 +37,7 @@
 	{
 		"#format"	"player:s"
 		"en"		"{grey}Player {default}{player}{grey} is authenticated with Steam."
-		"chi"		"{grey}玩家 {default}{player}{grey} 已通过Steam身份认证."
+		"chi"		"{grey}玩家 {default}{player}{grey} 已通过Steam身份验证."
 		"zho"		"{grey}玩家 {default}{player}{grey} 已通過 Steam 身分驗證。"
 		"pl"		"{grey}Gracz {default}{player}{grey} jest uwierzytelniony poprzez Steam."
 		"ru"		"{grey}Игрок {default}{player}{grey} аутентифицирован в Steam."
@@ -55,7 +55,7 @@
 	{
 		"#format"	"player:s"
 		"en"		"{grey}Player {default}{player}{grey} is currently {yellow}not{grey} authenticated with Steam."
-		"chi"		"{grey}玩家 {default}{player}{grey}当前 {yellow}未通过{grey} Steam身份认证."
+		"chi"		"{grey}玩家 {default}{player}{grey}当前 {yellow}未通过{grey} Steam身份验证."
 		"zho"		"{grey}玩家 {default}{player}{grey} 目前 {yellow}尚未通過{grey} Steam 身分驗證。"
 		"pl"		"{grey}Gracz {default}{player}{grey} aktualnie {yellow}nie{grey} jest uwierzytelniony poprzez Steam."
 		"ru"		"{grey}Игрок {default}{player}{grey} в данный момент {yellow}не{grey} аутентифицирован в Steam."
@@ -105,18 +105,21 @@
 	"Not In Control"
 	{
 		"en"		"{darkred}You can't do that while you are not controlling your player."
+		"chi"		"{darkred}你未控制自己的角色时无法执行此操作."
 		"ua"		"{darkred}Ви не можете цього зробити, поки не керуєте своїм персонажем."
 		"nl"		"{darkred}Je kunt dit niet doen zolang je je speler niet bestuurt."
 	}
 	"Away Restored"
 	{
 		"en"		"{grey}Welcome back! Your player and run were kept while you were away."
+		"chi"		"{grey}欢迎回来！你暂离期间，角色和跑图进度已保留."
 		"ua"		"{grey}З поверненням! Ваш персонаж та проходження були збережені, поки вас не було."
 		"nl"		"{grey}Welkom terug! Je speler en run zijn bewaard terwijl je weg was."
 	}
 	"Away Restored (Paused)"
 	{
 		"en"		"{grey}Welcome back! Your player and run were kept while you were away. Your timer is paused, {default}!pause {grey}to resume."
+		"chi"		"{grey}欢迎回来！你暂离期间，角色和跑图进度已保留。计时器已暂停，输入 {default}!pause {grey}继续."
 		"ua"		"{grey}З поверненням! Ваш персонаж та проходження були збережені, поки вас не було. Ваш таймер на паузі, {default}!pause {grey}, щоб відновити."
 		"nl"		"{grey}Welkom terug! Je speler en run zijn bewaard terwijl je weg was. Je timer is gepauzeerd, typ {default}!pause {grey}om te hervatten."
 	}
@@ -144,6 +147,7 @@
 	"Picker - No Players"
 	{
 		"en"		"No players to pick."
+		"chi"		"没有可选择的玩家."
 		"ua"		"Немає гравців для вибору."
 		"nl"		"Geen spelers om te kiezen."
 	}
@@ -151,6 +155,7 @@
 	{
 		"#format"	"name:s"
 		"en"		"{default}{name}{grey} left the server."
+		"chi"		"{default}{name}{grey} 离开了服务器."
 		"ua"		"{default}{name}{grey} покинув сервер."
 		"nl"		"{default}{name}{grey} heeft de server verlaten."
 	}

@@ -40,7 +40,7 @@
 	"Menu - Panel Sub"
 	{
 		"en"		"The legacy centre-screen HUD; also affects the legacy layout HUD style"
-		"chi"		"旧版屏幕中心 HUD; 同时影响旧版布局 HUD 样式"
+		"chi"		"旧版屏幕中心 HUD; 同时影响旧版布局 HUD 风格"
 		"zho"		"舊版畫面中央 HUD；也會影響舊版配置式 HUD 樣式"
 		"ua"		"Центральний HUD старого зразка; також впливає на стиль HUD старого компонування"
 		"ru"		"Старый HUD по центру экрана; также влияет на стиль старого HUD"
@@ -103,7 +103,7 @@
 	"Menu - Game HUD All Sub"
 	{
 		"en"		"The only way to hide chat and the radar. Also applies to anyone spectating you directly"
-		"chi"		"这是隐藏聊天栏和雷达的唯一方式，也会影响直接观战你的玩家"
+		"chi"		"这是隐藏聊天和雷达的唯一方式，也会影响直接观察你的玩家"
 		"zho"		"這是隱藏聊天欄與雷達的唯一方式，也會影響直接觀戰你的玩家"
 		"ru"		"Единственный способ скрыть чат и радар. Также скрывает их от наблюдателей"
 		"ua"		"Єдиний спосіб приховати чат і радар. Також застовується для спостерігачів"
@@ -112,7 +112,7 @@
 	"Menu - Game HUD Spectators Sub"
 	{
 		"en"		"Also applies to anyone spectating you directly"
-		"chi"		"也会影响直接观战你的玩家"
+		"chi"		"也会影响直接观察你的玩家"
 		"zho"		"也會影響直接觀戰你的玩家"
 		"ru"		"Также скрывает от наблюдателей"
 		"ua"		"Також застосовується для спостерігачів"
@@ -732,25 +732,28 @@
 	"Menu - Color Deadstrafe"
 	{
 		"en"		"Deadstrafe color"
+		"chi"		"弱加速颜色"
 		"ua"		"Колір Deadstrafe"
 		"nl"		"Deadstrafe-kleur"
 	}
 	"Menu - Deadstrafe"
 	{
 		"en"		"Show deadstrafe"
+		"chi"		"显示弱加速"
 		"ua"		"Показати Deadstrafe"
 		"nl"		"Toon deadstrafe"
 	}
 	"Menu - Deadstrafe Sub"
 	{
 		"en"		"Recolors the value while air acceleration is cut to a quarter, from rising slower than 140 u/s"
+		"chi"		"当空中加速降为四分之一（因空中加速速率度低于 140 u/s）时，为该数值重新着色"
 		"ua"		"Змінює колір швидкості, коли прискорення в повітрі падає до чверті та при зростанні <140 u/s"
 		"nl"		"Geeft de waarde een andere kleur zolang de luchtversnelling tot een kwart is teruggebracht, doordat je langzamer stijgt dan 140 u/s"
 	}
 	"Menu - Color Pro"
 	{
 		"en"		"PRO color"
-		"chi"		"PRO 颜色"
+		"chi"		"裸跳颜色"
 		"zho"		"PRO 顏色"
 		"ua"		"Колір PRO"
 		"ru"		"Цвет PRO"
@@ -1506,24 +1509,28 @@
 	"Menu - Spectate Pause"
 	{
 		"en"		"Pause while spectating"
+		"chi"		"观察时暂停"
 		"ua"		"Пауза під час спостереження"
 		"nl"		"Pauzeren tijdens spectaten"
 	}
 	"Menu - Spectate Pause Sub"
 	{
 		"en"		"Pauses the timer once your player stands still while you spectate"
+		"chi"		"观察时若角色静止，则暂停计时器"
 		"ua"		"Ставить таймер на паузу, коли ваш гравець стоїть на місці під час спостереження"
 		"nl"		"Pauzeert de timer zodra je speler stilstaat terwijl je spectate"
 	}
 	"Menu - Spectate Resume"
 	{
 		"en"		"Resume after spectating"
+		"chi"		"结束观察后继续"
 		"ua"		"Відновити після спостереження"
 		"nl"		"Hervatten na spectaten"
 	}
 	"Menu - Spectate Resume Sub"
 	{
 		"en"		"Resumes a paused timer when you stop spectating"
+		"chi"		"停止观察时继续已暂停的计时器"
 		"ua"		"Відновлює таймер після того, як ви виходите з режиму спостереження"
 		"nl"		"Hervat een gepauzeerde timer wanneer je stopt met spectaten"
 	}
@@ -1575,7 +1582,7 @@
 	"Menu - Safeguard Pro"
 	{
 		"en"		"On (PRO)"
-		"chi"		"开 (PRO)"
+		"chi"		"开 (裸跳)"
 		"zho"		"開 (PRO)"
 		"ua"		"Увімкнено (PRO)"
 		"ru"		"Вкл (PRO)"
@@ -1629,7 +1636,7 @@
 	"Menu - Compare Server Record"
 	{
 		"en"		"Server record"
-		"chi"		"服务器纪录"
+		"chi"		"服务器记录"
 		"zho"		"伺服器紀錄"
 		"ua"		"Рекорд сервера"
 		"ru"		"Рекорд сервера"
@@ -1638,7 +1645,7 @@
 	"Menu - Compare World Record"
 	{
 		"en"		"World record"
-		"chi"		"世界纪录"
+		"chi"		"世界记录"
 		"zho"		"世界紀錄"
 		"ua"		"Світовий рекорд"
 		"ru"		"Мировой рекорд"
@@ -1647,7 +1654,7 @@
 	"Menu - Jumpstats"
 	{
 		"en"		"Jumpstats"
-		"chi"		"起跳数据"
+		"chi"		"跳跃数据"
 		"zho"		"跳躍數據"
 		"ua"		"Статистика стрибків"
 		"ru"		"Статистика прыжков"
@@ -1656,7 +1663,7 @@
 	"Menu - JS Reporting"
 	{
 		"en"		"Report my jumps"
-		"chi"		"报告我的跳跃"
+		"chi"		"显示我的跳跃数据"
 		"zho"		"顯示我的跳躍數據"
 		"ua"		"Повідомляти про мої стрибки"
 		"ru"		"Показывать мои прыжки"
@@ -1698,7 +1705,7 @@
 	"Menu - JS Report Type Chat"
 	{
 		"en"		"Chat"
-		"chi"		"聊天栏"
+		"chi"		"聊天"
 		"zho"		"聊天欄"
 		"pl"		"Czat"
 		"nl"		"Chat"
@@ -1720,7 +1727,7 @@
 	"Menu - JS Always Sub"
 	{
 		"en"		"Report every jump, ignoring the tier thresholds below"
-		"chi"		"报告每次跳跃, 忽略下方的等级阈值"
+		"chi"		"显示每次跳跃, 忽略下方的评级阈值"
 		"zho"		"顯示每次跳躍，忽略下方的等級門檻"
 		"ua"		"Повідомляти про кожен стрибок, ігноруючи встановлені пороги нижче"
 		"ru"		"Показывать каждый прыжок, игнорируя установленный порог"
@@ -1729,7 +1736,7 @@
 	"Menu - JS Always"
 	{
 		"en"		"Report every jump"
-		"chi"		"报告每次跳跃"
+		"chi"		"显示每次跳跃"
 		"zho"		"顯示每次跳躍"
 		"ua"		"Повідомляти про кожен стрибок"
 		"ru"		"Показывать каждый прыжок"
@@ -1738,7 +1745,7 @@
 	"Menu - JS Extended Stats"
 	{
 		"en"		"Extended chat stats"
-		"chi"		"聊天栏扩展统计"
+		"chi"		"聊天扩展统计"
 		"zho"		"聊天欄擴展統計"
 		"ua"		"Розширена статистика в чаті"
 		"ru"		"Подробная статистика в чате"
@@ -1747,7 +1754,7 @@
 	"Menu - JS Failstats"
 	{
 		"en"		"Failstats"
-		"chi"		"失败统计"
+		"chi"		"失败数据"
 		"zho"		"失敗跳躍統計"
 		"ua"		"Статистика невдалих стрибків"
 		"ru"		"Статистика недолётов"
@@ -1756,7 +1763,7 @@
 	"Menu - JS Failstats Console"
 	{
 		"en"		"Failstats in console"
-		"chi"		"控制台失败统计"
+		"chi"		"控制台失败数据"
 		"zho"		"在控制台顯示失敗跳躍統計"
 		"ua"		"Статистика невдалих стрибків в консолі"
 		"ru"		"Статистика недолётов в консоли"
@@ -1765,7 +1772,7 @@
 	"Menu - JS Min Tier"
 	{
 		"en"		"Minimum chat tier"
-		"chi"		"聊天框跳跃数据最低等级"
+		"chi"		"聊天跳跃数据最低评级"
 		"zho"		"聊天欄跳躍數據最低等級"
 		"ua"		"Мінімальний поріг стрибку для відображення в чаті"
 		"ru"		"Минимальный tier в чате"
@@ -1774,7 +1781,7 @@
 	"Menu - JS Min Tier HUD"
 	{
 		"en"		"Minimum HUD tier"
-		"chi"		"HUD 跳跃数据最低等级"
+		"chi"		"HUD 跳跃数据最低评级"
 		"zho"		"HUD 跳躍數據最低等級"
 		"ua"		"Мінімальний поріг стрибку для відображення в HUD"
 		"ru"		"Минимальный tier в HUD"
@@ -1783,7 +1790,7 @@
 	"Menu - JS Min Tier Console"
 	{
 		"en"		"Minimum console tier"
-		"chi"		"控制台跳跃数据最低等级"
+		"chi"		"控制台跳跃数据最低评级"
 		"zho"		"控制台跳躍數據最低等級"
 		"ua"		"Мінімальний поріг стрибку для відображення в консолі"
 		"ru"		"Минимальный tier в консоли"
@@ -1792,7 +1799,7 @@
 	"Menu - JS Sound Min Tier"
 	{
 		"en"		"Minimum sound tier"
-		"chi"		"跳跃提示音最低等级"
+		"chi"		"跳跃音效最低评级"
 		"zho"		"跳躍提示音最低等級"
 		"ua"		"Мінімальний поріг стрибку для відтворення звукового ефекту"
 		"ru"		"Минимальный tier для звуков"
@@ -1801,7 +1808,7 @@
 	"Menu - JS Broadcast Min Tier"
 	{
 		"en"		"Minimum broadcast tier"
-		"chi"		"广播跳跃数据最低等级"
+		"chi"		"广播跳跃数据最低评级"
 		"zho"		"廣播跳躍數據最低等級"
 		"ua"		"Мінімальний поріг стрибку для трансляції в чаті"
 		"ru"		"Минимальный tier для трансляций прыжков в чате"
@@ -1810,7 +1817,7 @@
 	"Menu - JS Broadcast Min Tier Console"
 	{
 		"en"		"Minimum broadcast console tier"
-		"chi"		"控制台广播跳跃数据最低等级"
+		"chi"		"控制台广播跳跃数据最低评级"
 		"zho"		"控制台廣播跳躍數據最低等級"
 		"ua"		"Мінімальний поріг стрибку для трансляції в консолі"
 		"ru"		"Минимальный tier для трансляций прыжков в консоли"
@@ -1819,7 +1826,7 @@
 	"Menu - JS Broadcast Sound Min Tier"
 	{
 		"en"		"Minimum broadcast sound tier"
-		"chi"		"广播跳跃数据音效最低等级"
+		"chi"		"广播跳跃数据音效最低评级"
 		"zho"		"廣播跳躍數據音效最低等級"
 		"ua"		"Мінімальний поріг стрибку для трансляції звукового ефекту"
 		"ru"		"Минимальный tier для трансляций звуков"
@@ -1927,7 +1934,7 @@
 	"Menu - Paint"
 	{
 		"en"		"Paint"
-		"chi"		"涂色"
+		"chi"		"喷漆"
 		"zho"		"塗色"
 		"ua"		"Кольорова мітка"
 		"ru"		"Краска"
@@ -1945,7 +1952,7 @@
 	"Menu - Show All Paint"
 	{
 		"en"		"Show everyone's paint"
-		"chi"		"显示所有人的涂色"
+		"chi"		"显示所有人的喷漆"
 		"zho"		"顯示所有玩家的塗色"
 		"ua"		"Показувати кольорові мітки всіх гравців"
 		"ru"		"Показать краску других"
@@ -2055,18 +2062,21 @@
 	"Prefs - Export Lines Note"
 	{
 		"en"		"Each line holds one menu page. Leave out a line or a key=value pair to skip it.\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
+		"chi"		"每行对应一个菜单页。省略某行或某个 key=value 键值对即可跳过它。\nkz_exportprefs <page> 仅导出名称以 <page> 开头的页，例如 kz_exportprefs hud."
 		"nl"		"Elke regel bevat één menupagina. Laat een regel of een key=value-paar weg om die over te slaan.\nkz_exportprefs <page> exporteert alleen de pagina's waarvan de naam begint met <page>, bijvoorbeeld kz_exportprefs hud."
 	}
 	"Prefs - Unknown Section"
 	{
 		"#format"	"name:s"
 		"en"		"{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
+		"chi"		"{grey}没有以 {default}{name}{grey} 开头的偏好页。页名已列在控制台."
 		"nl"		"{grey}Er is geen voorkeurspagina die begint met {default}{name}{grey}. De paginanamen staan in je console."
 	}
 	"Prefs - Section List"
 	{
 		"#format"	"names:s"
 		"en"		"Preference pages: {names}"
+		"chi"		"偏好页：{names}"
 		"nl"		"Voorkeurspagina's: {names}"
 	}
 	"Menu - Unavailable"
@@ -2153,7 +2163,7 @@
 	"Menu - JS History Sub"
 	{
 		"en"		"Your last few jumps, stacked next to the panel"
-		"chi"		"最近几次跳跃记录，排列在面板旁边"
+		"chi"		"最近几次跳跃数据，排列在面板旁边"
 		"zho"		"最近幾次跳躍紀錄，排列在面板旁邊"
 		"ua"		"Ваші останні кілька стрибків, будуть розташовані над панеллю"
 		"ru"		"Ваши предыдущие прыжки, рядом с панелью"
@@ -2207,7 +2217,7 @@
 	"Menu - JS Field Strafes"
 	{
 		"en"		"Strafes"
-		"chi"		"加速"
+		"chi"		"加速次数"
 		"zho"		"Strafe 次數"
 		"ua"		"Стрейфи"
 		"ru"		"Strafes"
@@ -2297,7 +2307,7 @@
 	"Menu - JS Field Offset"
 	{
 		"en"		"Offset"
-		"chi"		"位移"
+		"chi"		"落差"
 		"zho"		"位移"
 		"ua"		"Зсув"
 		"ru"		"Сдвиг"
@@ -2351,7 +2361,7 @@
 	"Menu - JS Field Order Sub"
 	{
 		"en"		"Only the fields that are on are listed. The chat and the HUD panel share the order"
-		"chi"		"仅列出已启用的项目；聊天栏与 HUD 面板共用相同顺序"
+		"chi"		"仅列出已启用的项目；聊天与 HUD 面板共用相同顺序"
 		"zho"		"僅列出已啓用的項目；聊天欄與 HUD 面板共用相同順序"
 		"ua"		"Відображаються лише увімкнені елементи. Порядок відображення в чаті та HUD є однаковим"
 		"ru"		"Отображены только включенные элементы. Порядок одинаков в чате и HUD."
@@ -2360,7 +2370,7 @@
 	"Menu - JS Field Extended Sub"
 	{
 		"en"		"In chat, only on the extended stats line"
-		"chi"		"在聊天栏中，仅显示在扩展统计行"
+		"chi"		"在聊天中，仅显示在扩展统计行"
 		"zho"		"在聊天欄中，僅顯示在擴展統計行"
 		"ua"		"Відображається в чаті лише при увімкненій розширеній статистиці"
 		"ru"		"В чате, только в расширенной статистике"
@@ -2405,7 +2415,7 @@
 	"Menu - Course Show Pro"
 	{
 		"en"		"Pro record"
-		"chi"		"PRO 记录"
+		"chi"		"裸跳记录"
 		"zho"		"PRO 紀錄"
 		"ua"		"Pro рекорд"
 		"ru"		"Pro рекорд"
@@ -2486,18 +2496,21 @@
 	"Menu - Course Show Route"
 	{
 		"en"		"Route progress"
+		"chi"		"跳图进度"
 		"ua"		"Прогрес маршруту"
 		"nl"		"Voortgang langs de route"
 	}
 	"Menu - Course Show Route Sub"
 	{
 		"en"		"How far along the course you are, measured on the record run's route"
+		"chi"		"你跳图的进度，按记录跑图的路线衡量"
 		"ua"		"Як далеко ви просунулися по маршруту, вимірюється за рекордним проходженням"
 		"nl"		"Hoe ver je op de route bent, gemeten langs het pad van de recordrun"
 	}
 	"Menu - Course Show Route Label"
 	{
 		"en"		"Route progress label"
+		"chi"		"跳图进度标签"
 		"ua"		"Надпис прогресу маршруту"
 		"nl"		"Label voor voortgang langs de route"
 	}
@@ -2513,7 +2526,7 @@
 	"Menu - Course Show Records Sub"
 	{
 		"en"		"The world record and your gap to it, or the server record on a non-global map"
-		"chi"		"显示世界纪录及你与它的时间差；非全球地图则显示服务器纪录"
+		"chi"		"显示世界记录及你与它的时间差；非全球地图则显示服务器记录"
 		"zho"		"顯示世界紀錄及你與它的時間差；非全球排名地圖則顯示伺服器紀錄"
 		"ua"		"Світовий рекорд і ваше відставання від нього, або рекорд сервера на неглобальній карті"
 		"ru"		"Мировой рекорд и ваша с ним разница, либо рекорд сервера на неглобальной карте"
@@ -2522,30 +2535,35 @@
 	"Menu - Race"
 	{
 		"en"		"Race"
+		"chi"		"比赛"
 		"ua"		"Перегони"
 		"nl"		"Race"
 	}
 	"Menu - Race Time Left"
 	{
 		"en"		"Time left"
+		"chi"		"剩余时间"
 		"ua"		"Залишок часу"
 		"nl"		"Resterende tijd"
 	}
 	"Menu - Race Time Left Sub"
 	{
 		"en"		"Count down the time left instead of showing the time limit once a race starts"
+		"chi"		"比赛开始后倒计时剩余时间，而非显示时间限制"
 		"ua"		"Показує залишок часу, замість того, щоб показувати ліміт часу після старту перегонів"
 		"nl"		"Tel de resterende tijd af in plaats van de tijdslimiet te tonen zodra een race begint"
 	}
 	"Menu - Race PB"
 	{
 		"en"		"Personal best"
+		"chi"		"个人最佳"
 		"ua"		"Особистий рекорд"
 		"nl"		"Persoonlijk record"
 	}
 	"Menu - Race PB Sub"
 	{
 		"en"		"Your fastest time in the current race, in a fastest time race"
+		"chi"		"在最快时间赛制的比赛中，你在当前比赛的最快时间"
 		"ua"		"Ваш найшвидший час у поточних перегонах на швидкість"
 		"nl"		"Je snelste tijd in de huidige race, bij een race om de snelste tijd"
 	}

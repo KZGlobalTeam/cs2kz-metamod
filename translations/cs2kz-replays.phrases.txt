@@ -218,7 +218,7 @@
 		// Distance: 123.45 | 12% Sync | 245.56 Pre | 345.56 Max | 0.876 Air
 		"#format"	"type:s,distance:.2f,syncPercent:.0f,preDistance:.2f,maxDistance:.2f,airTime:.3f"
 		"en"		"Replay Type: {type}\nDistance: {distance} | {syncPercent}%% Sync | {preDistance} Pre | {maxDistance} Max | {airTime} Air"
-		"chi"		"回放类型: {type}\n距离: {distance} | {syncPercent}%% 同步 | {preDistance} 地速 | {maxDistance} 空速 | {airTime} 滞空"
+		"chi"		"回放类型: {type}\n距离: {distance} | {syncPercent}%% 同步率 | {preDistance} 地速 | {maxDistance} 空速 | {airTime} 滞空"
 		"zho"		"回放類型: {type}\n距離: {distance} | {syncPercent}%% 同步 | {preDistance} 地速 | {maxDistance} 空速 | {airTime} 滯空"
 		"pl"		"Typ powtórki: {type}\nDystans: {distance} | {syncPercent}%% synchronizacji | {preDistance} pre | {maxDistance} max | {airTime} w powietrzu"
 		"ru"		"Тип повтора: {type}\nДистанция: {distance} | {syncPercent}%% Синхр. | {preDistance} Pre | {maxDistance} Макс. | {airTime} Air"
@@ -233,7 +233,7 @@
 		// Distance: 123.45 | 250 Block | 12% Sync | 245.56 Pre | 345.56 Max | 0.876 Air
 		"#format"	"type:s,distance:.2f,blockDistance:d,syncPercent:.0f,preDistance:.2f,maxDistance:.2f,airTime:.3f"
 		"en"		"Replay Type: {type}\nDistance: {distance} | {blockDistance} Block | {syncPercent}%% Sync | {preDistance} Pre | {maxDistance} Max | {airTime} Air"
-		"chi"		"回放类型: {type}\n距离: {distance} | {blockDistance} 板子 | {syncPercent}%% 同步 | {preDistance} 地速 | {maxDistance} 空速 | {airTime} 滞空"
+		"chi"		"回放类型: {type}\n距离: {distance} | {blockDistance} 板子 | {syncPercent}%% 同步率 | {preDistance} 地速 | {maxDistance} 空速 | {airTime} 滞空"
 		"zho"		"回放類型: {type}\n距離: {distance} | {blockDistance} 板子 | {syncPercent}%% 同步 | {preDistance} 地速 | {maxDistance} 空速 | {airTime} 滯空"
 		"pl"		"Typ powtórki: {type}\nDystans: {distance} | {blockDistance} blok | {syncPercent}%% synchronizacji | {preDistance} pre | {maxDistance} max | {airTime} w powietrzu"
 		"ru"		"Тип повтора: {type}\nДистанция: {distance} | {blockDistance} Блок | {syncPercent}%% Синхр. | {preDistance} Pre | {maxDistance} Макс. | {airTime} Air"
@@ -323,6 +323,7 @@
 	{
 		"#format"	"timescale:.2f"
 		"en"		"{grey}Replay timescale set to {default}{timescale}x{grey}."
+		"chi"		"{grey}回放倍速已设为 {default}{timescale}x{grey}."
 		"ua"		"{grey}Швидкість відтворення встановлена на {default}{timescale}x{grey}."
 		"nl"		"{grey}Replay-tijdschaal ingesteld op {default}{timescale}x{grey}."
 	}
@@ -330,12 +331,14 @@
 	{
 		"#format"	"timescale:.2f"
 		"en"		"{grey}Current replay timescale: {default}{timescale}x{grey}."
+		"chi"		"{grey}当前回放倍速：{default}{timescale}x{grey}."
 		"ua"		"{grey}Поточна швидкість відтворення повтору: {default}{timescale}x{grey}."
 		"nl"		"{grey}Huidige replay-tijdschaal: {default}{timescale}x{grey}."
 	}
 	"Replay - Usage Timescale"
 	{
 		"en"		"{grey}Usage: kz_rptimescale <scale> (Examples: 0.1, 0.5, 2, 5. 0 pauses the replay)"
+		"chi"		"{grey}用法：kz_rptimescale <scale>（例如：0.1、0.5、2、5。0 表示暂停回放）"
 		"ua"		"{grey}Використання: kz_rptimescale <значення> (Наприклад: 0.1, 0.5, 2, 5. 0 призупиняє повтор)"
 		"nl"		"{grey}Gebruik: kz_rptimescale <schaal> (Voorbeelden: 0.1, 0.5, 2, 5. 0 pauzeert de replay)"
 	}
@@ -343,6 +346,7 @@
 	{
 		"#format"	"max:.0f"
 		"en"		"{darkred}Invalid timescale. It must be a number between 0 and {max}."
+		"chi"		"{darkred}无效的倍速。必须是 0 到 {max} 之间的数字."
 		"ua"		"{darkred}Невірна швидкість відтворення. Вона повинна бути числом між 0 та {max}."
 		"nl"		"{darkred}Ongeldige tijdschaal. Het moet een getal tussen 0 en {max} zijn."
 	}
@@ -409,6 +413,7 @@
 	{
 		"#format"	"name:s"
 		"en"		"{grey}Couldn't move you to spectator mode. Type {default}!spec {name}{grey} to watch the replay."
+		"chi"		"{grey}无法将你切换到观察模式。输入 {default}!spec {name}{grey} 观看回放."
 		"ua"		"{grey}Не вдалося перевести вас у режим спостерігача. Введіть {default}!spec {name}{grey}, щоб переглянути повтор."
 		"nl"		"{grey}Je kon niet naar de spectatormodus worden verplaatst. Typ {default}!spec {name}{grey} om de replay te bekijken."
 	}
@@ -897,7 +902,7 @@
 	"Replay Table Header - Strafes"
 	{
 		"en"		"Strafes"
-		"chi"		"加速"
+		"chi"		"加速次数"
 		"zho"		"加速"
 		"pl"		"Strejfy"
 		"ru"		"Стрейфы"
@@ -1063,48 +1068,56 @@
 	"Replay Controls - Not Watching"
 	{
 		"en"		"{grey}Spectate the replay bot in first or third person to use the replay controls."
+		"chi"		"{grey}以第一或第三人称观察回放机器人，才能使用回放控制."
 		"ua"		"{grey}Спостерігайте за ботом повтору від першої або третьої особи, щоб використовувати панель керування повтором."
 		"nl"		"{grey}Spectate de replaybot in eerste of derde persoon om de replaybediening te gebruiken."
 	}
 	"Replay Controls - Show Cursor"
 	{
 		"en"		"Show cursor"
+		"chi"		"显示光标"
 		"ua"		"Показати курсор"
 		"nl"		"Cursor tonen"
 	}
 	"Replay Controls - Hide Cursor"
 	{
 		"en"		"Hide cursor"
+		"chi"		"隐藏光标"
 		"ua"		"Сховати курсор"
 		"nl"		"Cursor verbergen"
 	}
 	"Replay Controls - Skip Breather"
 	{
 		"en"		"Skip breather"
+		"chi"		"跳过间歇"
 		"ua"		"Перейти до початку"
 		"nl"		"Pauze overslaan"
 	}
 	"Replay Controls - Skip Pause"
 	{
 		"en"		"Skip pause"
+		"chi"		"跳过暂停"
 		"ua"		"Пропустити паузу"
 		"nl"		"Pauze overslaan"
 	}
 	"Replay Controls - Tick"
 	{
 		"en"		"Tick"
+		"chi"		"Tick"
 		"ua"		"Тік"
 		"nl"		"Tick"
 	}
 	"Replay Controls - Previous Tick"
 	{
 		"en"		"-1t"
+		"chi"		"-1t"
 		"ua"		"-1t"
 		"nl"		"-1t"
 	}
 	"Replay Controls - Next Tick"
 	{
 		"en"		"+1t"
+		"chi"		"+1t"
 		"ua"		"+1t"
 		"nl"		"+1t"
 	}
@@ -1112,6 +1125,7 @@
 	{
 		"#format"	"index:d,time:s"
 		"en"		"Split {index}  {time}"
+		"chi"		"分段 {index}  {time}"
 		"ua"		"Спліт {index}  {time}"
 		"nl"		"Split {index} {time}"
 	}
@@ -1119,6 +1133,7 @@
 	{
 		"#format"	"index:d,time:s"
 		"en"		"Checkpoint {index}  {time}"
+		"chi"		"检查点 {index}  {time}"
 		"ua"		"Чекпоінт {index}  {time}"
 		"nl"		"Checkpoint {index} {time}"
 	}
@@ -1126,72 +1141,84 @@
 	{
 		"#format"	"index:d,time:s"
 		"en"		"Stage {index}  {time}"
+		"chi"		"阶段 {index}  {time}"
 		"ua"		"Етап {index}  {time}"
 		"nl"		"Stage {index} {time}"
 	}
 	"Replay Controls - Zone Split"
 	{
 		"en"		"Split"
+		"chi"		"分段"
 		"ua"		"Спліт"
 		"nl"		"Split"
 	}
 	"Replay Controls - Zone Checkpoint"
 	{
 		"en"		"Checkpoint"
+		"chi"		"检查点"
 		"ua"		"Чекпоінт"
 		"nl"		"Checkpoint"
 	}
 	"Replay Controls - Zone Stage"
 	{
 		"en"		"Stage"
+		"chi"		"阶段"
 		"ua"		"Етап"
 		"nl"		"Stage"
 	}
 	"Replay Controls - Zone Teleport"
 	{
 		"en"		"Teleport"
+		"chi"		"传送"
 		"ua"		"Телепорт"
 		"nl"		"Teleport"
 	}
 	"Replay Controls - Time"
 	{
 		"en"		"Time"
+		"chi"		"时间"
 		"ua"		"Час"
 		"nl"		"Tijd"
 	}
 	"Replay Controls - Hide Controls"
 	{
 		"en"		"Hide controls"
+		"chi"		"隐藏控制"
 		"ua"		"Сховати панель"
 		"nl"		"Bediening verbergen"
 	}
 	"Replays - Window Title"
 	{
 		"en"		"Replays"
+		"chi"		"回放"
 		"ua"		"Повтори"
 		"nl"		"Replays"
 	}
 	"Replays - Window Runs"
 	{
 		"en"		"Runs"
+		"chi"		"记录"
 		"ua"		"Проходження"
 		"nl"		"Runs"
 	}
 	"Replays - Window Jumps"
 	{
 		"en"		"Jumps"
+		"chi"		"跳跃"
 		"ua"		"Стрибки"
 		"nl"		"Sprongen"
 	}
 	"Replays - Window Manual"
 	{
 		"en"		"Manual"
+		"chi"		"手动"
 		"ua"		"Ручні"
 		"nl"		"Handmatig"
 	}
 	"Replays - Window TPs"
 	{
 		"en"		"TPs"
+		"chi"		"传送"
 		"ua"		"TPs"
 		"nl"		"TPs"
 	}
@@ -1199,18 +1226,21 @@
 	{
 		"#format"	"filters:s"
 		"en"		"Filters: {filters}"
+		"chi"		"筛选：{filters}"
 		"ua"		"Фільтри: {filters}"
 		"nl"		"Filters: {filters}"
 	}
 	"Replays - Window None"
 	{
 		"en"		"No matching replays."
+		"chi"		"没有匹配的回放."
 		"ua"		"Не знайдено відповідних повторів."
 		"nl"		"Geen overeenkomende replays."
 	}
 	"Replays - Window Copy IDs"
 	{
 		"en"		"Print replay and Steam ID to chat and console"
+		"chi"		"将回放 ID 和 Steam ID 输出到聊天和控制台"
 		"ua"		"Вивести ID повтору та Steam ID у чат і консоль"
 		"nl"		"Replay en Steam-ID in chat en console printen"
 	}
@@ -1218,6 +1248,7 @@
 	{
 		"#format"	"name:s,uuid:s,steamid64:s"
 		"en"		"{grey}Replay of {default}{name}{grey}: {default}{uuid}{grey}, Steam ID {default}{steamid64}"
+		"chi"		"{grey}{default}{name}{grey} 的回放：{default}{uuid}{grey}，Steam ID {default}{steamid64}"
 		"ua"		"{grey}Повтор {default}{name}{grey}: {default}{uuid}{grey}, Steam ID {default}{steamid64}"
 		"nl"		"{grey}Replay van {default}{name}{grey}: {default}{uuid}{grey}, Steam-ID {default}{steamid64}"
 	}
@@ -1225,6 +1256,7 @@
 	{
 		"#format"	"uuid:s"
 		"en"		"{grey}Jumpstat replay saved: {lime}{uuid}"
+		"chi"		"{grey}跳跃数据回放已保存：{lime}{uuid}"
 		"ua"		"{grey}Повтор стрибка збережено: {lime}{uuid}"
 		"nl"		"{grey}Jumpstat-replay opgeslagen: {lime}{uuid}"
 	}
