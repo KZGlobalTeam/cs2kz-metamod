@@ -12,6 +12,8 @@
 #include "sdk/usercmd.h"
 #include "utils/utils.h"
 
+extern CConVar<bool> kz_replay_playback_weapons_enable;
+
 namespace KZ::replaysystem::playback
 {
 	struct HeldState
@@ -519,7 +521,7 @@ namespace KZ::replaysystem::playback
 	void CheckWeapon(KZPlayer &player, CUserCmd &cmd)
 	{
 		auto replay = data::GetCurrentReplay();
-		if (!replay->playingReplay)
+		if (!replay->playingReplay || !kz_replay_playback_weapons_enable.Get())
 		{
 			return;
 		}
@@ -631,7 +633,7 @@ namespace KZ::replaysystem::playback
 		auto replay = data::GetCurrentReplay();
 		replay->givenWeapons.assign(replay->weaponTableSize, {});
 		CCSPlayerController *bot = bot::GetBot();
-		if (!bot)
+		if (!bot || !kz_replay_playback_weapons_enable.Get())
 		{
 			return;
 		}
