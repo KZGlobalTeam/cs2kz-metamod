@@ -197,7 +197,7 @@
 	"Tip - kz_jssound"
 	{
 		"en"	"{grey}You can control which jumpstats play a sound using {default}/jssound{grey}."
-		"chi"	"{grey}你可以使用 {default}/jssound{grey} 来控制声音播报等级."
+		"chi"	"{grey}你可以使用 {default}/jssound{grey} 来控制播放音效的跳跃数据等级."
 		"zho"	"{grey}你可以使用 {default}/jssound{grey} 來控制音效播報等級."
 		"pl"	"{grey}Możesz kontrolować dźwięki jumpstatów poprzez {default}/jssound{grey}."
 		"ru"	"{grey}Вы можете контролировать, какие прыжки будут проигрывать звуковой эффект с помощью {default}/jssound{grey}."
@@ -215,7 +215,7 @@
 	"Tip - kz_jsbroadcast"
 	{
 		"en"	"{grey}Use {default}/jsbroadcast {grey}to change which jumpstats by other players get printed to you."
-		"chi"	"{grey}使用 {default}/jsbroadcast {grey}可以控制你的跳跃提示播报等级."
+		"chi"	"{grey}使用 {default}/jsbroadcast {grey}可以控制向你广播其他玩家跳跃数据的等级."
 		"zho"	"{grey}使用 {default}/jsbroadcast {grey}可以控制你的跳躍提示播報等級."
 		"pl"	"{grey}Użyj {default}/jsbroadcast {grey}aby kontrolować jakie jumpstaty innych graczy są nadawane do ciebie."
 		"ru"	"{grey}Напишите {default}/jsbroadcast{grey}, чтобы изменить, какие прыжки других игроков будут видны вам в чате."

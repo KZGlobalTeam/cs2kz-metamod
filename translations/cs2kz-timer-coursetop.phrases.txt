@@ -249,7 +249,7 @@
 	"Course Top Command Usage - Console"
 	{
 		"en"		"Usage: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nExample: \"kz_ctop map=kz_map c=Main o=10 l=20\". Add 'g' or 's' to the start before the 'top' suffix to specify global/server only (eg. kz_gctop)."
-		"chi"		"用法: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\n 例子: \"kz_ctop map=kz_map c=Main o=10 l=20\". 在'top'后缀前添加'g'或's', 以指定全局/仅服务器记录 (eg. kz_gctop)."
+		"chi"		"用法: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\n 例子: \"kz_ctop map=kz_map c=Main o=10 l=20\". 在'top'后缀前添加'g'或's', 以指定全球/仅服务器记录 (eg. kz_gctop)."
 		"zho"		"用法: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\n 例子: \"kz_ctop map=kz_map c=Main o=10 l=20\". 在'top'後綴前添加'g'或's', 以指定全局/僅伺服器紀錄 (eg. kz_gctop)."
 		"ru"		"Применение: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nПример: \"kz_ctop map=kz_map c=Main o=10 l=20\". Добавьте 'g' или 's' перед суффиксом 'top', чтобы указать глобальную/серверную таблицу лидеров (например kz_gctop)."
 		"sv"		"Användning: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nTill exempel: \"kz_ctop map=kz_map c=Main o=10 l=20\". Lägg till 'g' eller 's' före 'top' suffixet för att specifikt visa globala/server tider (eg. kz_gctop)."
@@ -267,84 +267,98 @@
 	"Course Top - Window Ranking"
 	{
 		"en"		"Course Ranking"
+		"chi"		"关卡排行"
 		"ua"		"Рейтинг курсу"
 		"nl"		"Routeranglijst"
 	}
 	"Course Top - Window Overall"
 	{
 		"en"		"Overall"
+		"chi"		"总体"
 		"ua"		"Загальний"
 		"nl"		"Algemeen"
 	}
 	"Course Top - Window Pro"
 	{
 		"en"		"Pro"
+		"chi"		"裸跳"
 		"ua"		"Pro"
 		"nl"		"Pro"
 	}
 	"Course Top - Window Global"
 	{
 		"en"		"Global"
+		"chi"		"全球"
 		"ua"		"Глобальний"
 		"nl"		"Globaal"
 	}
 	"Course Top - Window Server"
 	{
 		"en"		"Server"
+		"chi"		"服务器"
 		"ua"		"Сервер"
 		"nl"		"Server"
 	}
 	"Course Top - Window Rank"
 	{
 		"en"		"Rank"
+		"chi"		"排名"
 		"ua"		"Позиція"
 		"nl"		"Rang"
 	}
 	"Course Top - Window Player"
 	{
 		"en"		"Player"
+		"chi"		"玩家"
 		"ua"		"Гравець"
 		"nl"		"Speler"
 	}
 	"Course Top - Window Time"
 	{
 		"en"		"Time"
+		"chi"		"时间"
 		"ua"		"Час"
 		"nl"		"Tijd"
 	}
 	"Course Top - Window Overall Points"
 	{
 		"en"		"Overall Pts"
+		"chi"		"总体积分"
 		"ua"		"Загальні очки"
 		"nl"		"Algemene ptn."
 	}
 	"Course Top - Window Pro Points"
 	{
 		"en"		"Pro Pts"
+		"chi"		"裸跳积分"
 		"ua"		"Pro очки"
 		"nl"		"Pro-ptn."
 	}
 	"Course Top - Window Date"
 	{
 		"en"		"Date"
+		"chi"		"日期"
 		"ua"		"Дата"
 		"nl"		"Datum"
 	}
 	"Course Top - Window Replay"
 	{
 		"en"		"Replay"
+		"chi"		"回放"
 		"ua"		"Повтор"
 		"nl"		"Replay"
 	}
 	"Course Top - Window Watch Replay"
 	{
 		"en"		"Watch Replay"
+		"chi"		"观看回放"
 		"ua"		"Дивитися повтор"
 		"nl"		"Replay bekijken"
 	}
 	"Course Top - Window Copy ID"
 	{
 		"en"		"Print ID to chat and console"
+		"chi"		"将 ID 输出到聊天和控制台"
 		"ua"		"Вивести ID у чат і консоль"
 		"nl"		"ID in chat en console printen"
 	}
@@ -352,12 +366,14 @@
 	{
 		"#format"	"name:s,id:s"
 		"en"		"{grey}Record ID of {default}{name}{grey}: {default}{id}"
+		"chi"		"{grey}{default}{name}{grey} 的记录 ID：{default}{id}"
 		"ua"		"{grey}ID запису {default}{name}{grey}: {default}{id}"
 		"nl"		"{grey}Record-ID van {default}{name}{grey}: {default}{id}"
 	}
 	"Course Top - Window Copy Workshop ID"
 	{
 		"en"		"Print workshop ID to chat and console"
+		"chi"		"将创意工坊 ID 输出到聊天和控制台"
 		"ua"		"Вивести workshop ID у чат і консоль"
 		"nl"		"Workshop-ID in chat en console printen"
 	}
@@ -365,36 +381,42 @@
 	{
 		"#format"	"map:s,id:s"
 		"en"		"{grey}Workshop ID of {default}{map}{grey}: {default}{id}"
+		"chi"		"{grey}{default}{map}{grey} 的创意工坊 ID：{default}{id}"
 		"ua"		"{grey}Workshop ID {default}{map}{grey}: {default}{id}"
 		"nl"		"{grey}Workshop-ID van {default}{map}{grey}: {default}{id}"
 	}
 	"Course Top - Window Previous"
 	{
 		"en"		"Previous"
+		"chi"		"上一页"
 		"ua"		"Назад"
 		"nl"		"Vorige"
 	}
 	"Course Top - Window Next"
 	{
 		"en"		"Next"
+		"chi"		"下一页"
 		"ua"		"Далі"
 		"nl"		"Volgende"
 	}
 	"Course Top - Window Loading"
 	{
 		"en"		"Loading..."
+		"chi"		"加载中..."
 		"ua"		"Завантаження..."
 		"nl"		"Laden..."
 	}
 	"Course Top - Window No Data"
 	{
 		"en"		"No Data"
+		"chi"		"无数据"
 		"ua"		"Немає даних"
 		"nl"		"Geen gegevens"
 	}
 	"Course Top - Window Failed"
 	{
 		"en"		"Couldn't load the records."
+		"chi"		"无法加载记录."
 		"ua"		"Не вдалося завантажити записи."
 		"nl"		"De records konden niet worden geladen."
 	}
@@ -402,6 +424,7 @@
 	{
 		"#format"	"first:s,last:s,total:s"
 		"en"		"{first} - {last} of {total}"
+		"chi"		"{first} - {last} / 共 {total}"
 		"ua"		"{first} - {last} з {total}"
 		"nl"		"{first} - {last} van {total}"
 	}
@@ -409,6 +432,7 @@
 	{
 		"#format"	"first:s,last:s"
 		"en"		"{first} - {last}"
+		"chi"		"{first} - {last}"
 		"ua"		"{first} - {last}"
 		"nl"		"{first} - {last}"
 	}
@@ -416,6 +440,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} year ago"
+		"chi"		"{count} 年前"
 		"ua"		"{count} рік тому"
 		"nl"		"{count} jaar geleden"
 	}
@@ -423,6 +448,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} years ago"
+		"chi"		"{count} 年前"
 		"ua"		"{count} років тому"
 		"nl"		"{count} jaar geleden"
 	}
@@ -430,6 +456,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} month ago"
+		"chi"		"{count} 个月前"
 		"ua"		"{count} місяць тому"
 		"nl"		"{count} maand geleden"
 	}
@@ -437,6 +464,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} months ago"
+		"chi"		"{count} 个月前"
 		"ua"		"{count} місяців тому"
 		"nl"		"{count} maanden geleden"
 	}
@@ -444,6 +472,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} day ago"
+		"chi"		"{count} 天前"
 		"ua"		"{count} день тому"
 		"nl"		"{count} dag geleden"
 	}
@@ -451,6 +480,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} days ago"
+		"chi"		"{count} 天前"
 		"ua"		"{count} днів тому"
 		"nl"		"{count} dagen geleden"
 	}
@@ -458,6 +488,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} hour ago"
+		"chi"		"{count} 小时前"
 		"ua"		"{count} година тому"
 		"nl"		"{count} uur geleden"
 	}
@@ -465,6 +496,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} hours ago"
+		"chi"		"{count} 小时前"
 		"ua"		"{count} годин тому"
 		"nl"		"{count} uur geleden"
 	}
@@ -472,6 +504,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} minute ago"
+		"chi"		"{count} 分钟前"
 		"ua"		"{count} хвилина тому"
 		"nl"		"{count} minuut geleden"
 	}
@@ -479,6 +512,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} minutes ago"
+		"chi"		"{count} 分钟前"
 		"ua"		"{count} хвилин тому"
 		"nl"		"{count} minuten geleden"
 	}
@@ -486,6 +520,7 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} second ago"
+		"chi"		"{count} 秒前"
 		"ua"		"{count} секунда тому"
 		"nl"		"{count} seconde geleden"
 	}
@@ -493,18 +528,21 @@
 	{
 		"#format"	"count:i"
 		"en"		"{count} seconds ago"
+		"chi"		"{count} 秒前"
 		"ua"		"{count} секунд тому"
 		"nl"		"{count} seconden geleden"
 	}
 	"Course Top - Window No Replay"
 	{
 		"en"		"No replay on this server"
+		"chi"		"本服务器无此回放"
 		"ua"		"Немає повтору на цьому сервері"
 		"nl"		"Geen replay op deze server"
 	}
 	"Course Top - Window Other Map"
 	{
 		"en"		"Only replays of the current map can be watched"
+		"chi"		"只能观看当前地图的回放"
 		"ua"		"Можна переглядати лише повтори поточної мапи"
 		"nl"		"Alleen replays van de huidige map kunnen worden bekeken"
 	}

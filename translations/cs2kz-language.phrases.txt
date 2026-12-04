@@ -24,6 +24,7 @@
 	"Language Command Usage"
 	{
 		"en"		"{grey}Usage: {default}kz_language <language>{grey}."
+		"chi"		"{grey}用法：{default}kz_language <language>{grey}."
 		"zho"		"{grey}用法：{default}kz_language <language>{grey}。"
 		"ua"		"{grey}Використання: {default}kz_language <мова>{grey}."
 		"ru"		"{grey}Применение: {default}kz_language <язык>{grey}."

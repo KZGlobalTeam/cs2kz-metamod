@@ -322,7 +322,7 @@
 	"Checkpoint Options - Checkpoint Sound - Enable"
 	{
 		"en"		"{grey}You have enabled checkpoint sound."
-		"chi"		"{grey}你开启了存点音效."
+		"chi"		"{grey}你已启用存点音效."
 		"zho"		"{grey}你開啟了存點音效."
 		"ru"		"{grey}Вы включили звук чекпоинта."
 		"pl"		"{grey}Aktywowałeś dźwięk checkpointu."
@@ -350,7 +350,7 @@
 	"Checkpoint Options - Teleport Sound - Enable"
 	{
 		"en"		"{grey}You have enabled teleport sound."
-		"chi"		"{grey}你开启了传送音效."
+		"chi"		"{grey}你已启用传送音效."
 		"zho"		"{grey}你開啟了傳送音效."
 		"ru"		"{grey}Вы включили звук телепорта."
 		"pl"		"{grey}Aktywowałeś dźwięk teleportu."
@@ -378,7 +378,7 @@
 	"Checkpoint Options - Checkpoint Message - Enable"
 	{
 		"en"		"{grey}You have enabled checkpoint messages."
-		"chi"		"{grey}你开启了传送消息."
+		"chi"		"{grey}你已启用存点消息."
 		"zho"		"{grey}你開啟了存點訊息."
 		"ru"		"{grey}Вы включили сообщения о чекпоинтах."
 		"pl"		"{grey}Aktywowałeś powiadomienia o checkpointach."
@@ -391,7 +391,7 @@
 	"Checkpoint Options - Checkpoint Message - Disable"
 	{
 		"en"		"{grey}You have disabled checkpoint messages."
-		"chi"		"{grey}你禁用了传送消息."
+		"chi"		"{grey}你已禁用存点消息."
 		"zho"		"{grey}你關閉了存點訊息."
 		"ru"		"{grey}Вы отключили сообщения о чекпоинтах."
 		"pl"		"{grey}Wyłączyłeś powiadomienia o checkpointach."

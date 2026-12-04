@@ -69,7 +69,7 @@
 	{
 		"#format"	"player:s,time:s"
 		"en"		"{lime}{player}{grey} has finished the race in {default}{time}{grey} | {blue}PRO{grey}"
-		"chi"		"{lime}{player}{grey} 完成比赛,用时 {default}{time}{grey} | {blue}PRO{grey}"
+		"chi"		"{lime}{player}{grey} 完成比赛,用时 {default}{time}{grey} | {blue}裸跳{grey}"
 		"zho"		"{lime}{player}{grey} 完成比賽,用時 {default}{time}{grey} | {blue}PRO{grey}"
     	"pl" 		"{lime}{player}{grey} ukończył wyścig w czasie {default}{time}{grey} | {blue}PRO{grey}"
 		"ru"		"{lime}{player}{grey} финишировал за {default}{time}{grey} | {blue}PRO{grey}"
@@ -151,6 +151,7 @@
 		// Appended to a result line: Alice has won the race! (00:45.32) [12 points]
 		"#format"	"points:d"
 		"en"		" {grey}[{default}{points}{grey} points]"
+		"chi"		" {grey}[{default}{points}{grey} 分]"
 		"ua"		" {grey}[{default}{points}{grey} балів]"
 		"nl"		" {grey}[{default}{points}{grey} punten]"
 	}
@@ -304,96 +305,112 @@
 	"Racing HUD - Title"
 	{
 		"en"		"Race"
+		"chi"		"比赛"
 		"ua"		"Перегони"
 		"nl"		"Race"
 	}
 	"Racing HUD - Course"
 	{
 		"en"		"Course"
+		"chi"		"关卡"
 		"ua"		"Курс"
 		"nl"		"Route"
 	}
 	"Racing HUD - Mode"
 	{
 		"en"		"Mode"
+		"chi"		"模式"
 		"ua"		"Режим"
 		"nl"		"Modus"
 	}
 	"Racing HUD - Format"
 	{
 		"en"		"Format"
+		"chi"		"赛制"
 		"ua"		"Формат"
 		"nl"		"Formaat"
 	}
 	"Racing HUD - Format Fastest Time"
 	{
 		"en"		"Fastest time"
+		"chi"		"最快时间"
 		"ua"		"Найшвидший час"
 		"nl"		"Snelste tijd"
 	}
 	"Racing HUD - Format First To Finish"
 	{
 		"en"		"First to finish"
+		"chi"		"先完成者胜"
 		"ua"		"Перший, хто фінішує"
 		"nl"		"Eerste die finisht"
 	}
 	"Racing HUD - Teleport Limit"
 	{
 		"en"		"Max TPs"
+		"chi"		"最大传送次数"
 		"ua"		"Макс. TPs"
 		"nl"		"Max. TPs"
 	}
 	"Racing HUD - Time Limit"
 	{
 		"en"		"Time limit"
+		"chi"		"时间限制"
 		"ua"		"Ліміт часу"
 		"nl"		"Tijdslimiet"
 	}
 	"Racing HUD - Time Left"
 	{
 		"en"		"Time left"
+		"chi"		"剩余时间"
 		"ua"		"Залишок часу"
 		"nl"		"Resterende tijd"
 	}
 	"Racing HUD - PB"
 	{
 		"en"		"PB"
+		"chi"		"PB"
 		"ua"		"PB"
 		"nl"		"PB"
 	}
 	"Racing HUD - None"
 	{
 		"en"		"None"
+		"chi"		"无"
 		"ua"		"Немає"
 		"nl"		"Geen"
 	}
 	"Racing HUD - Accepted"
 	{
 		"en"		"Accepted"
+		"chi"		"已接受"
 		"ua"		"Прийнято"
 		"nl"		"Geaccepteerd"
 	}
 	"Racing HUD - Join Hint"
 	{
 		"en"		"Type !accept to join"
+		"chi"		"输入 !accept 加入"
 		"ua"		"Введіть !accept, щоб приєднатися"
 		"nl"		"Typ !accept om mee te doen"
 	}
 	"Racing HUD - Not Joined"
 	{
 		"en"		"Not joined"
+		"chi"		"未加入"
 		"ua"		"Не приєднався"
 		"nl"		"Niet meegedaan"
 	}
 	"Racing HUD - Running"
 	{
 		"en"		"In progress"
+		"chi"		"进行中"
 		"ua"		"У процесі"
 		"nl"		"Bezig"
 	}
 	"Racing HUD - Finished"
 	{
 		"en"		"Finished"
+		"chi"		"已完成"
 		"ua"		"Завершив"
 		"nl"		"Afgerond"
 	}

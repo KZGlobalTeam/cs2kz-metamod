@@ -107,6 +107,7 @@
 	"Spectate Failure (Not In Control)"
 	{
 		"en"		"{darkred}The player you specified is not controlling their player."
+		"chi"		"{darkred}指定的玩家未控制其角色."
 		"ua"		"{darkred}Вказаний вами гравець не контролює свого персонажа."
 		"nl"		"{darkred}De opgegeven speler bestuurt zijn speler niet."
 	}
@@ -127,6 +128,7 @@
 	"Spectate - Picker Title"
 	{
 		"en"		"Spectate Player"
+		"chi"		"观察玩家"
 		"ua"		"Спостерігати за гравцем"
 		"nl"		"Speler spectaten"
 	}

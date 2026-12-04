@@ -4,7 +4,7 @@
 	{
 		"#format"	"point:s"
 		"en"		"{grey}Zone Stopwatch: {default}{point}{grey} set."
-		"chi"		"{grey}区域计时器: {default}{point}{grey} 已设置."
+		"chi"		"{grey}区域秒表: {default}{point}{grey} 已设置."
 		"zho"		"{grey}區域計時器: {default}{point}{grey} 已設定."
 		"ru"		"{grey}Zone Stopwatch: {default}{point}{grey} установлен."
 		"ua"		"{grey}Zone Stopwatch: {default}{point}{grey} встановлено."
@@ -54,7 +54,7 @@
 	"Zone Stopwatch - Timer Running"
 	{
 		"en"		"{darkred}Zone Stopwatch is unavailable while the timer is running."
-		"chi"		"{darkred}区域计时器 在计时器运行时不可用."
+		"chi"		"{darkred}区域秒表 在计时器运行时不可用."
 		"zho"		"{darkred}區域計時器 在計時器執行時不可用."
 		"ru"		"{darkred}Zone Stopwatch недоступен, пока работает таймер."
 		"ua"		"{darkred}Zone Stopwatch недоступний, поки таймер увімкнено."
@@ -64,7 +64,7 @@
 	"Zone Stopwatch - Enabled"
 	{
 		"en"		"{grey}Zone Stopwatch {green}enabled{grey}. Timing will start when you enter the start zone."
-		"chi"		"{grey}区域计时器 已{green}启用{grey}. 进入起始区域时开始计时."
+		"chi"		"{grey}区域秒表 已{green}启用{grey}. 进入起始区域时开始计时."
 		"zho"		"{grey}區域計時器 已{green}啟用{grey}. 進入起始區域時開始計時."
 		"ru"		"{grey}Zone Stopwatch {green}включен{grey}. Таймер пойдет при входе в старт-зону."
 		"ua"		"{grey}Zone Stopwatch {green}увімкнено{grey}. Відлік почнеться при вході в початкову зону."
@@ -74,7 +74,7 @@
 	"Zone Stopwatch - Disabled"
 	{
 		"en"		"{grey}Zone Stopwatch {darkred}disabled{grey}."
-		"chi"		"{grey}区域计时器 已{darkred}禁用{grey}."
+		"chi"		"{grey}区域秒表 已{darkred}禁用{grey}."
 		"zho"		"{grey}區域計時器 已{darkred}停用{grey}."
 		"ru"		"{grey}Zone Stopwatch {darkred}выключен{grey}."
 		"ua"		"{grey}Zone Stopwatch {darkred}вимкнено{grey}."
@@ -84,7 +84,7 @@
 	"Zone Stopwatch - Reset"
 	{
 		"en"		"{grey}Zone Stopwatch: All zones cleared."
-		"chi"		"{grey}区域计时器: 所有区域已清除."
+		"chi"		"{grey}区域秒表: 所有区域已清除."
 		"zho"		"{grey}區域計時器: 所有區域已清除."
 		"ru"		"{grey}Zone Stopwatch: Все зоны очищены."
 		"ua"		"{grey}Zone Stopwatch: Усі зони очищено."
@@ -94,7 +94,7 @@
 	"Zone Stopwatch - Start On Jump Enabled"
 	{
 		"en"		"{grey}Zone Stopwatch: Start on jump {green}enabled{grey}."
-		"chi"		"{grey}区域计时器: 起跳时开始已{green}启用{grey}."
+		"chi"		"{grey}区域秒表: 起跳时开始已{green}启用{grey}."
 		"zho"		"{grey}區域計時器: 起跳時開始已{green}啟用{grey}."
 		"ru"		"{grey}Zone Stopwatch: Старт при прыжке {green}включен{grey}."
 		"ua"		"{grey}Zone Stopwatch: Старт при стрибку {green}увімкнено{grey}."
@@ -104,7 +104,7 @@
 	"Zone Stopwatch - Start On Jump Disabled"
 	{
 		"en"		"{grey}Zone Stopwatch: Start on jump {darkred}disabled{grey}."
-		"chi"		"{grey}区域计时器: 起跳时开始已{darkred}禁用{grey}."
+		"chi"		"{grey}区域秒表: 起跳时开始已{darkred}禁用{grey}."
 		"zho"		"{grey}區域計時器: 起跳時開始已{darkred}停用{grey}."
 		"ru"		"{grey}Zone Stopwatch: Старт при прыжке {darkred}выключен{grey}."
 		"ua"		"{grey}Zone Stopwatch: Старт при стрибку {darkred}вимкнено{grey}."
@@ -114,7 +114,7 @@
 	"Zone Stopwatch - Stop On Land Enabled"
 	{
 		"en"		"{grey}Zone Stopwatch: Stop on land {green}enabled{grey}."
-		"chi"		"{grey}区域计时器: 落地时停止已{green}启用{grey}."
+		"chi"		"{grey}区域秒表: 落地时停止已{green}启用{grey}."
 		"zho"		"{grey}區域計時器: 落地時停止已{green}啟用{grey}."
 		"ru"		"{grey}Zone Stopwatch: Стоп при приземлении {green}включен{grey}."
 		"ua"		"{grey}Zone Stopwatch: Зупинка при приземленні {green}увімкнена{grey}."
@@ -124,7 +124,7 @@
 	"Zone Stopwatch - Stop On Land Disabled"
 	{
 		"en"		"{grey}Zone Stopwatch: Stop on land {darkred}disabled{grey}."
-		"chi"		"{grey}区域计时器: 落地时停止已{darkred}禁用{grey}."
+		"chi"		"{grey}区域秒表: 落地时停止已{darkred}禁用{grey}."
 		"zho"		"{grey}區域計時器: 落地時停止已{darkred}停用{grey}."
 		"ru"		"{grey}Zone Stopwatch: Стоп при приземлении {darkred}выключен{grey}."
 		"ua"		"{grey}Zone Stopwatch: Зупинка при приземленні {darkred}вимкнена{grey}"
@@ -147,7 +147,7 @@
 	{
 		"#format"	"state:s"
 		"en"		"{grey}--- Zone Stopwatch [{default}{state}{grey}] ---"
-		"chi"		"{grey}--- 区域计时器 [{default}{state}{grey}] ---"
+		"chi"		"{grey}--- 区域秒表 [{default}{state}{grey}] ---"
 		"zho"		"{grey}--- 區域計時器 [{default}{state}{grey}] ---"
 		"ru"		"{grey}--- Zone Stopwatch [{default}{state}{grey}] ---"
 		"ua"		"{grey}--- Zone Stopwatch [{default}{state}{grey}] ---"
@@ -231,7 +231,7 @@
 	"Zone Stopwatch - Usage"
 	{
 		"en"		"{grey}Check console for Zone Stopwatch usage."
-		"chi"		"{grey}请在控制台中查看区域计时器用法."
+		"chi"		"{grey}请在控制台中查看区域秒表用法."
 		"zho"		"{grey}請在控制台中檢視區域計時器用法."
 		"ru"		"{grey}Инструкция по Zone Stopwatch выведена в консоль."
 		"ua"		"{grey}Інструкція Zone Stopwatch виведена в консоль."
@@ -248,7 +248,7 @@
 		//   !ztopwatch stopland / sl: Toggle stop timer on land (instead of on zone entry)
 		//   !ztopwatch status: Show current status
 		"en"		"Zone Stopwatch usage:\n  !ztopwatch / !zw: Toggle on/off\n  !ztopwatch place: Set next corner (cycles: start 1 -> start 2 -> end 1 -> end 2)\n  !ztopwatch clear: Clear all zones\n  !ztopwatch startjump / sj: Toggle start timer on jump (instead of on zone entry)\n  !ztopwatch stopland / sl: Toggle stop timer on land (instead of on zone entry)\n  !ztopwatch status: Show current status"
-		"chi"		"区域计时器用法:\n  !ztopwatch / !zw: 开关\n  !ztopwatch place: 设置下一个角落 (顺序: 起点角落 1 -> 起点角落 2 -> 终点角落 1 -> 终点角落 2)\n  !ztopwatch clear: 清除所有区域\n  !ztopwatch startjump / sj: 起跳时开始计时\n  !ztopwatch stopland / sl: 落地时停止计时\n  !ztopwatch status: 显示当前状态"
+		"chi"		"区域秒表用法:\n  !ztopwatch / !zw: 开关\n  !ztopwatch place: 设置下一个角落 (顺序: 起点角落 1 -> 起点角落 2 -> 终点角落 1 -> 终点角落 2)\n  !ztopwatch clear: 清除所有区域\n  !ztopwatch startjump / sj: 起跳时开始计时\n  !ztopwatch stopland / sl: 落地时停止计时\n  !ztopwatch status: 显示当前状态"
 		"zho"		"區域計時器用法:\n  !ztopwatch / !zw: 開關\n  !ztopwatch place: 設定下一個角落 (順序: 起點角落 1 -> 起點角落 2 -> 終點角落 1 -> 終點角落 2)\n  !ztopwatch clear: 清除所有區域\n  !ztopwatch startjump / sj: 起跳時開始計時\n  !ztopwatch stopland / sl: 落地時停止計時\n  !ztopwatch status: 顯示目前狀態"
 		"ru"		"Применение Zone Stopwatch:\n  !ztopwatch / !zw: Вкл./Выкл.\n  !ztopwatch place: Установить следующий угол (порядок: старт 1 -> старт 2 -> финиш 1 -> финиш 2)\n  !ztopwatch clear: Очистить все зоны\n  !ztopwatch startjump / sj: Вкл./Выкл. старт таймера при прыжке (вместо при входе в зону)\n  !ztopwatch stopland / sl: Вкл/Выкл. остановку таймера при приземлении (вместо при входе в зону)\n  !ztopwatch status: Показать текущий статус"
 		"ua"		"Використання Zone Stopwatch:\n  !ztopwatch / !zw: Увімкнути/вимкнути\n  !ztopwatch place: Встановити наступний кут (послідовність: початковий 1 -> початковий 2 -> кінцевий 1 -> кінцевий 2)\n  !ztopwatch clear: Очистити всі зони\n  !ztopwatch startjump / sj: Старт таймера при стрибку (замість входу в зону)\n  !ztopwatch stopland / sl: Зупинка таймера при приземленні (замість входу в зону)\n  !ztopwatch status: Показати поточний статус"

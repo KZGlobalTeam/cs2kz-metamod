@@ -3,7 +3,7 @@
 	"Beam Changed (None)"
 	{
 		"en"		"{grey}You have disabled your player beams."
-		"chi"		"{grey}你已关闭玩家光束效果."
+		"chi"		"{grey}你已禁用玩家光束."
 		"zho"		"{grey}你已關閉玩家光束效果."
 		"pl"		"{grey}Wyłączyłeś smugi swojego gracza."
 		"sv"		"{grey}Du har inaktiverat din spelarstråle."
