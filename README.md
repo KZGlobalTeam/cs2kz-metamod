@@ -11,13 +11,13 @@ Automated translation linter reports for cs2kz-metamod.
 | **Total Languages** | 15 |
 | **Total Phrases** | 1272 |
 | **Phrases Missing Translations** | 1054 |
-| **Total Missing Entries** | 8556 |
+| **Total Missing Entries** | 8301 |
 | **Menu Files** | 11 |
 
 ## Language Coverage (Phrases)
 
 ```
-  chi (schinese)       [███████████████░░░░░]  79.7% (1014/1272)
+  chi (schinese)       [███████████████████░]  99.8% (1269/1272)
   de (german)          [████████░░░░░░░░░░░░]  41.0% (521/1272)
   en (english)         [████████████████████] 100.0% (1272/1272)
   es (spanish)         [███████░░░░░░░░░░░░░]  38.1% (485/1272)
@@ -81,9 +81,9 @@ Automated translation linter reports for cs2kz-metamod.
 
 ## Last Updated
 
-- **Commit:** [`8fd92726`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/8fd92726dbaa386dd1e8378cd49d7717a6181f46)
-- **Time:** 2026-12-02 18:02:28 UTC
-- **Message:** Update Dutch translations (#687)
+- **Commit:** [`94983a9f`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/94983a9fa350aef465fe89dfc1a20bea317a05d3)
+- **Time:** 2026-12-05 21:32:14 UTC
+- **Message:** Add missing Chinese tranlsations, fix inconsistencies across different translati
 
 ---
 
