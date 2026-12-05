@@ -139,6 +139,7 @@
 	"Quiet - Stopped Sounds"
 	{
 		"en"		"{grey}You have stopped all sounds."
+		"chi"		"{grey}你已停止所有声音."
 		"ua"		"{grey}Ви зупинили всі звуки."
 		"nl"		"{grey}Je hebt alle geluiden gestopt."
 	}

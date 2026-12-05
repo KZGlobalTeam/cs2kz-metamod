@@ -4,7 +4,7 @@
 	"Offset"
 	{
 		"en"		"Offset"
-		"chi"		"位移"
+		"chi"		"落差"
 		"zho"		"位移"
 		"ru"		"Смещение"
 		"pl"		"Przesunięcie"
@@ -76,7 +76,7 @@
 	"Strafes" // Plural
 	{
 		"en"		"Strafes"
-		"chi"		"加速"
+		"chi"		"加速次数"
 		"zho"		"加速"
 		"ru"		"Strafes"
 		"pl"		"Strafy"
@@ -356,7 +356,7 @@
 	"Angle Ratio"
 	{
 		"en"		"AngRatio(Avg/Med/Max)"
-		"chi"		"角度(平均/最小/最大)"
+		"chi"		"角度比(平均/中位/最大)"
 		"zho"		"角度比（平均／中位數／最大）"
 		"ru"		"AngRatio(Avg/Med/Max)"
 		"pl"		"Angratio(Avg/Med/Max)"
@@ -430,6 +430,7 @@
 	"Long Jump"
 	{
 		"en"		"Long Jump"
+		"chi"		"长跳"
 		"zho"		"長跳"
 		"ua"		"Long Jump"
 		"ru"		"Long Jump"
@@ -438,6 +439,7 @@
 	"Bunnyhop"
 	{
 		"en"		"Bunnyhop"
+		"chi"		"连跳"
 		"zho"		"連跳"
 		"ua"		"Bunnyhop"
 		"ru"		"Bunnyhop"
@@ -446,6 +448,7 @@
 	"Multi Bunnyhop"
 	{
 		"en"		"Multi Bunnyhop"
+		"chi"		"多次连跳"
 		"zho"		"多次連跳"
 		"ua"		"Multi Bunnyhop"
 		"ru"		"Multi Bunnyhop"
@@ -454,6 +457,7 @@
 	"Weird Jump"
 	{
 		"en"		"Weird Jump"
+		"chi"		"怪跳"
 		"zho"		"怪跳"
 		"ua"		"Weird Jump"
 		"ru"		"Weird Jump"
@@ -462,6 +466,7 @@
 	"Ladder Jump"
 	{
 		"en"		"Ladder Jump"
+		"chi"		"梯子跳"
 		"zho"		"梯跳"
 		"ua"		"Ladder Jump"
 		"ru"		"Ladder Jump"
@@ -470,6 +475,7 @@
 	"Ladderhop"
 	{
 		"en"		"Ladderhop"
+		"chi"		"梯子连跳"
 		"zho"		"梯子連跳"
 		"ua"		"Ladderhop"
 		"ru"		"Ladderhop"
@@ -478,6 +484,7 @@
 	"Jumpbug"
 	{
 		"en"		"Jumpbug"
+		"chi"		"Jumpbug"
 		"zho"		"Jumpbug"
 		"ua"		"Jumpbug"
 		"ru"		"Jumpbug"
@@ -486,6 +493,7 @@
 	"Fall"
 	{
 		"en"		"Fall"
+		"chi"		"坠落"
 		"zho"		"墜落"
 		"ua"		"Падіння"
 		"ru"		"Падение"
@@ -494,6 +502,7 @@
 	"Unknown Jump"
 	{
 		"en"		"Unknown Jump"
+		"chi"		"未知跳跃"
 		"zho"		"未知跳躍"
 		"ua"		"Невідомий стрибок"
 		"ru"		"Неизвестный прыжок"
@@ -502,6 +511,7 @@
 	"Invalid Jump"
 	{
 		"en"		"Invalid Jump"
+		"chi"		"无效跳跃"
 		"zho"		"無效跳躍"
 		"ua"		"Недопустимий стрибок"
 		"ru"		"Недопустимый прыжок"
@@ -511,6 +521,7 @@
 	"Deviation (Short)"
 	{
 		"en"		"Dev"
+		"chi"		"偏移"
 		"zho"		"偏差"
 		"ua"		"Dev"
 		"ru"		"Откл"
@@ -519,6 +530,7 @@
 	"Miss"
 	{
 		"en"		"Miss"
+		"chi"		"失误距离"
 		"zho"		"差距"
 		"ua"		"Брак"
 		"ru"		"Нехв"
@@ -527,6 +539,7 @@
 	"Release (Short)"
 	{
 		"en"		"W"
+		"chi"		"W"
 		"zho"		"W"
 		"ua"		"W"
 		"ru"		"W"
@@ -539,6 +552,7 @@
 		// 258.1 u
 		"#format"	"distance:.1f"
 		"en"		"{distance} u"
+		"chi"		"{distance} u"
 		"zho"		"{distance} u"
 		"ua"		"{distance} u"
 		"ru"		"{distance} u"
@@ -549,6 +563,7 @@
 		// Failed lj
 		"#format"	"jump_type:s"
 		"en"		"Failed {jump_type}"
+		"chi"		"{jump_type} 失败"
 		"zho"		"{jump_type} 失敗"
 		"ua"		"Невдалий {jump_type}"
 		"ru"		"Недолёт {jump_type}"
@@ -557,6 +572,7 @@
 	"Jumpstats HUD - Release"
 	{
 		"en"		"W Release"
+		"chi"		"W 释放"
 		"zho"		"鬆開 W"
 		"ua"		"Відпускання W"
 		"ru"		"Отпускание W"
@@ -567,6 +583,7 @@
 		// 5 str | 91% sync | 274 pre
 		"#format"	"strafe_count:i,sync:.0f,pre:.0f"
 		"en"		"{strafe_count} str | {sync}%% sync | {pre} pre"
+		"chi"		"{strafe_count} 加速 | {sync}%% 同步率 | {pre} 地速"
 		"zho"		"{strafe_count} 次加速 | {sync}%% 同步 | {pre} 地速"
 		"ua"		"{strafe_count} str | {sync}%% sync | {pre} pre"
 		"ru"		"{strafe_count} str | {sync}%% синх | {pre} pre"
@@ -577,7 +594,7 @@
 	"First jump"
 	{
 		"en"		"First jump"
-		"chi"		"第一次起跳"
+		"chi"		"首次起跳"
 		"zho"		"第一次起跳"
 		"ru"		"Первый прыжок"
 		"pl"		"Pierwszy skok"
@@ -667,7 +684,7 @@
 	"Base velocity detected"
 	{
 		"en"		"Base velocity detected"
-		"chi"		"检测为最低速度"
+		"chi"		"检测到基础速度"
 		"zho"		"偵測到基礎速度"
 		"ru"		"Замечена базовая скорость"
 		"pl"		"Wykryto podstawową prędkość"
@@ -686,7 +703,7 @@
 	"Player gravity scale changed"
 	{
 		"en"		"Player gravity scale changed"
-		"chi"		"玩家重力大小更改"
+		"chi"		"玩家重力大小已更改"
 		"zho"		"玩家重力大小更改"
 		"ru"		"Изменено значение гравитации"
 		"sv"		"Spelarens gravitationsskala har ändrats"
@@ -737,7 +754,7 @@
 	"Edgebugged"
 	{
 		"en"		"Edgebugged"
-		"chi"		"触发边缘Bug"
+		"chi"		"触发 Edgebug"
 		"zho"		"觸發邊緣Bug"
 		"ru"		"Замечен Edgebug"
 		"pl"		"Wykonano edgebuga"
@@ -790,7 +807,7 @@
 	"Jumpstats Option - Master Switch - Enable"
 	{
 		"en"		"{grey}You have enabled jumpstats reporting."
-		"chi"		"{grey}已开启起跳数据."
+		"chi"		"{grey}跳跃数据显示已启用."
 		"zho"		"{grey}已開啓起跳數據."
 		"ru"		"{grey}Вы включили отчеты по прыжкам."
 		"pl"		"{grey}Włączyłeś wykaz jumpstatów."
@@ -808,7 +825,7 @@
 	"Jumpstats Option - Master Switch - Disable"
 	{
 		"en"		"{grey}You have disabled all jumpstats reporting."
-		"chi"		"{grey}已关闭起跳数据."
+		"chi"		"{grey}跳跃数据显示已禁用."
 		"zho"		"{grey}已關閉起跳數據."
 		"ru"		"{grey}Вы отключили отчеты по прыжкам."
 		"pl"		"{grey}Wyłączyłeś wykaz jumpstatów."
@@ -826,7 +843,7 @@
 	"Jumpstats Option - Jumpstats Always - Enable"
 	{
 		"en"		"{grey}You have enabled the always-on jumpstats."
-		"chi"		"{grey}你已开启 总是显示跳跃数据."
+		"chi"		"{grey}你已启用始终显示跳跃数据."
 		"zho"		"{grey}你已開啓 總是顯示跳躍數據."
 		"ru"		"{grey}Вы включили постоянные отчеты по прыжкам."
 		"pl"		"{grey}Włączyłeś wyświetlanie dystansu dla każdego skoku."
@@ -844,7 +861,7 @@
 	"Jumpstats Option - Jumpstats Always - Disable"
 	{
 		"en"		"{grey}You have disabled the always-on jumpstats."
-		"chi"		"{grey}你已关闭 总是显示跳跃数据."
+		"chi"		"{grey}你已禁用始终显示跳跃数据."
 		"zho"		"{grey}你已關閉 總是顯示跳躍數據."
 		"ru"		"{grey}Вы отключили постоянные отчеты по прыжкам."
 		"pl"		"{grey}Wyłączyłeś wyświetlanie dystansu dla każdego skoku."
@@ -862,7 +879,7 @@
 	"Jumpstats Option - Tier Hint"
 	{
 		"en"		"{grey}Valid jumpstats tiers: {default}0-6, none, meh, impressive, perfect, godlike, ownage, wrecker{grey}."
-		"chi"		"{grey}有效的Tier范围: {default}0-6, none, meh, impressive, perfect, godlike, ownage, wrecker{grey}."
+		"chi"		"{grey}有效的跳跃数据评级：{default}0-6, none, meh, impressive, perfect, godlike, ownage, wrecker{grey}."
 		"zho"		"{grey}有效的Tier範圍: {default}0-6, none, meh, impressive, perfect, godlike, ownage, wrecker{grey}."
 		"ru"		"{grey}Доступные тиры прыжков: {default}0-6, none, meh, impressive, perfect, godlike, ownage, wrecker{grey}."
 		"pl"		"{grey}Dostępne stopnie jumpstatów: {default}0-6, none, meh, impressive, perfect, godlike, ownage, wrecker{grey}."
@@ -913,7 +930,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats broadcast threshold is now {default}{tier}."
-		"chi"		"{grey}广播跳跃提示阈值现在为 {default}{tier}."
+		"chi"		"{grey}跳跃数据广播阈值现为 {default}{tier}."
 		"zho"		"{grey}跳躍數據廣播門檻已設為 {default}{tier}."
 		"ru"		"{grey}Порог отображения прыжков других игроков в чате изменен на {default}{tier}."
 		"pl"		"{grey}Próg wyświetlania jumpstatów został zmieniony na {default}{tier}."
@@ -945,7 +962,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats console broadcast threshold is now {default}{tier}."
-		"chi"		"{grey}控制台广播跳跃提示阈值现在为 {default}{tier}."
+		"chi"		"{grey}控制台跳跃数据广播阈值现为 {default}{tier}."
 		"zho"		"{grey}控制台跳躍數據廣播門檻已設為 {default}{tier}."
 		"ru"		"{grey}Порог отображения прыжков других игроков в консоли изменен на {default}{tier}."
 		"pl"		"{grey}Próg wyświetlania jumpstatów w konsoli jest ustawiony na {default}{tier}."
@@ -995,7 +1012,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats sound effect threshold is now {default}{tier}."
-		"chi"		"{grey}跳跃提示音阈值现在为 {default}{tier}."
+		"chi"		"{grey}跳跃音效阈值现为 {default}{tier}."
 		"zho"		"{grey}跳躍提示音門檻已設為 {default}{tier}."
 		"ru"		"{grey}Порог звуковых эффектов прыжков изменен на {default}{tier}."
 		"pl"		"{grey}Próg wyświetlania efektów dźwiękowych to {default}{tier}."
@@ -1058,6 +1075,7 @@
 		// LJ: 258.1
 		"#format"	"jump_color:s,jump_type_short:s,distance:.1f"
 		"en"		"{jump_color}{jump_type_short}{grey}: {jump_color}{distance}"
+		"chi"		"{jump_color}{jump_type_short}{grey}: {jump_color}{distance}"
 		"zho"		"{jump_color}{jump_type_short}{grey}: {jump_color}{distance}"
 		"ua"		"{jump_color}{jump_type_short}{grey}: {jump_color}{distance}"
 		"ru"		"{jump_color}{jump_type_short}{grey}: {jump_color}{distance}"
@@ -1068,6 +1086,7 @@
 		// 79% Sync
 		"#format"	"color:s,value:s,label:s"
 		"en"		"{color}{value} {grey}{label}"
+		"chi"		"{color}{value} {grey}{label}"
 		"zho"		"{color}{value} {grey}{label}"
 		"ua"		"{color}{value} {grey}{label}"
 		"ru"		"{color}{value} {grey}{label}"
@@ -1111,7 +1130,7 @@
 		// CKZ | 272 Block | 4.09 Edge | 1.23 LandEdge | 23.50 Miss | 7 Strafes | 80.4% Sync | 276.00 Pre | 357.96 Max | 8% BA | 3% OL | 9% DA | 55.83 Height | +1.0 W
 		"#format"	"mode_style:s,block:s,edge:s,landing_edge:s,miss:s,strafe_count:d,strafe_text:s,sync:.1f,pre:.2f,max:.2f,bad_angles:.0f,overlap:.0f,dead_air:.0f,height:.2f,release:s"
 		"en"		"{mode_style}{block}{edge}{landing_edge}{miss} | {strafe_count} {strafe_text} | {sync}%% Sync | {pre} Pre | {max} Max | {bad_angles}%% BA | {overlap}%% OL | {dead_air}%% DA | {height} Height{release}"
-		"chi"		"{mode_style}{block}{edge}{landing_edge}{miss} | {strafe_count} {strafe_text} | {sync}%% 同步 | {pre} 地速 | {max} 空速 | {bad_angles}%% 无效 | {overlap}%% 冲突 | {dead_air}%% 无操作 | {height} 高度{release}"
+		"chi"		"{mode_style}{block}{edge}{landing_edge}{miss} | {strafe_count} {strafe_text} | {sync}%% 同步率 | {pre} 地速 | {max} 空速 | {bad_angles}%% 无效 | {overlap}%% 冲突 | {dead_air}%% 无操作 | {height} 高度{release}"
 		"zho"		"{mode_style}{block}{edge}{landing_edge}{miss} | {strafe_count} {strafe_text} | {sync}%% 同步 | {pre} 地速 | {max} 空速 | {bad_angles}%% 無效 | {overlap}%% 衝突 | {dead_air}%% 無操作 | {height} 高度{release}"
 		"ua"		"{mode_style}{block}{edge}{landing_edge}{miss} | {strafe_count} {strafe_text} | {sync}%% Синхр | {pre} Pre | {max} Макс | {bad_angles}%% BA | {overlap}%% OL | {dead_air}%% DA | {height} Висота{release}"
 		"ru"		"{mode_style}{block}{edge}{landing_edge}{miss} | {strafe_count} {strafe_text} | {sync}%% Синх | {pre} Pre | {max} Макс | {bad_angles}%% BA | {overlap}%% OL | {dead_air}%% DA | {height} Высота{release}"
@@ -1124,7 +1143,7 @@
 	{
 		"#format"	"value:.2f"
 		"en"		" | {value} Edge"
-		"chi"		" | {value} 边缘"
+		"chi"		" | {value} 边距"
 		"zho"		" | {value} 邊距"
 		"ua"		" | {value} Край"
 		"ru"		" | {value} Край"
@@ -1136,7 +1155,7 @@
 	{
 		"#format"	"value:.0f"
 		"en"		" | {value} Block"
-		"chi"		" | {value} 块"
+		"chi"		" | {value} 板子"
 		"zho"		" | {value} 板子"
 		"ua"		" | {value} Блок"
 		"ru"		" | {value} Блок"
@@ -1160,7 +1179,7 @@
 	{
 		"#format"	"value:.2f"
 		"en"		" | {value} LandEdge"
-		"chi"		" | {value} 落地边缘"
+		"chi"		" | {value} 落点边距"
 		"zho"		" | {value} 落地邊距"
 		"ru"		" | {value} Остаток"
 		"ua"		" | {value} Край"
@@ -1172,7 +1191,7 @@
 		// 57% GainEff | 1.048 Airpath | 17.7 Deviation | 43.1 Width | 0.8003 Airtime | -8.0 Offset | 0.12/0.12 Crouched
 		"#format"	"gain_eff:.0f,air_path:.3f,deviation:.1f,width:.1f,air_time:.4f,offset:.1f,duck_end_time:.2f,duck_total_time:.2f"
 		"en"		"{gain_eff}%% GainEff | {air_path} Airpath | {deviation} Deviation | {width} Width | {air_time} Airtime | {offset} Offset | {duck_end_time}/{duck_total_time} Crouched"
-		"chi"		"{gain_eff}%% 增益效率 | {air_path} 空中路径 | {deviation} Deviation | {width} 幅度 | {air_time} 滞空 | {offset} 位移 | {duck_end_time}/{duck_total_time} 下蹲"
+		"chi"		"{gain_eff}%% 增益效率 | {air_path} 空中路径 | {deviation} 偏移 | {width} 幅度 | {air_time} 滞空 | {offset} 落差 | {duck_end_time}/{duck_total_time} 蹲占比"
 		"zho"		"{gain_eff}%% 增益效率 | {air_path} 空中路徑 | {deviation} Deviation | {width} 幅度 | {air_time} 滯空 | {offset} 位移 | {duck_end_time}/{duck_total_time} 下蹲"
 		"ua"		"{gain_eff}%% GainEff | {air_path} Airpath | {deviation} Відхилення | {width} Ширина | {air_time} Airtime | {offset} Зміщення | {duck_end_time}/{duck_total_time} Присівши"
 		"ru"		"{gain_eff}%% ЭффПрир | {air_path} Airpath | {deviation} Отклонение | {width} Ширина | {air_time} Airtime | {offset} Смещение | {duck_end_time}/{duck_total_time} В приседе"
@@ -1225,7 +1244,7 @@
 	"Jumpstats Option - Jumpstats Minimum Tier - Disabled"
 	{
 		"en"		"{grey}Jumpstats chat reporting disabled."
-		"chi"		"{grey}已关闭聊天框内的跳跃数据."
+		"chi"		"{grey}已禁用聊天跳跃数据显示."
 		"zho"		"{grey}已關閉聊天框內的跳躍數據."
 		"ru"		"{grey}Отображение статистики прыжков в чате выключено."
 		"pl"		"{grey}Wyświetlanie jumpstatów na czacie wyłączone."
@@ -1240,7 +1259,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats chat reporting threshold is now {default}{tier}."
-		"chi"		"{grey}显示聊天框内的跳跃数据的起始等级为 {default}{tier}."
+		"chi"		"{grey}聊天跳跃数据显示阈值现为 {default}{tier}."
 		"zho"		"{grey}聊天框跳躍數據顯示門檻已設為 {default}{tier}."
 		"ru"		"{grey}Порог отображения статистики прыжков в чате изменен на {default}{tier}."
 		"pl"		"{grey}Próg wyświetlania jumpstatów na czacie jest ustawiony na {default}{tier}."
@@ -1254,6 +1273,7 @@
 	"Jumpstats Option - Jumpstats Minimum HUD Tier - Disabled"
 	{
 		"en"		"{grey}Jumpstats HUD reporting disabled."
+		"chi"		"{grey}HUD 跳跃数据显示已禁用."
 		"zho"		"{grey}已停用 HUD 跳躍數據顯示。"
 		"ua"		"{grey}Відображення статистики стрибків у HUD вимкнено."
 		"ru"		"{grey}Отображение статистики прыжков в HUD выключено."
@@ -1263,6 +1283,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats HUD reporting threshold is now {default}{tier}."
+		"chi"		"{grey}HUD 跳跃数据显示阈值现为 {default}{tier}."
 		"zho"		"{grey}HUD 跳躍數據顯示門檻已設為 {default}{tier}。"
 		"ua"		"{grey}Поріг відображення статистики стрибків у HUD встановлено на {default}{tier}."
 		"ru"		"{grey}Порог отображения статистики в HUD изменен на {default}{tier}."
@@ -1271,7 +1292,7 @@
 	"Jumpstats Option - Jumpstats Minimum Console Tier - Disabled"
 	{
 		"en"		"{grey}Jumpstats console reporting disabled."
-		"chi"		"{grey}已关闭控制台的跳跃数据显示."
+		"chi"		"{grey}已禁用控制台跳跃数据显示."
 		"zho"		"{grey}已關閉控制台的跳躍數據顯示."
 		"ru"		"{grey}Отображение статистики прыжков в консоли выключено."
 		"pl"		"{grey}Wyświetlanie jumpstatów w konsoli wyłączone."
@@ -1286,7 +1307,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats console reporting threshold is now {default}{tier}."
-		"chi"		"{grey}显示控制台内的跳跃数据的起始等级为 {default}{tier}."
+		"chi"		"{grey}控制台跳跃数据显示阈值现为 {default}{tier}."
 		"zho"		"{grey}控制台跳躍數據顯示門檻已設為 {default}{tier}."
 		"ru"		"{grey}Порог отображения статистики прыжков в консоли изменен на {default}{tier}."
 		"pl"		"{grey}Próg wyświetlania jumpstatów w konsoli jest ustawiony na {default}{tier}."
@@ -1315,7 +1336,7 @@
 	{
 		"#format"	"tier:s"
 		"en"		"{grey}Jumpstats sound broadcast threshold is now {default}{tier}."
-		"chi"		"{grey}广播跳跃数据音效的起始等级为 {default}{tier}."
+		"chi"		"{grey}跳跃数据音效广播阈值现为 {default}{tier}."
 		"zho"		"{grey}廣播跳躍數據音效的起始等級為 {default}{tier}."
 		"ru"		"{grey}Порог звуковых эффектов прыжков других игроков изменен на {default}{tier}."
 		"pl"		"{grey}Próg dźwięków jumpstatów jest ustawiony na {default}{tier}."
@@ -1358,7 +1379,7 @@
 	"Jumpstats Option - Extended Chat Stats - Enable"
 	{
 		"en"		"{grey}Extended jumpstats chat reporting enabled."
-		"chi"		"{grey}已启用在聊天框展示详细跳跃数据."
+		"chi"		"{grey}已启用在聊天显示详细跳跃数据."
 		"zho"		"{grey}已啓用在聊天框展示詳細跳躍數據."
 		"ru"		"{grey}Подробная статистика прыжков в чате включена."
 		"pl"		"{grey}Rozszerzone statystyki jumpstatów w czacie są włączone."
@@ -1372,7 +1393,7 @@
 	"Jumpstats Option - Extended Chat Stats - Disable"
 	{
 		"en"		"{grey}Extended jumpstats chat reporting disabled."
-		"chi"		"{grey}已禁用在聊天框展示详细跳跃数据."
+		"chi"		"{grey}已禁用在聊天显示详细跳跃数据."
 		"zho"		"{grey}已停用在聊天框展示詳細跳躍數據."
 		"ru"		"{grey}Подробная статистика прыжков в чате выключена."
 		"pl"		"{grey}Rozszerzone statystyki jumpstatów w czacie są wyłączone."
@@ -1386,7 +1407,7 @@
 	"Jumpstats Option - Jumpstats Reporting - Enable"
 	{
 		"en"		"{grey}Jumpstats reporting enabled."
-		"chi"		"{grey}跳跃数据报告已启用."
+		"chi"		"{grey}跳跃数据显示已启用."
 		"zho"		"{grey}跳躍數據報告已啓用."
 		"ru"		"{grey}Отображение статистики прыжков включено."
 		"ua"		"{grey}Відображення статистики стрибків увімкнено."
@@ -1397,7 +1418,7 @@
 	"Jumpstats Option - Jumpstats Reporting - Disable"
 	{
 		"en"		"{grey}Jumpstats reporting disabled."
-		"chi"		"{grey}跳跃数据报告已禁用."
+		"chi"		"{grey}跳跃数据显示已禁用."
 		"zho"		"{grey}跳躍數據報告已停用."
 		"ru"		"{grey}Отображение статистики прыжков выключено."
 		"ua"		"{grey}Відображення статистики стрибків вимкнено."
@@ -1408,7 +1429,7 @@
 	"Jumpstats Option - Failstats Chat Reporting - Enable"
 	{
 		"en"		"{grey}Failstats chat reporting enabled."
-		"chi"		"{grey}已启用在聊天框展示失败数据."
+		"chi"		"{grey}已启用在聊天显示失败数据."
 		"zho"		"{grey}已啓用在聊天框展示失敗數據."
 		"ru"		"{grey}Отображение проваленных прыжков в чате включено."
 		"ua"		"{grey}Показ статистики невдалих стрибків в чаті увімкнено."
@@ -1419,7 +1440,7 @@
 	"Jumpstats Option - Failstats Chat Reporting - Disable"
 	{
 		"en"		"{grey}Failstats chat reporting disabled."
-		"chi"		"{grey}已禁用在聊天框展示失败数据."
+		"chi"		"{grey}已禁用在聊天显示失败数据."
 		"zho"		"{grey}已停用在聊天框展示失敗數據."
 		"ru"		"{grey}Отображение проваленных прыжков в чате выключено."
 		"ua"		"{grey}Показ статистики невдалих стрибків в чаті вимкнено."
@@ -1430,7 +1451,7 @@
 	"Jumpstats Option - Failstats Console Reporting - Enable"
 	{
 		"en"		"{grey}Failstats console reporting enabled."
-		"chi"		"{grey}已启用在控制台展示失败数据."
+		"chi"		"{grey}已启用在控制台显示失败数据."
 		"zho"		"{grey}已啓用在控制台展示失敗數據."
 		"ru"		"{grey}Отображение проваленных прыжков в консоли включено."
 		"ua"		"{grey}Показ статистики невдалих стрибків в консолі увімкнено."
@@ -1441,7 +1462,7 @@
 	"Jumpstats Option - Failstats Console Reporting - Disable"
 	{
 		"en"		"{grey}Failstats console reporting disabled."
-		"chi"		"{grey}已禁用在控制台展示失败数据."
+		"chi"		"{grey}已禁用在控制台显示失败数据."
 		"zho"		"{grey}已停用在控制台展示失敗數據."
 		"ru"		"{grey}Отображение проваленных прыжков в консоли выключено."
 		"ua"		"{grey}Показ статистики невдалих стрибків в консолі вимкнено."
@@ -1453,54 +1474,63 @@
 	"Jump Top - Window Title"
 	{
 		"en"		"Jump Top"
+		"chi"		"跳跃排行"
 		"ua"		"Рейтингова таблиця стрибків"
 		"nl"		"Jump Top"
 	}
 	"Jump Top - Sync"
 	{
 		"en"		"Sync"
+		"chi"		"同步率"
 		"ua"		"Синхр."
 		"nl"		"Sync"
 	}
 	"Jump Top - Pre"
 	{
 		"en"		"Pre"
+		"chi"		"地速"
 		"ua"		"Pre"
 		"nl"		"Pre"
 	}
 	"Jump Top - Max"
 	{
 		"en"		"Max"
+		"chi"		"空速"
 		"ua"		"Макс."
 		"nl"		"Max"
 	}
 	"Jump Top - Airtime"
 	{
 		"en"		"Airtime"
+		"chi"		"滞空"
 		"ua"		"Час у повітрі"
 		"nl"		"Airtime"
 	}
 	"Jump Top - Window None"
 	{
 		"en"		"No jumps saved yet"
+		"chi"		"暂无保存的跳跃"
 		"ua"		"Ще не збережено жодного стрибка"
 		"nl"		"Nog geen sprongen opgeslagen"
 	}
 	"Jump Top - Window Unavailable"
 	{
 		"en"		"Jumps are saved in the server's database and it isn't available"
+		"chi"		"跳跃保存在服务器数据库中，当前不可用"
 		"ua"		"Стрибки збережено в базі даних сервера, але вона недоступна"
 		"nl"		"Sprongen worden opgeslagen in de database van de server en die is niet beschikbaar"
 	}
 	"Jump Top - Unavailable"
 	{
 		"en"		"{grey}Jumps are saved in the server's database and it isn't available."
+		"chi"		"{grey}跳跃保存在服务器数据库中，当前不可用."
 		"ua"		"{grey}Стрибки збережено в базі даних сервера, але вона недоступна."
 		"nl"		"{grey}Sprongen worden opgeslagen in de database van de server en die is niet beschikbaar."
 	}
 	"Jump Top - Check Console"
 	{
 		"en"		"{grey}Check console for the best jumps on this server."
+		"chi"		"{grey}在控制台查看本服务器的最佳跳跃."
 		"ua"		"{grey}Перевірте консоль для перегляду найкращих стрибків на цьому сервері."
 		"nl"		"{grey}Check de console voor de beste sprongen op deze server."
 	}
@@ -1508,6 +1538,7 @@
 	{
 		"#format"	"type:s,mode:s,list:s"
 		"en"		"Best {type} jumps in {mode} by {list}"
+		"chi"		"{mode} 最佳 {type} 跳跃（{list}）"
 		"ua"		"Найкращі {type} стрибки в {mode} за {list}"
 		"nl"		"Beste {type}-sprongen in {mode}, gesorteerd op {list}"
 	}
@@ -1516,6 +1547,7 @@
 		// You beat your Long Jump personal best! [242.4751 | VNL]
 		"#format"	"jump_type:s,color:s,distance:.4f,mode_short:s"
 		"en"		"{grey}You beat your {lime}{jump_type}{grey} personal best! [{color}{distance}{grey} | {purple}{mode_short}{grey}]"
+		"chi"		"{grey}你打破了 {lime}{jump_type}{grey} 的个人最佳！[{color}{distance}{grey} | {purple}{mode_short}{grey}]"
 		"ua"		"{grey}Ви побили свій особистий {lime}{jump_type}{grey} рекорд! [{color}{distance}{grey} | {purple}{mode_short}{grey}]"
 		"nl"		"{grey}Je hebt je persoonlijk record voor {lime}{jump_type}{grey} verbeterd! [{color}{distance}{grey} | {purple}{mode_short}{grey}]"
 	}
@@ -1524,6 +1556,7 @@
 		// You beat your Long Jump block personal best! [242.4751 | 230 block | VNL]
 		"#format"	"jump_type:s,color:s,distance:.4f,block:d,mode_short:s"
 		"en"		"{grey}You beat your {lime}{jump_type}{grey} block personal best! [{color}{distance}{grey} | {default}{block}{grey} block | {purple}{mode_short}{grey}]"
+		"chi"		"{grey}你打破了 {lime}{jump_type}{grey} 的板子个人最佳！[{color}{distance}{grey} | {default}{block}{grey} 板子 | {purple}{mode_short}{grey}]"
 		"ua"		"{grey}Ви побили свій особистий {lime}{jump_type}{grey} рекорд по блоках! [{color}{distance}{grey} | {default}{block}{grey} блок | {purple}{mode_short}{grey}]"
 		"nl"		"{grey}Je hebt je persoonlijk blockrecord voor {lime}{jump_type}{grey} verbeterd! [{color}{distance}{grey} | {default}{block}{grey} block | {purple}{mode_short}{grey}]"
 	}

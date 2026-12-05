@@ -12,7 +12,7 @@
 	"Help - Hint"
 	{
 		"en"		"Type !<command> or /<command> in chat. Type kz_help in console for console help."
-		"chi"		"在聊天栏输入 !<command> 或 /<command>。在控制台输入 kz_help 查看控制台指令帮助。"
+		"chi"		"在聊天输入 !<command> 或 /<command>。在控制台输入 kz_help 查看控制台指令帮助。"
 		"zho"		"在聊天欄輸入 !<command> 或 /<command>。在控制台輸入 kz_help 查看控制台指令說明。"
 		"ua"		"Напишіть !<команда> або /<команда> в чаті. Введіть kz_help в консолі для довідки."
 		"nl"		"Typ !<commando> of /<commando> in de chat. Typ kz_help in de console voor consolehulp."
@@ -101,7 +101,7 @@
 	"Help - Category - Spec"
 	{
 		"en"		"Spectating"
-		"chi"		"观战"
+		"chi"		"观察"
 		"zho"		"觀戰"
 		"ua"		"Спостереження"
 		"nl"		"Spectaten"
@@ -133,7 +133,7 @@
 	"Help - Category - Global"
 	{
 		"en"		"Global"
-		"chi"		"全局"
+		"chi"		"全球"
 		"zho"		"全域"
 		"ua"		"Глобальні"
 		"nl"		"Globaal"

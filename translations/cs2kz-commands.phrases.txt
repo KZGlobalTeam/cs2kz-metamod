@@ -21,7 +21,7 @@
 	"Command Help Response (Console)"
 	{
 		"en"		"To use these commands, you can type \"bind <key> kz_<command name>\" in your console, or type !<command name> or /<command name> in the chat.\nFor example: \"bind 1 kz_cp\" or \"!cp\" or \"/cp\""
-		"chi"		"使用这些指令时，可以在控制台输入 \"bind <按键> kz_<指令名称>\" 绑定按键，或者在聊天栏输入 !<指令名称> 或 /<指令名称>.\n例如：\"bind 1 kz_cp\"、\"!cp\" 或 \"/cp\"."
+		"chi"		"使用这些指令时，可以在控制台输入 \"bind <按键> kz_<指令名称>\" 绑定按键，或者在聊天输入 !<指令名称> 或 /<指令名称>.\n例如：\"bind 1 kz_cp\"、\"!cp\" 或 \"/cp\"."
 		"zho"		"使用這些指令時，可以在控制台輸入 \"bind <按鍵> kz_<指令名稱>\" 綁定按鍵，或在聊天欄輸入 !<指令名稱> 或 /<指令名稱>。\n例如：\"bind 1 kz_cp\"、\"!cp\" 或 \"/cp\"。"
 		"pl"		"Aby użyć tych komend, wpisz w konsoli \"bind <klawisz> kz_<nazwa komendy>\", albo wpisz !<nazwa komendy> lub /<nazwa komendy> na czacie.\nnp.: \"bind 1 kz_cp\" lub \"!cp\" lub \"/cp\""
 		"ru"		"Чтобы использовать эти команды, вы можете написать \"bind <кнопка> kz_<название команды>\" в консоли, либо написать !<название команды> или /<название команды> в чате.\nНапример: \"bind 1 kz_cp\" или \"!cp\" или \"/cp\""
@@ -39,7 +39,7 @@
 	"Command Help Response Category Hint (Console)"
 	{
 		"en"		"You can use \"kz_help <category>\" to get a list of commands related to a specific category (eg. kz_help checkpoint misc).\nList of available categories: checkpoint, record, jumpstats, measure, modestyle, preference, racing, replay, saveloc, spec, status, timer, player, global, misc, map"
-		"chi"		"你可以使用 \"kz_help <类别>\" 查看指定类别的指令列表（例如：kz_help checkpoint misc）.\n可用类别：checkpoint（存点）、record（记录）、jumpstats（跳跃数据）、measure（测量）、modestyle（模式与风格）、preference（偏好设置）、racing（竞速）、replay（回放）、saveloc（保存位置）、spec（观战）、status（状态）、timer（计时器）、player（玩家）、global（全局）、misc（其他）、map（地图）"
+		"chi"		"你可以使用 \"kz_help <类别>\" 查看指定类别的指令列表（例如：kz_help checkpoint misc）.\n可用类别：checkpoint（存点）、record（记录）、jumpstats（跳跃数据）、measure（测量）、modestyle（模式与风格）、preference（偏好设置）、racing（竞速）、replay（回放）、saveloc（保存位置）、spec（观察）、status（状态）、timer（计时器）、player（玩家）、global（全球）、misc（其他）、map（地图）"
 		"zho"		"你可以使用 \"kz_help <類別>\" 查看指定類別的指令清單（例如：kz_help checkpoint misc）。\n可用類別：checkpoint（儲存點）、record（紀錄）、jumpstats（跳躍數據）、measure（測量）、modestyle（模式與風格）、preference（偏好設定）、racing（競速）、replay（回放）、saveloc（儲存位置）、spec（觀戰）、status（狀態）、timer（計時器）、player（玩家）、global（全域）、misc（其他）、map（地圖）"
 		"pl"		"Możesz użyć \"kz_help <kategoria>\", aby uzyskać listę komend dla danej kategorii (np. kz_help checkpoint misc).\nLista dostępnych kategorii: checkpoint, record, jumpstats, measure, modestyle, preference, racing, replay, saveloc, spec, status, timer, player, global, misc, map"
 		"ru"		"Используйте \"kz_help <категория>\", чтобы получить список команд для конкретной категории (например: kz_help checkpoint misc).\nСписок доступных категорий: checkpoint, record, jumpstats, measure, modestyle, preference, racing, replay, saveloc, spec, status, timer, player, global, misc, map"
@@ -221,7 +221,7 @@
 	"Command List - Spec"
 	{
 		"en"		"Spectate Commands:"
-		"chi"		"观战指令："
+		"chi"		"观察指令："
 		"zho"		"觀戰指令："
 		"pl"		"Komendy Obserwatora:"
 		"ru"		"Команды наблюдения:"
@@ -631,7 +631,7 @@
 	"Command Description - kz_jsbroadcast"
 	{
 		"en"		"Change jumpstats minimum threshold for broadcasting."
-		"chi"		"更改广播跳跃提示的最小阈值."
+		"chi"		"更改跳跃数据广播的最低阈值."
 		"zho"		"更改廣播跳躍提示的最小閾值。"
 		"pl"		"Ustaw minimalny próg dla wyświetlania jumpstatów."
 		"ru"		"Изменить минимальный порог отображения в чате прыжков других игроков."
@@ -649,7 +649,7 @@
 	"Command Description - kz_jssound"
 	{
 		"en"		"Change jumpstats minimum threshold for sound effects."
-		"chi"		"更改播放跳跃提示音的最小阈值."
+		"chi"		"更改播放跳跃音效的最低阈值."
 		"zho"		"更改播放跳躍提示音的最小閾值。"
 		"pl"		"Ustaw minimalny próg dla efektów dźwiękowych podczas jumpstatów."
 		"ru"		"Изменить минимальный порог звуковых эффектов прыжков."
@@ -667,7 +667,7 @@
 	"Command Description - kz_togglestats"
 	{
 		"en"		"Toggle jumpstats reporting."
-		"chi"		"开启或关闭跳跃数据报告."
+		"chi"		"开启或关闭跳跃数据显示."
 		"zho"		"開啟或關閉跳躍數據報告。"
 		"pl"		"Włącz/wyłącz raportowanie jumpstatów."
 		"ru"		"Включить/Выключить отображение статистики прыжков."
@@ -685,7 +685,7 @@
 	"Command Description - kz_jumpstats"
 	{
 		"en"		"Toggle jumpstats reporting."
-		"chi"		"开启或关闭跳跃数据报告."
+		"chi"		"开启或关闭跳跃数据显示."
 		"zho"		"開啟或關閉跳躍數據報告。"
 		"pl"		"Włącz/wyłącz raportowanie jumpstatów."
 		"ru"		"Включить/Выключить отображение статистики прыжков."
@@ -721,7 +721,7 @@
 	"Command Description - kz_jsfailstats"
 	{
 		"en"		"Toggle failstats chat reporting."
-		"chi"		"切换是否在聊天框展示失败统计."
+		"chi"		"切换是否在聊天显示失败数据."
 		"zho"		"切換是否在聊天框展示失敗統計。"
 		"ru"		"Вкл/Выкл вывод проваленных прыжков в чат."
 		"ua"		"Увімк./Вимк. показ статистики невдалих стрибків в чаті."
@@ -732,7 +732,7 @@
 	"Command Description - kz_jsfailstatsconsole"
 	{
 		"en"		"Toggle failstats console reporting."
-		"chi"		"切换是否在控制台展示失败统计."
+		"chi"		"切换是否在控制台显示失败数据."
 		"zho"		"切換是否在控制台展示失敗統計。"
 		"ru"		"Вкл/Выкл вывод проваленных прыжков в консоль."
 		"ua"		"Увімк./Вимк. показ статистики невдалих стрибків в консолі."
@@ -743,7 +743,7 @@
     "Command Description - kz_jstier"
     {
         "en"		"Set your minimum jumpstats reporting tier."
-		"chi"		"设置显示你的跳跃数据的最低等级."
+		"chi"		"设置跳跃数据显示的最低评级."
 		"zho"		"設定顯示你的跳躍數據的最低等級。"
         "pl"		"Ustaw minimalny poziom wyświetlania jumpstatów."
 		"ru"		"Установить минимальный уровень прыжков для отображения статистики."
@@ -757,7 +757,7 @@
     "Command Description - kz_jstierhud"
     {
         "en"		"Set your minimum jumpstats HUD reporting tier."
-        "chi"		"设置 HUD 显示跳跃数据的最低等级."
+        "chi"		"设置 HUD 跳跃数据显示的最低评级."
         "zho"		"設定 HUD 顯示跳躍數據的最低等級。"
 		"ua"		"Встановити мінімальний рівень для відображення статистики стрибків в HUD."
         "ru"		"Установить минимальный уровень отображения статистики прыжков в HUD."
@@ -766,7 +766,7 @@
     "Command Description - kz_jstierconsole"
     {
         "en"		"Set your minimum jumpstats console reporting tier."
-		"chi"		"设置在控制台显示你的跳跃数据的最低等级."
+		"chi"		"设置控制台跳跃数据显示的最低评级."
 		"zho"		"設定在控制台顯示你的跳躍數據的最低等級。"
         "pl"		"Ustaw minimalny poziom wyświetlania jumpstatów w konsoli."
 		"ru"		"Установить минимальный уровень прыжков для отображения в консоли."
@@ -780,7 +780,7 @@
     "Command Description - kz_jsbroadcastsound"
     {
         "en"		"Set the minimum tier for jumpstats sound broadcast."
-		"chi"		"设置广播跳跃数据音效的最低等级."
+		"chi"		"设置跳跃数据音效广播的最低评级."
 		"zho"		"設定廣播跳躍數據音效的最低等級。"
         "pl"		"Ustaw minimalny poziom dla odtwarzania dźwięków jumpstat."
 		"ru"		"Установить минимальный уровень прыжков для звуковых эффектов."
@@ -794,7 +794,7 @@
 	"Command Description - kz_jsbroadcastconsole"
 	{
 		"en"		"Set the minimum tier for jumpstats console broadcast."
-		"chi"		"设置在控制台广播跳跃数据的最低等级."
+		"chi"		"设置控制台跳跃数据广播的最低评级."
 		"zho"		"設定在控制台廣播跳躍數據的最低等級。"
 		"pl"		"Ustaw minimalny tier transmitowania jumpstatów w konsoli."
 		"ru"		"Установить минимальный уровень прыжков других игроков для звуковых эффектов."
@@ -807,7 +807,7 @@
 	"Command Description - kz_jsextend"
 	{
 		"en"		"Toggle extended jumpstats reporting in chat."
-		"chi"		"切换是否在聊天框展示详细跳跃数据."
+		"chi"		"切换是否在聊天显示详细跳跃数据."
 		"zho"		"切換是否在聊天框展示詳細跳躍數據。"
 		"pl"		"Włącz/wyłącz rozszerzone raportowanie jumpstatów na czacie."
 		"ru"		"Включить/Выключить подробную статистику прыжков в чате."
@@ -907,7 +907,7 @@
 	"Command Description - kz_spec"
 	{
 		"en"		"Spectate a player."
-		"chi"		"观战一个玩家."
+		"chi"		"观察一个玩家."
 		"zho"		"觀戰一個玩家。"
 		"pl"		"Obserwuj innego gracza."
 		"ru"		"Наблюдать за игроком."
@@ -925,7 +925,7 @@
 	"Command Description - kz_specs"
 	{
 		"en"		"List currently spectating players in chat."
-		"chi"		"在聊天栏列出当前观战中的玩家."
+		"chi"		"在聊天列出当前观察中的玩家."
 		"zho"		"在聊天欄列出目前觀戰中的玩家。"
 		"pl"		"Wyświetl na czacie listę obserwujących graczy."
 		"ru"		"Вывести в чат список текущих наблюдателей."
@@ -1101,6 +1101,7 @@
 	"Command Description - kz_tutorial"
 	{
 		"en"		"Show the welcome window for new players again."
+		"chi"		"再次为新玩家显示欢迎窗口."
 		"ua"		"Знову показати вікно привітання та посібник для нових гравців."
 		"nl"		"Toon het welkomstvenster voor nieuwe spelers opnieuw."
 	}
@@ -1257,6 +1258,7 @@
 	"Command Description - kz_stopsound"
 	{
 		"en"		"Stop all sounds e.g. map soundscapes (music)."
+		"chi"		"停止所有声音，例如地图音效（音乐）."
 		"ua"		"Зупинити всі звуки, наприклад, звукові ефекти карти (музику)."
 		"nl"		"Stop alle geluiden, bijv. map-soundscapes (muziek)."
 	}
@@ -1440,7 +1442,7 @@
 	"Command Description - kz_gctop"
 	{
 		"en"		"Retrieve global top course times of a map."
-		"chi"		"查看地图关卡的全局最佳通关时间排行榜."
+		"chi"		"查看地图关卡的全球最佳通关时间排行榜."
 		"zho"		"查看地圖關卡的全域最佳通關時間排行榜。"
 		"pl"		"Wyświetl globalne najlepsze czasy trasy na danej mapie."
 		"ru"		"Показать мировые рекорды маршрута карты."
@@ -1457,7 +1459,7 @@
 	"Command Description - kz_gcoursetop"
 	{
 		"en"		"Retrieve global top course times of a map."
-		"chi"		"查看地图关卡的全局最佳通关时间排行榜."
+		"chi"		"查看地图关卡的全球最佳通关时间排行榜."
 		"zho"		"查看地圖關卡的全域最佳通關時間排行榜。"
 		"pl"		"Wyświetl globalne najlepsze czasy trasy na danej mapie."
 		"ru"		"Показать мировые рекорды маршрута карты."
@@ -1474,7 +1476,7 @@
 	"Command Description - kz_gmaptop"
 	{
 		"en"		"Retrieve global top course times of a map."
-		"chi"		"查看地图关卡的全局最佳通关时间排行榜."
+		"chi"		"查看地图关卡的全球最佳通关时间排行榜."
 		"zho"		"查看地圖關卡的全域最佳通關時間排行榜。"
 		"pl"		"Wyświetl globalne najlepsze czasy trasy na danej mapie."
 		"ru"		"Показать мировые рекорды маршрута карты."
@@ -1633,7 +1635,7 @@
 	"Command Description - kz_gpb"
 	{
 		"en"		"Retrieve global personal best statistics."
-		"chi"		"获取全局个人最佳数据."
+		"chi"		"获取全球个人最佳数据."
 		"zho"		"取得全域個人最佳資料。"
 		"pl"		"Wyświetl moje globalne rekordy życiowe."
 		"ru"		"Показать глобальный персональный рекорд."
@@ -1706,7 +1708,7 @@
 	"Command Description - kz_measure"
 	{
 		"en"		"Measure the distance between two points, or measure the block distance if two points are at the same place."
-		"chi"		"测量两点之间的距离；如果两点位于同一位置，则测量方块距离."
+		"chi"		"测量两点之间的距离；如果两点位于同一位置，则测量板子距离."
 		"zho"		"測量兩點之間的距離；若兩點位於相同位置，則測量方塊距離。"
 		"pl"		"Zmierz odległość między dwoma punktami lub długość bloku, jeśli punkty znajdują się w tym samym miejscu."
 		"ru"		"Измерить дистанцию между двумя точками или измерить дистанцию блока, если обе точки в одном и том же месте."
@@ -1758,7 +1760,7 @@
 	"Command Description - kz_measureblock"
 	{
 		"en"		"Measure the block distance."
-		"chi"		"测量方块之间的距离."
+		"chi"		"测量板子距离."
 		"zho"		"測量方塊之間的距離。"
 		"pl"		"Zmierz długość bloku."
 		"ru"		"Рассчитать дистанцию блока."
@@ -1772,7 +1774,7 @@
 	"Command Description - kz_paint"
 	{
 		"en"		"Place a paint decal on the surface you are aiming at."
-		"chi"		"在你瞄准的表面上放置涂色标记."
+		"chi"		"在你瞄准的表面上放置喷漆标记."
 		"zho"		"在你瞄準的表面上放置塗色標記。"
 		"ua"		"Нанести кольорову мітку на поверхню, на яку ви наводите приціл."
 		"ru"		"Покрасить поверхность, на которую наведен прицел."
@@ -1783,7 +1785,7 @@
 	"Command Description - kz_paintcolor"
 	{
 		"en"		"Set or display your paint color. Accepts a color name (red, white, black, blue, brown, green, yellow, purple) or R G B [A] values."
-		"chi"		"设置或显示涂色颜色.可使用颜色名称（red、white、black、blue、brown、green、yellow、purple）或 R G B [A] 数值."
+		"chi"		"设置或显示喷漆颜色.可使用颜色名称（red、white、black、blue、brown、green、yellow、purple）或 R G B [A] 数值."
 		"zho"		"設定或顯示塗色顏色。可使用顏色名稱（red、white、black、blue、brown、green、yellow、purple）或 R G B [A] 數值。"
 		"ua"		"Встановити або показати колір мітки. Можна вказати назву кольору (red, white, black, blue, brown, green, yellow, purple) або значення R G B [A]."
 		"ru"		"Установить или отобразить цвет краски. Команда принимает название (red, white, black, blue, brown, green, yellow, purple) или значения R G B [A]."
@@ -1794,7 +1796,7 @@
 	"Command Description - kz_paintsize"
 	{
 		"en"		"Set or display your paint size. Accepts a positive number (default: 8)."
-		"chi"		"设置或显示涂色大小，接受正数（默认：8）."
+		"chi"		"设置或显示喷漆大小，接受正数（默认：8）."
 		"zho"		"設定或顯示塗色大小，接受正數（預設：8）。"
 		"ua"		"Встановити або показати розмір кольорової мітки. Приймає додатне число (за замовчуванням: 8)."
 		"ru"		"Установить или отобразить размер метки краски. Размер - положительное число (по умолчанию: 8)."
@@ -1805,7 +1807,7 @@
 	"Command Description - kz_togglepaint"
 	{
 		"en"		"Toggle auto painting every 50ms while aiming at surfaces."
-		"chi"		"开启或关闭自动涂色；瞄准表面时每 50ms 涂色一次."
+		"chi"		"开启或关闭自动喷漆；瞄准表面时每 50ms 喷漆一次."
 		"zho"		"開啟或關閉自動塗色；瞄準表面時每 50ms 塗色一次。"
 		"ua"		"Увімк./Вимк. автоматичну кольорову мітку кожні 50мс, поки ви цілетеся на поверхню."
 		"ru"		"Вкл./Выкл. автопокраску каждые 50мс, пока вы целитесь на поверхность."
@@ -1816,7 +1818,7 @@
 	"Command Description - kz_showpaint"
 	{
 		"en"		"Toggle between showing only your own paint and showing paint from all players."
-		"chi"		"切换仅显示自己的涂色或显示所有玩家的涂色."
+		"chi"		"切换仅显示自己的喷漆或显示所有玩家的喷漆."
 		"zho"		"切換僅顯示自己的塗色或顯示所有玩家的塗色。"
 		"ua"		"Показувати лише ваші кольорові мітки або мітки всіх гравців."
 		"ru"		"Показывать только вашу краску / краску всех игроков."
@@ -1827,7 +1829,7 @@
 	"Command Description - kz_cleardecals"
 	{
 		"en"		"Remove all decals from the map."
-		"chi"		"移除地图上所有的涂色标记."
+		"chi"		"移除地图上所有的喷漆标记."
 		"zho"		"移除地圖上所有的塗色標記。"
 		"ua"		"Прибрати всі кольорові мітки на мапі."
 		"ru"		"Удалить всю краску с карты."
@@ -2042,6 +2044,7 @@
 	"Command Description - kz_rpcontrols"
 	{
 		"en"		"Toggle replay controls while spectating the replay bot."
+		"chi"		"切换观察回放机器人时的回放控制."
 		"ua"		"Увімк./Вимк. панель керування повтором під час спостереження за ботом повтору."
 		"nl"		"Replaybediening in-/uitschakelen terwijl je de replaybot bekijkt."
 	}
@@ -2083,7 +2086,7 @@
 	"Command Description - kz_tier"
 	{
 		"en"		"Display the tier of the current course or a specified course."
-		"chi"		"显示当前关卡或指定关卡的等级."
+		"chi"		"显示当前关卡或指定关卡的难度等级."
 		"zho"		"顯示目前關卡或指定關卡的等級。"
 		"ua"		"Показати складнісь поточного курсу або вказаного курсу."
 		"ru"		"Показать сложность текущего маршрута или указанного маршрута."
@@ -2157,6 +2160,7 @@
 	"Command Description - kz_hidehud"
 	{
 		"en"		"Toggle hiding game HUD elements. Without arguments, hides everything but chat and the crosshair."
+		"chi"		"切换隐藏游戏 HUD 元素。不带参数时，隐藏除聊天和准星外的所有内容."
 		"ua"		"Увімк./Вимк. приховування елементів HUD гри. Без додаткових аргументів приховує все, крім чату та прицілу."
 		"nl"		"Het verbergen van game-HUD-elementen in-/uitschakelen. Zonder argumenten wordt alles verborgen behalve de chat en het crosshair."
 	}
@@ -2195,7 +2199,7 @@
 	"Command Description - kz_pro"
 	{
 		"en"		"Toggle the PRO safeguard, which also blocks teleports during a valid PRO run."
-		"chi"		"开启或关闭 PRO 保护功能，在有效的 PRO 跑图过程中同时阻止传送."
+		"chi"		"开启或关闭裸跳保护功能，在有效的裸跳跑图过程中同时阻止传送."
 		"zho"		"開啟或關閉 PRO 保護功能，在有效的 PRO 跑圖過程中同時阻止傳送。"
 		"ua"		"Увімк./Вимк. PRO запобіжник (Safeguard), який також блокує телепорти під час валідного PRO проходження."
 		"nl"		"De PRO-safeguard in-/uitschakelen. Deze blokkeert ook teleports tijdens een geldige PRO-run."
@@ -2251,6 +2255,7 @@
 	"Command Usage - kz_hidehud"
 	{
 		"en"		"!hidehud [crosshair|weapons|notices|voice]..."
+		"chi"		"!hidehud [crosshair|weapons|notices|voice]..."
 		"ua"		"!hidehud [crosshair|weapons|notices|voice]..."
 		"nl"		"!hidehud [crosshair|weapons|notices|voice]..."
 	}
@@ -2433,7 +2438,7 @@
 	"Command Usage - kz_rptimescale"
 	{
 		"en"		"!rptimescale [scale] (Examples: 0.1, 0.5, 2, 5. 0 pauses the replay)"
-		"chi"		"!rptimescale [播放速度倍率]（例如：0.1、0.5、2、5；0 表示暂停回放）"
+		"chi"		"!rptimescale [倍速]（例如：0.1、0.5、2、5；0 表示暂停回放）"
 		"zho"		"!rptimescale [播放速度倍率]（例如：0.1、0.5、2、5；0 表示暫停回放）"
 		"ua"		"!rptimescale [швидкість] (Приклади: 0.1, 0.5, 2, 5. 0 призупиняє відтворення)"
 		"nl"		"!rptimescale [schaal] (Voorbeelden: 0.1, 0.5, 2, 5. 0 pauzeert de replay)"
@@ -2593,36 +2598,42 @@
 	"Command Description - kz_profile"
 	{
 		"en"		"Show a player's profile."
+		"chi"		"显示玩家的个人资料."
 		"ua"		"Показати профіль гравця."
 		"nl"		"Toon het profiel van een speler."
 	}
 	"Command Usage - kz_profile"
 	{
 		"en"		"!profile [steamid/name]"
+		"chi"		"!profile [steamid/name]"
 		"ua"		"!profile [steamid/нік]"
 		"nl"		"!profile [steamid/naam]"
 	}
 	"Command Description - kz_jstop"
 	{
 		"en"		"Show the best saved jumps on this server."
+		"chi"		"显示本服务器保存的最佳跳跃."
 		"ua"		"Показати найкращі збережені стрибки на цьому сервері."
 		"nl"		"Toon de beste opgeslagen sprongen op deze server."
 	}
 	"Command Usage - kz_jstop"
 	{
 		"en"		"!jstop [jumptype] [ckz/vnl] [block]"
+		"chi"		"!jstop [jumptype] [ckz/vnl] [block]"
 		"ua"		"!jstop [тип стрибка] [ckz/vnl] [блок]"
 		"nl"		"!jstop [sprongtype] [ckz/vnl] [block]"
 	}
 	"Command Description - kz_top"
 	{
 		"en"		"Show the global players ranked by rating."
+		"chi"		"显示按评分排名的全球玩家."
 		"ua"		"Показати світовий рейтинг гравців."
 		"nl"		"Toon de globale spelers gerangschikt op rating."
 	}
 	"Command Usage - kz_top"
 	{
 		"en"		"!top [ckz/vnl]"
+		"chi"		"!top [ckz/vnl]"
 		"ua"		"!top [ckz/vnl]"
 		"nl"		"!top [ckz/vnl]"
 	}

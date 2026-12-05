@@ -3,78 +3,91 @@
 	"Profile - Joined On"
 	{
 		"en"		"Joined On:"
+		"chi"		"加入时间："
 		"ua"		"Приєднався:"
 		"nl"		"Lid sinds:"
 	}
 	"Profile - Global Rank"
 	{
 		"en"		"Global Rank:"
+		"chi"		"全球排名："
 		"ua"		"Місце в світі:"
 		"nl"		"Globale rang:"
 	}
 	"Profile - Rating"
 	{
 		"en"		"Rating:"
+		"chi"		"评分："
 		"ua"		"Рейтинг:"
 		"nl"		"Rating:"
 	}
 	"Profile - Runs"
 	{
 		"en"		"Runs"
+		"chi"		"记录"
 		"ua"		"Проходження:"
 		"nl"		"Runs"
 	}
 	"Profile - Map"
 	{
 		"en"		"Map"
+		"chi"		"地图"
 		"ua"		"Мапа"
 		"nl"		"Map"
 	}
 	"Profile - Course"
 	{
 		"en"		"Course"
+		"chi"		"关卡"
 		"ua"		"Курс"
 		"nl"		"Route"
 	}
 	"Profile - Tier"
 	{
 		"en"		"Tier"
+		"chi"		"难度等级"
 		"ua"		"Tier"
 		"nl"		"Tier"
 	}
 	"Profile - Pro Tier"
 	{
 		"en"		"Pro Tier"
+		"chi"		"裸跳难度等级"
 		"ua"		"Pro Tier"
 		"nl"		"Pro Tier"
 	}
 	"Profile - Overall Rank"
 	{
 		"en"		"Overall Rank"
+		"chi"		"总体排名"
 		"ua"		"Заг. місце"
 		"nl"		"Algemene rang"
 	}
 	"Profile - Pro Rank"
 	{
 		"en"		"Pro Rank"
+		"chi"		"裸跳排名"
 		"ua"		"Місце Pro"
 		"nl"		"Pro rang"
 	}
 	"Profile - Not Found"
 	{
 		"en"		"Player not found."
+		"chi"		"未找到玩家."
 		"ua"		"Гравця не знайдено."
 		"nl"		"Speler niet gevonden."
 	}
 	"Profile - Failed"
 	{
 		"en"		"Couldn't load the profile."
+		"chi"		"无法加载个人资料."
 		"ua"		"Не вдалося завантажити профіль."
 		"nl"		"Het profiel kon niet worden geladen."
 	}
 	"Profile - Copy Steam ID"
 	{
 		"en"		"Print Steam ID to chat and console"
+		"chi"		"将 Steam ID 输出到聊天和控制台"
 		"ua"		"Вивести Steam ID в чат і консоль"
 		"nl"		"Steam-ID in chat en console printen"
 	}
@@ -82,60 +95,70 @@
 	{
 		"#format"	"name:s,steamid64:s,steamid:s"
 		"en"		"{grey}Steam ID of {default}{name}{grey}: {default}{steamid64} {grey}({default}{steamid}{grey})"
+		"chi"		"{grey}{default}{name}{grey} 的 Steam ID：{default}{steamid64} {grey}({default}{steamid}{grey})"
 		"ua"		"{grey}Steam ID гравця {default}{name}{grey}: {default}{steamid64} {grey}({default}{steamid}{grey})"
 		"nl"		"{grey}Steam-ID van {default}{name}{grey}: {default}{steamid64} {grey}({default}{steamid}{grey})"
 	}
 	"Profile - Unavailable"
 	{
 		"en"		"{grey}Profiles need the global API or the server's database, and neither is available."
+		"chi"		"{grey}个人资料需要全球 API 或服务器数据库，两者均不可用."
 		"ua"		"{grey}Для профілів потрібен глобальний API або база даних сервера, але нічого з цього недоступне"
 		"nl"		"{grey}Voor profielen is de globale API of de database van de server nodig, en geen van beide is beschikbaar."
 	}
 	"Profile - Window Unavailable"
 	{
 		"en"		"{grey}The profile window couldn't open."
+		"chi"		"{grey}无法打开个人资料窗口."
 		"ua"		"{grey}Вікно профілю не вдалося відкрити."
 		"nl"		"{grey}Het profielvenster kon niet worden geopend."
 	}
 	"Leaderboard - Window Title"
 	{
 		"en"		"Leaderboard"
+		"chi"		"排行榜"
 		"ua"		"Таблиця лідерів"
 		"nl"		"Ranglijst"
 	}
 	"Leaderboard - Rating"
 	{
 		"en"		"Rating"
+		"chi"		"评分"
 		"ua"		"Рейтинг"
 		"nl"		"Rating"
 	}
 	"Leaderboard - Title"
 	{
 		"en"		"Title"
+		"chi"		"头衔"
 		"ua"		"Назва"
 		"nl"		"Titel"
 	}
 	"Leaderboard - Window Failed"
 	{
 		"en"		"Couldn't load the leaderboard."
+		"chi"		"无法加载排行榜."
 		"ua"		"Не вдалося завантажити таблицю лідерів."
 		"nl"		"De ranglijst kon niet worden geladen."
 	}
 	"Leaderboard - Window None"
 	{
 		"en"		"No ranked players."
+		"chi"		"暂无已排名的玩家."
 		"ua"		"Немає рангованих гравців."
 		"nl"		"Geen gerangschikte spelers."
 	}
 	"Leaderboard - Unavailable"
 	{
 		"en"		"{grey}The leaderboard needs the global API and it isn't available."
+		"chi"		"{grey}排行榜需要全球 API，当前不可用."
 		"ua"		"{grey}Таблиця лідерів потребує глобального API, але воно недоступне."
 		"nl"		"{grey}Voor de ranglijst is de globale API nodig en die is niet beschikbaar."
 	}
 	"Leaderboard - Window Unavailable"
 	{
 		"en"		"{grey}The leaderboard window couldn't open."
+		"chi"		"{grey}无法打开排行榜窗口."
 		"ua"		"{grey}Вікно таблиці лідерів не вдалося відкрити."
 		"nl"		"{grey}Het ranglijstvenster kon niet worden geopend."
 	}

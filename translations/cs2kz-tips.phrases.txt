@@ -4,7 +4,7 @@
 	"Option - Tips - Enable"
 	{
 		"en"		"{grey}You will now see random tips in chat periodically."
-		"chi"		"{grey}你现在会定期在聊天栏中看到随机提示."
+		"chi"		"{grey}你现在会定期在聊天中看到随机提示."
 		"zho"		"{grey}你現在會定期在聊天欄中看到隨機提示."
 		"ru"		"{grey}Теперь иногда вы будете видеть подсказки в чате."
 		"pl"		"{grey}Od teraz na czacie będą się czasami wyświetlać wskazówki."
@@ -22,7 +22,7 @@
 	"Option - Tips - Disable"
 	{
 		"en"		"{grey}You will no longer see random tips in chat periodically."
-		"chi"		"{grey}你现在不会在聊天栏中看到随机提示."
+		"chi"		"{grey}你现在不会在聊天中看到随机提示."
 		"zho"		"{grey}你現在不會在聊天欄中看到隨機提示."
 		"ru"		"{grey}Теперь вы не будете видеть подсказки в чате."
 		"pl"		"{grey}Od teraz na czacie nie będą się wyświetlać wskazówki."
@@ -42,60 +42,70 @@
 	"Welcome - Unavailable"
 	{
 		"en"		"{grey}The tutorial window couldn't open."
+		"chi"		"{grey}无法打开教程窗口."
 		"ua"		"{grey}Не вдалося відкрити вікно посібника."
 		"nl"		"{grey}Het tutorialvenster kon niet worden geopend."
 	}
 	"Welcome - Title"
 	{
 		"en"		"Welcome to CS2KZ"
+		"chi"		"欢迎来到 CS2KZ"
 		"ua"		"Ласкаво просимо до CS2KZ"
 		"nl"		"Welkom bij CS2KZ"
 	}
 	"Welcome - Intro"
 	{
 		"en"		"KreedZ (KZ) is a movement game mode. Climb and navigate through obstacle courses using techniques like bunnyhopping and strafing."
+		"chi"		"KreedZ（KZ）是一种移动玩法模式。运用连跳、加速等技巧攀爬并穿越障碍关卡."
 		"ua"		"KreedZ (KZ) - це режим про вміння пересуватися (мувмент). Підіймайся та долай перешкоди, використовуючи такі техніки, як баніхоп та стрейфи."
 		"nl"		"KreedZ (KZ) is een gamemodus waarin beweging centraal staat. Klim en navigeer door hindernisbanen met technieken zoals bunnyhoppen en strafen."
 	}
 	"Welcome - Goal"
 	{
 		"en"		"Leave the start zone to start the timer, then reach the end zone as fast as possible."
+		"chi"		"离开起点区域开始计时，然后尽快到达终点区域."
 		"ua"		"Покиньте стартову зону, щоб запустити таймер, а потім досягніть кінцевої зони якомога швидше."
 		"nl"		"Verlaat het startgebied om de timer te starten en bereik vervolgens zo snel mogelijk het eindgebied."
 	}
 	"Welcome - Mode Title"
 	{
 		"en"		"Choose a Mode"
+		"chi"		"选择模式"
 		"ua"		"Оберіть режим"
 		"nl"		"Kies een modus"
 	}
 	"Welcome - Mode Lead"
 	{
 		"en"		"Pick your preferred mode."
+		"chi"		"选择你偏好的模式."
 		"ua"		"Оберіть бажаний режим."
 		"nl"		"Kies de modus die je voorkeur heeft."
 	}
 	"Welcome - Mode Classic"
 	{
 		"en"		"Classic"
+		"chi"		"经典"
 		"ua"		"Класичний (Classic)"
 		"nl"		"Classic"
 	}
 	"Welcome - Mode Classic Text"
 	{
 		"en"		"The fast paced default mode for CS2KZ, with prestrafe, consistent bunnyhops and 128 tick emulation. Most KZ maps are made for this mode."
+		"chi"		"CS2KZ 的默认快节奏模式，带地速、稳定的连跳和 128 tick 模拟。大多数 KZ 地图为此模式设计."
 		"ua"		"Швидкий стандартний режим для CS2KZ з престрейфом, стабільним баніхопом та емуляцією 128 тіку. Більшість мап KZ створено для цього режиму."
 		"nl"		"De snelle standaardmodus van CS2KZ, met prestrafes, consistente bunnyhops en 128-tick-emulatie. De meeste KZ-maps zijn voor deze modus gemaakt."
 	}
 	"Welcome - Mode Vanilla"
 	{
 		"en"		"Vanilla"
+		"chi"		"官匹"
 		"ua"		"Ваніла (Vanilla)"
 		"nl"		"Vanilla"
 	}
 	"Welcome - Mode Vanilla Text"
 	{
 		"en"		"More challenging. Identical to competitive CS2 movement. Some courses might not be possible on this mode."
+		"chi"		"更具挑战。与 CS2 官匹模式完全一致。部分关卡在此模式下可能无法完成."
 		"ua"		"Складніший режим. Механіка руху (мувменту) повністю ідентична змагальному CS2. Деякі курси можуть бути непрохідними в цьому режимі."
 		"nl"		"Een uitdagendere modus die identiek is aan de bewegingsmechanieken van competitief CS2. Sommige routes zijn mogelijk niet haalbaar in deze modus."
 	}
@@ -109,6 +119,7 @@
 	"Welcome - Radio Title"
 	{
 		"en"		"Teleport Menu"
+		"chi"		"传送菜单"
 		"ua"		"Телепорт меню"
 		"nl"		"Teleporteermenu"
 	}
@@ -122,72 +133,84 @@
 	"Welcome - Radio Open"
 	{
 		"en"		"to open the teleport menu, then pick an option with its number key."
+		"chi"		"打开传送菜单，然后用数字键选择选项."
 		"ua"		", щоб відкрити телепорт меню, а потім оберіть опцію за її номером."
 		"nl"		"om het teleporteermenu te openen. Kies vervolgens een optie met de bijbehorende nummertoets."
 	}
 	"Welcome - Radio Save"
 	{
 		"en"		"Save a checkpoint where you stand, and teleport back to it when you fall."
+		"chi"		"在站立处保存存点，掉落时传送回去."
 		"ua"		"Робіть чекпоїнт на місці, де стоїте, і повертайтеся до нього телепортом у разі падіння."
 		"nl"		"Sla een checkpoint op je huidige locatie op en teleporteer ernaar terug wanneer je valt."
 	}
 	"Welcome - Radio Runs"
 	{
 		"en"		"A run without teleports counts as PRO; one with them counts as TP."
+		"chi"		"不使用传送的跑图计为裸跳，使用传送的计为传送跑图."
 		"ua"		"Проходження без телепортацій рахується як PRO; з ними - як TP."
 		"nl"		"Een run zonder teleports telt als PRO; een run met teleports telt als TP."
 	}
 	"Welcome - Commands Title"
 	{
 		"en"		"Useful Commands"
+		"chi"		"常用命令"
 		"ua"		"Корисні команди"
 		"nl"		"Handige commando's"
 	}
 	"Welcome - Commands Lead"
 	{
 		"en"		"Type these in chat. New to KZ? Start on tier 1 and 2 courses."
+		"chi"		"在聊天中输入这些命令。刚接触 KZ？从难度等级 1 和 2 的关卡开始."
 		"ua"		"Напишіть ці команди в чаті. Новачок у KZ? Почніть свій шлях на легших мапах — tier 1 та 2."
 		"nl"		"Typ deze commando's in de chat. Nieuw met KZ? Begin dan met routes van tier 1 en 2."
 	}
 	"Welcome - Command Restart"
 	{
 		"en"		"Go back to the start"
+		"chi"		"回到起点"
 		"ua"		"Повернутися на старт"
 		"nl"		"Ga terug naar het startpunt"
 	}
 	"Welcome - Command Noclip"
 	{
 		"en"		"Enable noclip"
+		"chi"		"启用飞行"
 		"ua"		"Увімкнути noclip"
 		"nl"		"Schakel noclip in"
 	}
 	"Welcome - Command Courses"
 	{
 		"en"		"Show a list of courses"
+		"chi"		"显示关卡列表"
 		"ua"		"Показати список курсів"
 		"nl"		"Bekijk een lijst met routes"
 	}
 	"Welcome - Command Options"
 	{
 		"en"		"Open the settings"
+		"chi"		"打开设置"
 		"ua"		"Відкрити налаштування"
 		"nl"		"Open de instellingen"
 	}
 	"Welcome - Command PB"
 	{
 		"en"		"Show your best time"
+		"chi"		"显示你的最佳时间"
 		"ua"		"Показати ваш найкращий час"
 		"nl"		"Bekijk je persoonlijk record"
 	}
 	"Welcome - Command WR"
 	{
 		"en"		"Show the records for this course"
+		"chi"		"显示此关卡的记录"
 		"ua"		"Показати рекорди для цього курсу"
 		"nl"		"Bekijk de records voor deze route"
 	}
 	"Welcome - Command Hide"
 	{
 		"en"		"Hide other players"
+		"chi"		"隐藏其他玩家"
 		"ua"		"Приховати інших гравців"
 		"nl"		"Verberg andere spelers"
 	}
@@ -201,12 +224,14 @@
 	"Welcome - More Help"
 	{
 		"en"		"for every command, or"
+		"chi"		"查看全部命令，或"
 		"ua"		", щоб переглянути всі команди, або"
 		"nl"		"voor alle beschikbare commando's, of"
 	}
 	"Welcome - More Again"
 	{
 		"en"		"to see this again."
+		"chi"		"再次查看本教程."
 		"ua"		", щоб переглянути цей посібник знову."
 		"nl"		"om dit opnieuw te bekijken."
 	}

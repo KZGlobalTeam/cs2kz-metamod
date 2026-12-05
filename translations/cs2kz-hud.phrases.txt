@@ -278,7 +278,7 @@
 	"HUD - HTML Panel Disabled"
 	{
 		"en"		"Panel disabled."
-		"chi"		"面板关闭."
+		"chi"		"面板已禁用."
 		"zho"		"面板已停用。"
 		"ru"		"Панель отключена."
 		"fi"		"Paneeli poistettu käytöstä."
@@ -298,6 +298,7 @@
 	{
 		"#format"	"elements:s"
 		"en"		"{grey}Hidden: {default}{elements}{grey}. Run the same command again to show them."
+		"chi"		"{grey}已隐藏：{default}{elements}{grey}。再次运行相同命令可显示它们."
 		"ua"		"{grey}Приховано: {default}{elements}{grey}. Виконайте ту саму команду ще раз, щоб показати їх."
 		"nl"		"{grey}Verborgen: {default}{elements}{grey}. Voer hetzelfde commando opnieuw uit om ze te tonen."
 	}
@@ -305,19 +306,21 @@
 	{
 		"#format"	"elements:s"
 		"en"		"{grey}Shown: {default}{elements}{grey}."
+		"chi"		"{grey}已显示：{default}{elements}{grey}."
 		"ua"		"{grey}Показується: {default}{elements}{grey}."
 		"nl"		"{grey}Getoond: {default}{elements}{grey}."
 	}
 	"HideHUD Command Usage"
 	{
 		"en"		"{grey}Usage: {default}!hidehud [crosshair|weapons|notices|voice]...{grey}. Without arguments, hides everything but chat and the crosshair."
+		"chi"		"{grey}用法：{default}!hidehud [crosshair|weapons|notices|voice]...{grey}。不带参数时，隐藏除聊天和准星外的所有内容."
 		"ua"		"{grey}Використання: {default}!hidehud [crosshair|weapons|notices|voice]...{grey}. Без додаткових аргументів приховує все, крім чату та прицілу."
 		"nl"		"{grey}Gebruik: {default}!hidehud [crosshair|weapons|notices|voice]...{grey}. Zonder argumenten wordt alles verborgen behalve de chat en het crosshair."
 	}
 	"HUD Option - Info Panel - Enable"
 	{
 		"en"		"{grey}Your centre information panel has been enabled."
-		"chi"		"{grey}你的中心面板已打开."
+		"chi"		"{grey}你的中心面板已启用."
 		"zho"		"{grey}中央資訊面板已開啟。"
 		"ru"		"{grey}Ваша центральная информационная панель была включена."
 		"pl"		"{grey}Środkowy panel informacyjny został włączony."
@@ -335,7 +338,7 @@
 	"HUD Option - Info Panel - Disable"
 	{
 		"en"		"{grey}Your centre information panel has been disabled."
-		"chi"		"{grey}你的中心面板已关闭."
+		"chi"		"{grey}你的中心面板已禁用."
 		"zho"		"{grey}中央資訊面板已關閉。"
 		"ru"		"{grey}Ваша центральная информационная панель была выключена."
 		"pl"		"{grey}Środkowy panel informacyjny został wyłączony."
@@ -406,6 +409,7 @@
 	"HUD Edit - Pick Hint"
 	{
 		"en"		"Click an element to move it, or one of its corners to resize it"
+		"chi"		"点击元素可移动它，点击其角点可调整大小"
 		"zho"		"點擊元素可移動位置，拖曳角落可調整大小"
 		"ua"		"Натисніть на елемент, щоб перемістити його, або на один із його кутів, щоб змінити його розмір"
 		"ru"		"Кликните на элемент, чтобы его переместить, или на угол, чтобы изменить его размер"
@@ -414,6 +418,7 @@
 	"HUD Edit - Place"
 	{
 		"en"		"Place"
+		"chi"		"放置"
 		"zho"		"放置"
 		"ua"		"Розмістити"
 		"ru"		"Разместить"
@@ -422,6 +427,7 @@
 	"HUD Edit - Cancel"
 	{
 		"en"		"Cancel"
+		"chi"		"取消"
 		"zho"		"取消"
 		"ua"		"Скасувати"
 		"ru"		"Отменить"
@@ -430,6 +436,7 @@
 	"HUD Edit - Default"
 	{
 		"en"		"Default position"
+		"chi"		"默认位置"
 		"zho"		"預設位置"
 		"ua"		"Початкове положення"
 		"ru"		"Сброс положения"
@@ -438,6 +445,7 @@
 	"HUD Edit - Free Move"
 	{
 		"en"		"Hold: no snapping"
+		"chi"		"按住：不吸附"
 		"zho"		"按住：停用吸附"
 		"ua"		"Утримуйте щоб вільно переміщати"
 		"ru"		"Удержание: свободное перемещение"
@@ -446,6 +454,7 @@
 	"HUD Edit - Done"
 	{
 		"en"		"Done"
+		"chi"		"完成"
 		"zho"		"完成"
 		"ua"		"Готово"
 		"ru"		"Готово"
@@ -454,6 +463,7 @@
 	"HUD Edit - Unavailable"
 	{
 		"en"		"{grey}Moving HUD elements needs the layout HUD style and a living player."
+		"chi"		"{grey}移动 HUD 元素需要布局 HUD 风格且玩家存活."
 		"zho"		"{grey}必須使用版面配置 HUD 樣式，且玩家處於存活狀態，才能移動 HUD 元素。"
 		"ua"		"{grey}Для переміщення елементів HUD потрібно увімкнути стиль Компонування (mhud стиль) та мати живого гравця на сервері."
 		"ru"		"{grey}Вы должны включить HUD и быть живы, чтобы перемещать элементы HUD."
@@ -464,6 +474,7 @@
 		// +0.5 W
 		"#format"	"value:s"
 		"en"		"{value} W"
+		"chi"		"{value} W"
 		"zho"		"{value} W"
 		"ua"		"{value} W"
 		"ru"		"{value} W"
@@ -472,6 +483,7 @@
 	"HUD - Course Global"
 	{
 		"en"		"Global"
+		"chi"		"全球"
 		"zho"		"全球"
 		"ua"		"Глобальний"
 		"ru"		"Глобальный"
@@ -480,6 +492,7 @@
 	"HUD - Course Non Global"
 	{
 		"en"		"Non-global"
+		"chi"		"非全球"
 		"zho"		"非全球"
 		"ua"		"Неглобальний"
 		"ru"		"Неглобальный"
@@ -490,6 +503,7 @@
 		// Main · CKZ
 		"#format"	"course:s,mode:s"
 		"en"		"{course} · {mode}"
+		"chi"		"{course} · {mode}"
 		"zho"		"{course} · {mode}"
 		"ua"		"{course} · {mode}"
 		"ru"		"{course} · {mode}"
@@ -500,6 +514,7 @@
 		// T3, the tier tag beside the All and Pro rows
 		"#format"	"tier:i"
 		"en"		"T{tier}"
+		"chi"		"T{tier}"
 		"zho"		"T{tier}"
 		"ua"		"T{tier}"
 		"ru"		"T{tier}"
@@ -509,6 +524,7 @@
 	{
 		"#format"	"number:i"
 		"en"		"Split {number}"
+		"chi"		"分段 {number}"
 		"zho"		"分段 {number}"
 		"ua"		"Спліт {number}"
 		"ru"		"Сплит {number}"
@@ -518,6 +534,7 @@
 	{
 		"#format"	"number:i"
 		"en"		"CP {number}"
+		"chi"		"检查点 {number}"
 		"zho"		"CP {number}"
 		"ua"		"CP {number}"
 		"ru"		"CP {number}"
@@ -527,6 +544,7 @@
 	{
 		"#format"	"number:i"
 		"en"		"Stage {number}"
+		"chi"		"阶段 {number}"
 		"zho"		"階段 {number}"
 		"ua"		"Етап {number}"
 		"ru"		"Этап {number}"
@@ -537,6 +555,7 @@
 		// 1:23.456 vs PB
 		"#format"	"time:s,target:s"
 		"en"		"{time} vs {target}"
+		"chi"		"{time} vs {target}"
 		"zho"		"{time} vs {target}"
 		"ua"		"{time} проти {target}"
 		"ru"		"{time} vs {target}"
@@ -545,6 +564,7 @@
 	"HUD - Compare Server PB"
 	{
 		"en"		"SPB"
+		"chi"		"SPB"
 		"zho"		"SPB"
 		"ua"		"SPB"
 		"ru"		"SPB"
@@ -553,6 +573,7 @@
 	"HUD - Compare Global PB"
 	{
 		"en"		"GPB"
+		"chi"		"GPB"
 		"zho"		"GPB"
 		"ua"		"GPB"
 		"ru"		"GPB"
@@ -561,6 +582,7 @@
 	"HUD - Compare SR"
 	{
 		"en"		"SR"
+		"chi"		"SR"
 		"zho"		"SR"
 		"ua"		"SR"
 		"ru"		"SR"
@@ -569,6 +591,7 @@
 	"HUD - Compare WR"
 	{
 		"en"		"WR"
+		"chi"		"WR"
 		"zho"		"WR"
 		"ua"		"WR"
 		"ru"		"WR"
@@ -579,6 +602,7 @@
 		// PB Pro
 		"#format"	"target:s"
 		"en"		"{target} Pro"
+		"chi"		"{target} 裸跳"
 		"zho"		"{target} Pro"
 		"ua"		"{target} Pro"
 		"ru"		"{target} Pro"
@@ -587,6 +611,7 @@
 	"HUD - Course Stages"
 	{
 		"en"		"Stages"
+		"chi"		"阶段"
 		"zho"		"階段"
 		"ua"		"Етапи"
 		"ru"		"Этапы"
@@ -595,6 +620,7 @@
 	"HUD - Course Checkpoints"
 	{
 		"en"		"Checkpoints"
+		"chi"		"检查点"
 		"zho"		"檢查點"
 		"ua"		"Чекпоінти"
 		"ru"		"Чекпоинты"
@@ -603,6 +629,7 @@
 	"HUD - Course Splits"
 	{
 		"en"		"Splits"
+		"chi"		"分段"
 		"zho"		"分段"
 		"ua"		"Спліти"
 		"ru"		"Сплиты"
@@ -613,6 +640,7 @@
 		// 2 / 5
 		"#format"	"reached:i,total:i"
 		"en"		"{reached} / {total}"
+		"chi"		"{reached} / {total}"
 		"zho"		"{reached} / {total}"
 		"ua"		"{reached} / {total}"
 		"ru"		"{reached} / {total}"
@@ -621,12 +649,14 @@
 	"HUD - Course Route"
 	{
 		"en"		"Progress"
+		"chi"		"跳图进度"
 		"ua"		"Прогрес"
 		"nl"		"Voortgang"
 	}
 	"HUD - Course All"
 	{
 		"en"		"All"
+		"chi"		"全部"
 		"zho"		"全部"
 		"ua"		"Всі"
 		"ru"		"Все"
@@ -635,6 +665,7 @@
 	"HUD - Course Pro"
 	{
 		"en"		"Pro"
+		"chi"		"裸跳"
 		"zho"		"Pro"
 		"ua"		"Pro"
 		"ru"		"Pro"
@@ -643,6 +674,7 @@
 	"HUD - Course Badge TP"
 	{
 		"en"		"TP"
+		"chi"		"传送"
 		"zho"		"TP"
 		"ua"		"TP"
 		"ru"		"TP"
@@ -651,6 +683,7 @@
 	"HUD - Course Badge Pro"
 	{
 		"en"		"PRO"
+		"chi"		"裸跳"
 		"zho"		"PRO"
 		"ua"		"PRO"
 		"ru"		"PRO"
@@ -660,6 +693,7 @@
 	{
 		"#format"	"name:s"
 		"en"		"by {name}"
+		"chi"		"作者 {name}"
 		"zho"		"由 {name} 創下"
 		"ua"		"від {name}"
 		"ru"		"от {name}"
@@ -670,6 +704,7 @@
 		// (+1.234)
 		"#format"	"gap:s"
 		"en"		"({gap})"
+		"chi"		"({gap})"
 		"zho"		"({gap})"
 		"ua"		"({gap})"
 		"ru"		"({gap})"
@@ -678,6 +713,7 @@
 	"HUD - Course No Records"
 	{
 		"en"		"No records yet"
+		"chi"		"暂无记录"
 		"zho"		"尚無紀錄"
 		"ua"		"Немає даних"
 		"ru"		"Нет рекордов... пока"
@@ -686,6 +722,7 @@
 	"HUD - Course Ranked"
 	{
 		"en"		"Ranked"
+		"chi"		"排位"
 		"zho"		"已排名"
 		"ua"		"Рейтинговий"
 		"ru"		"Рейтинговый"
@@ -694,6 +731,7 @@
 	"HUD - Course Pending"
 	{
 		"en"		"Pending"
+		"chi"		"待审核"
 		"zho"		"待審核"
 		"ua"		"Очікує"
 		"ru"		"Ожидание"
@@ -702,6 +740,7 @@
 	"HUD - Course Unranked"
 	{
 		"en"		"Unranked"
+		"chi"		"非排位"
 		"zho"		"未排名"
 		"ua"		"Нерейтинговий"
 		"ru"		"Без рейтинга"

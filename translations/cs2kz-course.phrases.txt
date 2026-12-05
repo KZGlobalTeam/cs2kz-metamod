@@ -250,42 +250,49 @@
 	{
 		"#format"	"mode:s"
 		"en"		"Click a course to go to its start. Tiers and ranked states are for {mode}."
+		"chi"		"点击关卡即可前往其起点。难度等级和排名状态针对 {mode}."
 		"ua"		"Натисніть на курс, щоб перейти до його початку. Складність(tiers) та рейтинговий статуси для {mode}."
 		"nl"		"Klik op een route om naar de start te gaan. Tiers en ranked-statussen gelden voor {mode}."
 	}
 	"Courses - Ranked"
 	{
 		"en"		"Ranked Courses:"
+		"chi"		"排位关卡："
 		"ua"		"Рейтингові курси:"
 		"nl"		"Ranked routes:"
 	}
 	"Courses - Unranked"
 	{
 		"en"		"Unranked Courses:"
+		"chi"		"非排位关卡："
 		"ua"		"Нерейтингові курси:"
 		"nl"		"Unranked routes:"
 	}
 	"Courses - Made By"
 	{
 		"en"		"Made by:"
+		"chi"		"作者："
 		"ua"		"Створено:"
 		"nl"		"Gemaakt door:"
 	}
 	"Courses - Description"
 	{
 		"en"		"Description:"
+		"chi"		"描述："
 		"ua"		"Опис:"
 		"nl"		"Beschrijving:"
 	}
 	"Courses - State Approved"
 	{
 		"en"		"Approved"
+		"chi"		"已审核通过"
 		"ua"		"Схвалено"
 		"nl"		"Goedgekeurd"
 	}
 	"Courses - State Invalid"
 	{
 		"en"		"Invalid"
+		"chi"		"无效"
 		"ua"		"Недійсний"
 		"nl"		"Ongeldig"
 	}
@@ -293,6 +300,7 @@
 	{
 		"#format"	"id:s"
 		"en"		"Workshop ID {id}"
+		"chi"		"创意工坊 ID {id}"
 		"ua"		"Workshop ID {id}"
 		"nl"		"Workshop-ID {id}"
 	}
@@ -300,6 +308,7 @@
 	{
 		"#format"	"id:s,date:s"
 		"en"		"Workshop ID {id}, approved {date}"
+		"chi"		"创意工坊 ID {id}，审核通过于 {date}"
 		"ua"		"Workshop ID {id}, схвалено {date}"
 		"nl"		"Workshop-ID {id}, goedgekeurd {date}"
 	}
@@ -328,7 +337,7 @@
 	"Course Info Header - Tier (Vanilla)"
 	{
 		"en"		"Tier (Vanilla)"
-		"chi"		"Tier (Vanilla)"
+		"chi"		"难度等级 (官匹)"
 		"zho"		"Tier (Vanilla)"
 		"ru"		"Tier (Vanilla)"
 		"ua"		"Tier (Vanilla)"
@@ -339,7 +348,7 @@
 	"Course Info Header - Tier (Classic)"
 	{
 		"en"		"Tier (Classic)"
-		"chi"		"Tier (Classic)"
+		"chi"		"难度等级 (经典)"
 		"zho"		"Tier (Classic)"
 		"ru"		"Tier (Classic)"
 		"ua"		"Tier (Classic)"
@@ -350,7 +359,7 @@
 	"Course Info Header - State (Vanilla)"
 	{
 		"en"		"State (Vanilla)"
-		"chi"		"状态 (Vanilla)"
+		"chi"		"状态 (官匹)"
 		"zho"		"狀態 (Vanilla)"
 		"ru"		"Статус (Vanilla)"
 		"ua"		"Статус (Vanilla)"
@@ -361,7 +370,7 @@
 	"Course Info Header - State (Classic)"
 	{
 		"en"		"State (Classic)"
-		"chi"		"状态 (Classic)"
+		"chi"		"状态 (经典)"
 		"zho"		"狀態 (Classic)"
 		"ru"		"Статус (Classic)"
 		"ua"		"Статус (Classic)"
@@ -388,7 +397,7 @@
 		// Main (Ranked) - Tier 1/2: Simple jumps all around.
 		"#format"	"course:s,tier_nub:d,tier_pro:d,state:s,description:s"
 		"en"		"{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
-		"chi"		"{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+		"chi"		"{default}{course}{grey} ({purple}{state}{grey}) - 难度等级 {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
 		"zho"		"{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
 		"ru"		"{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
 		"ua"		"{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
