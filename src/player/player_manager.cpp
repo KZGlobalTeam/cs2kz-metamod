@@ -192,6 +192,10 @@ void PlayerManager::OnLateLoad()
 	}
 	for (auto player : players)
 	{
+		if (player && player->IsConnected() && player->sessionID == 0)
+		{
+			player->sessionID = this->nextSessionID++;
+		}
 		if (player && player->IsEngineAuthenticated())
 		{
 			this->AuthorizeClient(player->GetPlayerSlot());

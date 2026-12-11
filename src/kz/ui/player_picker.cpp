@@ -32,7 +32,11 @@ namespace KZ::ui
 		this->rows.clear();
 		for (KZPlayer *candidate : candidates)
 		{
-			this->rows.push_back({candidate->GetClient()->GetUserID(), candidate->GetName(), candidate == selected});
+			if (!candidate || candidate->sessionID == 0)
+			{
+				continue;
+			}
+			this->rows.push_back({candidate->sessionID, candidate->GetName(), candidate == selected});
 		}
 		std::sort(this->rows.begin(), this->rows.end(), [](const Row &a, const Row &b) { return V_stricmp(a.name.c_str(), b.name.c_str()) < 0; });
 		if (this->player->uiService->GetTop() == this && this->layout.Get())
@@ -146,7 +150,7 @@ namespace KZ::ui
 			{
 				return;
 			}
-			KZPlayer *target = g_pKZPlayerManager->ToPlayer(this->rows[index].userID);
+			KZPlayer *target = g_pKZPlayerManager->SessionToPlayer(this->rows[index].sessionID);
 			// Copied because the callback may show the picker again.
 			const PickCallback onPick = this->onPick;
 			const std::string name = this->rows[index].name;

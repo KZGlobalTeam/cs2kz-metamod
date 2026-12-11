@@ -39,7 +39,7 @@ namespace KZ::ui
 	private:
 		struct Row
 		{
-			CPlayerUserId userID;
+			u32 sessionID {};
 			std::string name;
 			bool selected {};
 		};
