@@ -626,7 +626,7 @@ public:
 		message.modeChecksum = data.modeMD5;
 		for (const RunSubmission::StyleInfo &style : data.styles)
 		{
-			message.styles.push_back({style.name, style.md5});
+			message.styles.push_back({std::string(KZ::api::GetStyleApiName(style.name)), style.md5});
 		}
 		message.teleports = data.teleports;
 		message.time = data.time;
@@ -677,7 +677,10 @@ public:
 		message.map = params.map;
 		message.course = params.course;
 		message.mode = params.mode;
-		message.styles = params.styles;
+		for (std::string_view style : params.styles)
+		{
+			message.styles.push_back(KZ::api::GetStyleApiName(style));
+		}
 
 		return KZGlobalService::WS::SendMessage(message, std::move(callback));
 	}

@@ -36,6 +36,23 @@ const char *KZ::api::GetModeShortName(Mode mode)
 	return mode == Mode::Vanilla ? "VNL" : "CKZ";
 }
 
+std::string_view KZ::api::GetStyleApiName(std::string_view shortName)
+{
+	if (shortName == "ABH")
+	{
+		return "auto-bhop";
+	}
+	if (shortName == "LGJ")
+	{
+		return "legacy-jump";
+	}
+	if (shortName == "AUD")
+	{
+		return "auto-unduck";
+	}
+	return shortName;
+}
+
 bool KZ::api::PlayerInfo::FromJson(const Json &json)
 {
 	if (!json.Get("id", this->id))

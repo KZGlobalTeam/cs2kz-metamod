@@ -22,6 +22,9 @@ namespace KZ::api
 		return mode == Mode::Vanilla ? 1 : 0;
 	}
 
+	// The API's name for a style short name ("ABH" -> "auto-bhop"); unknown names are returned unchanged.
+	std::string_view GetStyleApiName(std::string_view shortName);
+
 	// The apiUrl option without a trailing slash.
 	std::string GetBaseUrl();
 

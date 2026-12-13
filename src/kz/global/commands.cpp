@@ -71,7 +71,15 @@ namespace
 
 		for (const KZGlobalService::GlobalStyleChecksum &checksum : checksums)
 		{
-			KZStyleManager::StylePluginInfo styleInfo = KZ::style::GetStyleInfo(checksum.style);
+			KZStyleManager::StylePluginInfo styleInfo;
+			for (const KZStyleManager::StylePluginInfo &info : KZStyleManager::GetStyles())
+			{
+				if (KZ::api::GetStyleApiName(info.shortName) == checksum.style)
+				{
+					styleInfo = info;
+					break;
+				}
+			}
 
 			if (styleInfo.id <= 0)
 			{
@@ -185,7 +193,7 @@ KZGlobalService::GlobalCheck KZGlobalService::CheckGlobalStatus(KZPlayer *player
 
 				for (const KZGlobalService::GlobalStyleChecksum &checksum : checksums)
 				{
-					if (KZ_STREQ(player->styleServices[i]->GetStyleShortName(), checksum.style.c_str()))
+					if (KZ::api::GetStyleApiName(player->styleServices[i]->GetStyleShortName()) == checksum.style)
 					{
 						auto styleInfo = KZ::style::GetStyleInfo(player->styleServices[i]);
 						isValid = KZ_STREQ(styleInfo.md5, checksum.checksum.c_str());
