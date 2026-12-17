@@ -846,8 +846,17 @@ void KZGlobalService::WS::OnErrorMessage(const ix::WebSocketErrorInfo &errorInfo
 		case 401:
 		case 403:
 		{
-			KZGlobalService::WS::socket->disableAutomaticReconnection();
-			KZGlobalService::state.store(KZGlobalService::State::Disconnected);
+			if (errorInfo.reason.find("already connected"))
+			{
+				KZGlobalService::WS::socket->enableAutomaticReconnection();
+				KZGlobalService::WS::socket->setMinWaitBetweenReconnectionRetries(60'000 /* ms */);
+				KZGlobalService::state.store(KZGlobalService::State::Reconnecting);
+			}
+			else
+			{
+				KZGlobalService::WS::socket->disableAutomaticReconnection();
+				KZGlobalService::state.store(KZGlobalService::State::Disconnected);
+			}
 		}
 		break;
 
