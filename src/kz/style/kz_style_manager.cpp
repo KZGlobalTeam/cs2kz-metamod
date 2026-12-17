@@ -315,6 +315,7 @@ void KZStyleManager::RemoveStyle(KZPlayer *player, const char *styleName, bool s
 		auto style = player->styleServices[i];
 		if (!V_stricmp(style->GetStyleName(), styleName) || !V_stricmp(style->GetStyleShortName(), styleName))
 		{
+			player->timerService->TimerStop();
 			style->Cleanup();
 			if (!silent)
 			{
@@ -359,6 +360,7 @@ void KZStyleManager::ToggleStyle(KZPlayer *player, const char *styleName, bool s
 		auto style = player->styleServices[i];
 		if (!V_stricmp(style->GetStyleName(), styleName) || !V_stricmp(style->GetStyleShortName(), styleName))
 		{
+			player->timerService->TimerStop();
 			style->Cleanup();
 			if (!silent)
 			{
@@ -422,6 +424,10 @@ void KZStyleManager::ToggleStyle(KZPlayer *player, const char *styleName, bool s
 
 void KZStyleManager::ClearStyles(KZPlayer *player, bool silent, bool updatePreference)
 {
+	if (!player->styleServices.empty())
+	{
+		player->timerService->TimerStop();
+	}
 	for (size_t i = 0; i < player->styleServices.size(); i++)
 	{
 		player->styleServices[i]->Cleanup();
