@@ -34,5 +34,5 @@ struct CCSPlayerInventory
 	{
 		itemid_t itemID;
 		uint16 definitionIndex;
-	} m_loadoutItems[4][57];
+	} m_loadoutItems[4][58];
 };
