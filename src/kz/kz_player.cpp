@@ -32,6 +32,7 @@
 #include "replays/kz_replaysystem.h"
 #include "racing/kz_racing.h"
 #include "global/kz_global.h"
+#include "global2/kz_global.h"
 #include "profile/kz_profile.h"
 #include "pistol/kz_pistol.h"
 #include "fov/kz_fov.h"
@@ -73,6 +74,7 @@ void KZPlayer::DestroyServices()
 	delete this->recordingService;
 	delete this->racingService;
 	delete this->globalService;
+	delete this->globalService2;
 	delete this->measureService;
 	delete this->menuService;
 	delete this->profileService;
@@ -102,6 +104,7 @@ void KZPlayer::DestroyServices()
 	this->recordingService = nullptr;
 	this->racingService = nullptr;
 	this->globalService = nullptr;
+	this->globalService2 = nullptr;
 	this->measureService = nullptr;
 	this->menuService = nullptr;
 	this->profileService = nullptr;
@@ -145,6 +148,7 @@ void KZPlayer::Init()
 	this->recordingService = new KZRecordingService(this);
 	this->racingService = new KZRacingService(this);
 	this->globalService = new KZGlobalService(this);
+	this->globalService2 = new KZGlobalService2(this);
 	this->measureService = new KZMeasureService(this);
 	this->menuService = new KZMenuService(this);
 	this->profileService = new KZProfileService(this);
@@ -264,6 +268,7 @@ void KZPlayer::CleanupPlayer()
 	this->optionService->OnClientDisconnect();
 	this->racingService->OnClientDisconnect();
 	this->globalService->OnClientDisconnect();
+	this->globalService2->OnClientDisconnect();
 	this->CleanupClient();
 }
 
@@ -288,6 +293,7 @@ void KZPlayer::OnAuthorized()
 	this->databaseService->SetupClient();
 	this->profileService->timeToNextRatingRefresh = 0.0f; // Force immediate refresh
 	this->globalService->OnPlayerAuthorized();
+	this->globalService2->OnPlayerAuthorized();
 }
 
 void KZPlayer::OnPhysicsSimulate()
@@ -1180,4 +1186,5 @@ const CVValue_t *KZPlayer::GetCvarValueFromModeStyles(KzModeCvars cvar)
 void KZPlayer::OnPrimeStatusConfirmed()
 {
 	this->globalService->OnPrimeStatusConfirmed();
+	this->globalService2->OnPrimeStatusConfirmed();
 }

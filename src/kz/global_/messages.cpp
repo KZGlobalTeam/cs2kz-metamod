@@ -56,6 +56,11 @@ bool KZ::api::messages::MapChange::ToJson(Json &json) const
 	return json.Set("new_map", this->name);
 }
 
+bool KZ::api::messages::MapInfo::FromJson(const Json &json)
+{
+	return json.Decode(this->map);
+}
+
 bool KZ::api::messages::WantMapInfo::ToJson(Json &json) const
 {
 	return json.Set("map", this->map);

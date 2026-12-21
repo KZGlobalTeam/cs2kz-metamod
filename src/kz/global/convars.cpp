@@ -48,7 +48,7 @@ static_assert(KZ_ARRAYSIZE(enforcedServerCVars) == ENFORCEDCVAR_COUNT, "Array en
 
 // clang-format on
 
-void KZGlobalService::EnforceConVars()
+void KZGlobalService2::EnforceConVars()
 {
 	for (u32 i = 0; i < ENFORCEDCVAR_COUNT; i++)
 	{
@@ -66,7 +66,7 @@ void KZGlobalService::EnforceConVars()
 	KZ_LOG_INFO(LogChannel::Global, "Enforced relevant ConVars.\n");
 }
 
-void KZGlobalService::RestoreConVars()
+void KZGlobalService2::RestoreConVars()
 {
 	for (u32 i = 0; i < ENFORCEDCVAR_COUNT; i++)
 	{
@@ -81,7 +81,7 @@ void KZGlobalService::RestoreConVars()
 	KZ_LOG_INFO(LogChannel::Global, "Restored relevant ConVars.\n");
 }
 
-void KZGlobalService::CleanupConVars()
+void KZGlobalService2::CleanupConVars()
 {
 	for (u32 i = 0; i < ENFORCEDCVAR_COUNT; i++)
 	{

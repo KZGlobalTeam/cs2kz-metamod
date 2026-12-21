@@ -32,7 +32,18 @@ bool KZWebSocket::Handle::MayReconnect()
 	return socket && (socket->socket.getReadyState() == ix::ReadyState::Connecting || socket->socket.isAutomaticReconnectionEnabled());
 }
 
-size_t KZWebSocket::Handle::ReceiveMessages(std::vector<Message> &buf)
+bool KZWebSocket::Handle::EnableAutomaticReconnection()
+{
+	if (std::shared_ptr<KZWebSocket> socket = this->socket.lock())
+	{
+		socket->socket.enableAutomaticReconnection();
+		return true;
+	}
+
+	return false;
+}
+
+size_t KZWebSocket::Handle::ReceiveMessages(std::vector<Message> &buf, size_t limit)
 {
 	std::shared_ptr<KZWebSocket> socket = this->socket.lock();
 
@@ -41,16 +52,17 @@ size_t KZWebSocket::Handle::ReceiveMessages(std::vector<Message> &buf)
 		return 0;
 	}
 
-	if (buf.empty())
+	std::lock_guard<std::mutex> _guard(socket->mtx);
+
+	if (buf.empty() && socket->receiveQueue.size() <= limit)
 	{
-		std::lock_guard<std::mutex> _guard(socket->mtx);
 		buf.swap(socket->receiveQueue);
 		return buf.size();
 	}
 
 	size_t count = 0;
 
-	for (auto it = socket->receiveQueue.begin(); it != socket->receiveQueue.end(); it = socket->receiveQueue.erase(it))
+	for (auto it = socket->receiveQueue.begin(); count < limit && it != socket->receiveQueue.end(); it = socket->receiveQueue.erase(it))
 	{
 		buf.emplace_back(std::move(*it));
 		count += 1;
