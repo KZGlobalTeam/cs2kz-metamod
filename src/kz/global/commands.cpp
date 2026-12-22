@@ -108,7 +108,7 @@ namespace
 
 		std::string mapName = g_pKZUtils->GetCurrentMapName();
 
-		KZGlobalService::WithCurrentMapState(
+		KZGlobalService::WithCurrentMap(
 			[&](const std::optional<KZ::api::Map> &mapInfo, bool confirmed)
 			{
 				if (mapInfo.has_value())
@@ -151,68 +151,6 @@ namespace
 		request.Send([](HTTP::Response response) { ReportGlobalCheckToConsole(response.status == 200, false); });
 	}
 }; // namespace
-
-KZGlobalService::GlobalCheck KZGlobalService::CheckGlobalStatus(KZPlayer *player)
-{
-	GlobalCheck status;
-	status.playerAuthenticated = player->IsAuthenticated();
-	if (!KZGlobalService::IsAvailable())
-	{
-		return status;
-	}
-
-	status.apiOnline = true;
-	status.serverConnected = true;
-	status.mapGlobal = KZGlobalService::WithCurrentMap([](const std::optional<KZ::api::Map> &mapInfo) { return mapInfo.has_value(); });
-	status.playerGlobal = status.playerAuthenticated && !player->globalService->IsBanned();
-
-	KZGlobalService::WithGlobalModes(
-		[&](const KZGlobalService::GlobalModeChecksums &checksums)
-		{
-			const char *modeName = player->modeService->GetModeShortName();
-			KZModeManager::ModePluginInfo modeInfo = KZ::mode::GetModeInfo(modeName);
-
-			if (KZ_STREQ(modeName, "VNL"))
-			{
-				status.modeGlobal = KZ_STREQ(modeInfo.md5, checksums.vanilla.c_str());
-			}
-			else if (KZ_STREQ(modeName, "CKZ"))
-			{
-				status.modeGlobal = KZ_STREQ(modeInfo.md5, checksums.classic.c_str());
-			}
-		});
-
-	KZGlobalService::WithGlobalStyles(
-		[&](const std::vector<KZGlobalService::GlobalStyleChecksum> &checksums)
-		{
-			bool allValid = true;
-
-			for (size_t i = 0; i < player->styleServices.size(); i++)
-			{
-				bool isValid = false;
-
-				for (const KZGlobalService::GlobalStyleChecksum &checksum : checksums)
-				{
-					if (KZ::api::GetStyleApiName(player->styleServices[i]->GetStyleShortName()) == checksum.style)
-					{
-						auto styleInfo = KZ::style::GetStyleInfo(player->styleServices[i]);
-						isValid = KZ_STREQ(styleInfo.md5, checksum.checksum.c_str());
-						break;
-					}
-				}
-
-				if (!isValid)
-				{
-					allValid = false;
-					break;
-				}
-			}
-
-			status.stylesGlobal = allValid;
-		});
-
-	return status;
-}
 
 SCMD(kz_globalcheck, SCFL_GLOBAL | SCFL_MAP | SCFL_PLAYER)
 {

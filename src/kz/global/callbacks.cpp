@@ -4,7 +4,7 @@
 
 #include "kz_global.h"
 
-KZGlobalService2::MessageCallbackErased::MessageCallbackErased()
+KZGlobalService::MessageCallbackErased::MessageCallbackErased()
 {
 	this->createdAt = std::chrono::steady_clock::now();
 
@@ -22,7 +22,7 @@ KZGlobalService2::MessageCallbackErased::MessageCallbackErased()
 	}
 }
 
-void KZGlobalService2::MessageCallbackErased::OnCancelled(const std::string &messageID, CancelReason reason)
+void KZGlobalService::MessageCallbackErased::OnCancelled(const std::string &messageID, CancelReason reason)
 {
 	const char *reasonStr = "";
 
@@ -46,7 +46,7 @@ void KZGlobalService2::MessageCallbackErased::OnCancelled(const std::string &mes
 				static_cast<long long>(elapsed.count()));
 }
 
-void KZGlobalService2::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo_)
+void KZGlobalService::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo_)
 {
 	std::optional<KZ::api::Map> &mapInfo = mapInfo_.map;
 
@@ -57,7 +57,7 @@ void KZGlobalService2::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo
 	{
 		KZ_LOG_INFO(LogChannel::Global, "Map changed since MapChange was sent (sent '%s', current '%s'); re-sending.\n", this->sentMapName.c_str(),
 					currentMapName.c_str());
-		KZGlobalService2::OnMapChange();
+		KZGlobalService::OnMapChange();
 		return;
 	}
 
@@ -88,9 +88,9 @@ void KZGlobalService2::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService2::currentMap.mutex);
-		KZGlobalService2::currentMap.info = mapOk ? std::move(mapInfo) : std::nullopt;
-		KZGlobalService2::currentMap.confirmed = true;
+		std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+		KZGlobalService::currentMap.info = mapOk ? std::move(mapInfo) : std::nullopt;
+		KZGlobalService::currentMap.confirmed = true;
 	}
 
 	if (!mapOk)
@@ -100,17 +100,17 @@ void KZGlobalService2::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo
 
 	// The map change cleared every record cache.
 	// Players who stayed connected get no new join ack to refill theirs.
-	KZGlobalService2::UpdateRecordCache();
+	KZGlobalService::UpdateRecordCache();
 	for (KZPlayer *player : g_pKZPlayerManager->GetAllSlots())
 	{
 		if (player->IsAuthenticated())
 		{
-			player->globalService2->UpdatePlayerRecordCache();
+			player->globalService->UpdatePlayerRecordCache();
 		}
 	}
 }
 
-void KZGlobalService2::OnPlayerJoinAck::OnSuccess(KZ::api::messages::PlayerJoinAck &&ack)
+void KZGlobalService::OnPlayerJoinAck::OnSuccess(KZ::api::messages::PlayerJoinAck &&ack)
 {
 	KZ_LOG_INFO(LogChannel::Global, "Received `player_join_ack` response. (player.id=%llu, player.is_banned=%s, player.has_prime=%s)\n",
 				this->steamID, ack.isBanned ? "true" : "false", ack.hasPrime ? "true" : "false");
@@ -121,14 +121,14 @@ void KZGlobalService2::OnPlayerJoinAck::OnSuccess(KZ::api::messages::PlayerJoinA
 		return;
 	}
 
-	player->globalService2->playerInfo.isBanned = ack.isBanned;
+	player->globalService->playerInfo.isBanned = ack.isBanned;
 	player->hasPrime |= ack.hasPrime; // Players cannot lose Prime status.
 	player->optionService->InitializeGlobalPrefs(ack.preferences.ToString());
 
-	player->globalService2->UpdatePlayerRecordCache();
+	player->globalService->UpdatePlayerRecordCache();
 }
 
-void KZGlobalService2::OnWorldRecordsForCache::OnSuccess(KZ::api::messages::WorldRecordsForCache &&records)
+void KZGlobalService::OnWorldRecordsForCache::OnSuccess(KZ::api::messages::WorldRecordsForCache &&records)
 {
 	for (const KZ::api::Record &record : records.records)
 	{
@@ -160,7 +160,7 @@ void KZGlobalService2::OnWorldRecordsForCache::OnSuccess(KZ::api::messages::Worl
 	}
 }
 
-void KZGlobalService2::OnPlayerRecords::OnSuccess(KZ::api::messages::PlayerRecords &&records)
+void KZGlobalService::OnPlayerRecords::OnSuccess(KZ::api::messages::PlayerRecords &&records)
 {
 	KZPlayer *player = g_pKZPlayerManager->SteamIdToPlayer(this->steamID);
 

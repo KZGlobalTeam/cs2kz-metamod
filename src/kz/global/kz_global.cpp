@@ -6,47 +6,51 @@
 
 #include "kz_global.h"
 
-static_function bool GetAPIURL(std::string &);
 static_function bool GetAPIKey(std::string &);
 
-bool KZGlobalService2::IsCurrentMapConfirmedNotGlobal()
+bool KZGlobalService::IsCurrentMapConfirmedNotGlobal()
 {
-	if (KZGlobalService2::state.load() == State::Disconnected)
+	if (KZGlobalService::state.load() == State::Disconnected)
 	{
 		return true;
 	}
 
-	std::lock_guard _guard(KZGlobalService2::currentMap.mutex);
-	return KZGlobalService2::currentMap.confirmed && !KZGlobalService2::currentMap.info.has_value();
+	std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+	return KZGlobalService::currentMap.confirmed && !KZGlobalService::currentMap.info.has_value();
 }
 
-void KZGlobalService2::PrintAnnouncements()
+void KZGlobalService::OnMapChange()
 {
-	std::lock_guard _guard(KZGlobalService2::globalAnnouncements.mutex);
-	for (const KZ::api::messages::handshake::HelloAck::Announcement &announcement : KZGlobalService2::globalAnnouncements.announcements)
+	bool mapNameOk = false;
+	std::string currentMapName = g_pKZUtils->GetCurrentMapName(&mapNameOk);
+
+	if (!mapNameOk)
 	{
-		time_t now = std::time(nullptr);
-		if (announcement.startsAt > (u64)now || announcement.expiresAt < (u64)now)
-		{
-			continue;
-		}
-		if (!announcement.title.empty())
-		{
-			this->player->PrintChat(false, false, "{yellow}GLOBAL {grey}| %s", announcement.title.c_str());
-		}
-		if (!announcement.body.empty())
-		{
-			this->player->PrintChat(false, false, "%s", announcement.body.c_str());
-		}
+		KZ_LOG_WARN(LogChannel::Global, "Failed to get current map name. Cannot send `map_change` event.\n");
+		return;
 	}
+
+	// Clear immediately so stale global map data isn't used for run submissions
+	// while waiting for the API response.
+	KZ_LOG_INFO(LogChannel::Global, "Sending map change for '%s'...\n", currentMapName.c_str());
+	{
+		std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+		KZGlobalService::currentMap.info = std::nullopt;
+		KZGlobalService::currentMap.confirmed = false;
+	}
+
+	KZ::api::messages::MapChange message;
+	message.name = currentMapName;
+
+	SendMessageToAPI(message, OnMapInfo(currentMapName));
 }
 
-void KZGlobalService2::QueueReplayUpload(const UUID_t &recordID, const std::string &uploadKey, std::vector<char> &&replayData)
+void KZGlobalService::QueueReplayUpload(const UUID_t &recordID, const std::string &uploadKey, std::vector<char> &&replayData)
 {
-	KZGlobalService2::replayManager.QueueUpload({recordID, uploadKey, std::move(replayData)});
+	KZGlobalService::replayManager.QueueUpload({recordID, uploadKey, std::move(replayData)});
 }
 
-KZGlobalService2::GlobalCheck KZGlobalService2::CheckGlobalStatus(KZPlayer *player)
+KZGlobalService::GlobalCheck KZGlobalService::CheckGlobalStatus(KZPlayer *player)
 {
 	GlobalCheck status;
 	status.playerAuthenticated = player->IsAuthenticated();
@@ -58,7 +62,7 @@ KZGlobalService2::GlobalCheck KZGlobalService2::CheckGlobalStatus(KZPlayer *play
 	status.apiOnline = true;
 	status.serverConnected = true;
 	status.mapGlobal = WithCurrentMap([](const std::optional<KZ::api::Map> &mapInfo) { return mapInfo.has_value(); });
-	status.playerGlobal = status.playerAuthenticated && !player->globalService2->IsBanned();
+	status.playerGlobal = status.playerAuthenticated && !player->globalService->IsBanned();
 
 	WithGlobalModes(
 		[&](const GlobalModeChecksums &checksums)
@@ -108,7 +112,7 @@ KZGlobalService2::GlobalCheck KZGlobalService2::CheckGlobalStatus(KZPlayer *play
 	return status;
 }
 
-void KZGlobalService2::UpdateRecordCache()
+void KZGlobalService::UpdateRecordCache()
 {
 	// clang-format off
 	u16 currentMapID = WithCurrentMap([](const std::optional<KZ::api::Map> &mapInfo) {
@@ -126,7 +130,7 @@ void KZGlobalService2::UpdateRecordCache()
 	SendMessageToAPI(message, OnWorldRecordsForCache());
 }
 
-void KZGlobalService2::UpdatePlayerRecordCache()
+void KZGlobalService::UpdatePlayerRecordCache()
 {
 	u16 currentMapID = WithCurrentMap([](const std::optional<KZ::api::Map> &map) { return map ? map->id : 0; });
 
@@ -144,14 +148,14 @@ void KZGlobalService2::UpdatePlayerRecordCache()
 	SendMessageToAPI(message, OnPlayerRecords(steamID));
 }
 
-void KZGlobalService2::SubmitBan(u64 steamID, std::string reason, std::string details)
+void KZGlobalService::SubmitBan(u64 steamID, std::string reason, std::string details)
 {
 	// TODO Anticheat: Implement this!
 }
 
-void KZGlobalService2::Init()
+void KZGlobalService::Init()
 {
-	if (KZGlobalService2::state.load() != State::Uninitialized)
+	if (KZGlobalService::state.load() != State::Uninitialized)
 	{
 		return;
 	}
@@ -165,49 +169,49 @@ void KZGlobalService2::Init()
 		return;
 	}
 
-	KZGlobalService2::socket = std::make_unique<KZWebSocket::Handle>(KZWebSocket::SpawnDispatchThread(socket));
+	KZGlobalService::socket = std::make_unique<KZWebSocket::Handle>(KZWebSocket::SpawnDispatchThread(socket));
 
 	EnforceConVars();
 
 	KZ_LOG_INFO(LogChannel::Global, "GlobalService configured.\n");
 }
 
-void KZGlobalService2::Cleanup()
+void KZGlobalService::Cleanup()
 {
-	if (KZGlobalService2::socket)
+	if (KZGlobalService::socket)
 	{
-		KZGlobalService2::socket->Shutdown();
-		KZGlobalService2::state.store(State::Disconnected);
-		KZGlobalService2::socket.reset(nullptr);
+		KZGlobalService::socket->Shutdown();
+		KZGlobalService::state.store(State::Disconnected);
+		KZGlobalService::socket.reset(nullptr);
 	}
 
-	KZGlobalService2::state.store(State::Uninitialized);
-	KZGlobalService2::RestoreConVars();
+	KZGlobalService::state.store(State::Uninitialized);
+	KZGlobalService::RestoreConVars();
 
 	KZ_LOG_INFO(LogChannel::Global, "GlobalService cleaned up.\n");
 }
 
-void KZGlobalService2::OnActivateServer()
+void KZGlobalService::OnActivateServer()
 {
-	if (KZGlobalService2::state.load() == State::Uninitialized)
+	if (KZGlobalService::state.load() == State::Uninitialized)
 	{
 		Init();
 	}
 
 	// Ensure that no stale map data survives map changes.
 	{
-		std::lock_guard _guard(KZGlobalService2::currentMap.mutex);
-		KZGlobalService2::currentMap.info = {};
-		KZGlobalService2::currentMap.confirmed = {};
+		std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+		KZGlobalService::currentMap.info = {};
+		KZGlobalService::currentMap.confirmed = {};
 	}
 
-	switch (KZGlobalService2::state.load())
+	switch (KZGlobalService::state.load())
 	{
 		case State::Configured:
 		{
 			KZ_LOG_INFO(LogChannel::Global, "Starting WebSocket...\n");
-			KZGlobalService2::socket->Start();
-			KZGlobalService2::state.store(State::Connecting);
+			KZGlobalService::socket->Start();
+			KZGlobalService::state.store(State::Connecting);
 		}
 		break;
 
@@ -219,17 +223,17 @@ void KZGlobalService2::OnActivateServer()
 	}
 }
 
-void KZGlobalService2::OnServerGamePostSimulate()
+void KZGlobalService::OnServerGamePostSimulate()
 {
 	// Replays go over HTTP and don't have to wait for the WebSocket connection.
-	KZGlobalService2::replayManager.ProcessUploads();
+	KZGlobalService::replayManager.ProcessUploads();
 
 	// Main-thread drain for everything the WebSocket thread queued up.
 	// The callbacks run here and whatever they allocate belongs to Global too.
 
-	if (KZGlobalService2::socket)
+	if (KZGlobalService::socket)
 	{
-		State state = KZGlobalService2::state.load();
+		State state = KZGlobalService::state.load();
 
 		// TODO: make this a member so the allocation is reused?
 		std::vector<KZWebSocket::Message> receivedMessages;
@@ -244,7 +248,7 @@ void KZGlobalService2::OnServerGamePostSimulate()
 
 			case State::HandshakeInitiated:
 			{
-				if (KZGlobalService2::socket->ReceiveMessages(receivedMessages, 1) > 0)
+				if (KZGlobalService::socket->ReceiveMessages(receivedMessages, 1) > 0)
 				{
 					KZWebSocket::Message receivedMessage = std::move(receivedMessages.back());
 					receivedMessages.pop_back();
@@ -260,7 +264,7 @@ void KZGlobalService2::OnServerGamePostSimulate()
 
 			case State::HandshakeCompleted:
 			{
-				KZGlobalService2::socket->ReceiveMessages(receivedMessages);
+				KZGlobalService::socket->ReceiveMessages(receivedMessages);
 
 				for (const KZWebSocket::Message &message : receivedMessages)
 				{
@@ -274,9 +278,9 @@ void KZGlobalService2::OnServerGamePostSimulate()
 	}
 }
 
-void KZGlobalService2::OnPlayerAuthorized()
+void KZGlobalService::OnPlayerAuthorized()
 {
-	if (KZGlobalService2::state.load() != State::HandshakeCompleted)
+	if (KZGlobalService::state.load() != State::HandshakeCompleted)
 	{
 		return;
 	}
@@ -307,9 +311,9 @@ void KZGlobalService2::OnPlayerAuthorized()
 	SendMessageToAPI(message, OnPlayerJoinAck(steamID));
 }
 
-void KZGlobalService2::OnClientDisconnect()
+void KZGlobalService::OnClientDisconnect()
 {
-	if (KZGlobalService2::state.load() != State::HandshakeCompleted)
+	if (KZGlobalService::state.load() != State::HandshakeCompleted)
 	{
 		return;
 	}
@@ -345,9 +349,9 @@ void KZGlobalService2::OnClientDisconnect()
 	SendMessageToAPI(message);
 }
 
-void KZGlobalService2::OnPrimeStatusConfirmed()
+void KZGlobalService::OnPrimeStatusConfirmed()
 {
-	if (KZGlobalService2::state.load() != State::HandshakeCompleted)
+	if (KZGlobalService::state.load() != State::HandshakeCompleted)
 	{
 		return;
 	}
@@ -358,54 +362,76 @@ void KZGlobalService2::OnPrimeStatusConfirmed()
 	SendMessageToAPI(message);
 }
 
-void KZGlobalService2::OnMapChange()
+void KZGlobalService::PrintAnnouncements()
 {
-	bool mapNameOk = false;
-	std::string currentMapName = g_pKZUtils->GetCurrentMapName(&mapNameOk);
-
-	if (!mapNameOk)
+	std::lock_guard _guard(KZGlobalService::globalAnnouncements.mutex);
+	for (const KZ::api::messages::handshake::HelloAck::Announcement &announcement : KZGlobalService::globalAnnouncements.announcements)
 	{
-		KZ_LOG_WARN(LogChannel::Global, "Failed to get current map name. Cannot send `map_change` event.\n");
-		return;
+		time_t now = std::time(nullptr);
+		if (announcement.startsAt > (u64)now || announcement.expiresAt < (u64)now)
+		{
+			continue;
+		}
+		if (!announcement.title.empty())
+		{
+			this->player->PrintChat(false, false, "{yellow}GLOBAL {grey}| %s", announcement.title.c_str());
+		}
+		if (!announcement.body.empty())
+		{
+			this->player->PrintChat(false, false, "%s", announcement.body.c_str());
+		}
 	}
-
-	// Clear immediately so stale global map data isn't used for run submissions
-	// while waiting for the API response.
-	KZ_LOG_INFO(LogChannel::Global, "Sending map change for '%s'...\n", currentMapName.c_str());
-	{
-		std::lock_guard _guard(KZGlobalService2::currentMap.mutex);
-		KZGlobalService2::currentMap.info = std::nullopt;
-		KZGlobalService2::currentMap.confirmed = false;
-	}
-
-	KZ::api::messages::MapChange message;
-	message.name = currentMapName;
-
-	SendMessageToAPI(message, OnMapInfo(currentMapName));
 }
 
-void KZGlobalService2::ReloadConfig()
+void KZGlobalService::ReloadConfig()
 {
-	KZGlobalService2::Cleanup();
-	KZGlobalService2::Init();
+	KZGlobalService::Cleanup();
+	KZGlobalService::Init();
 
-	if (KZGlobalService2::state.load() != State::Configured)
+	if (KZGlobalService::state.load() != State::Configured)
 	{
 		return;
 	}
 
 	KZ_LOG_INFO(LogChannel::Global, "Starting WebSocket...\n");
-	KZGlobalService2::state.store(State::Connecting);
-	KZGlobalService2::socket->Start();
+	KZGlobalService::state.store(State::Connecting);
+	KZGlobalService::socket->Start();
 }
 
-bool KZGlobalService2::ConfigureWebSocket(std::shared_ptr<KZWebSocket> &socket)
+bool KZGlobalService::GetApiUrl(std::string &url)
+{
+	url = KZOptionService::GetOptionStr("apiUrl", "https://api.cs2kz.org");
+
+	if (url.empty())
+	{
+		KZ_LOG_INFO(LogChannel::Global, "`apiUrl` is empty. GlobalService will be disabled.\n");
+		return false;
+	}
+
+	if (url.size() < 4 || url.substr(0, 4) != "http")
+	{
+		KZ_LOG_INFO(LogChannel::Global, "`apiUrl` is invalid. GlobalService will be disabled.\n");
+		return false;
+	}
+
+	return true;
+}
+
+bool KZGlobalService::ConfigureWebSocket(std::shared_ptr<KZWebSocket> &socket)
 {
 	std::string url;
-	if (!GetAPIURL(url))
+	if (!GetApiUrl(url))
 	{
 		return false;
 	}
+
+	if (url.back() != '/')
+	{
+		url += "/";
+	}
+
+	url.replace(0, 4, "ws");
+	url += "auth/cs2";
 
 	KZ_LOG_DEBUG(LogChannel::Global, "API URL is `%s`.\n", url.c_str());
 
@@ -436,12 +462,12 @@ bool KZGlobalService2::ConfigureWebSocket(std::shared_ptr<KZWebSocket> &socket)
 
 	socket->ConfigurePingInterval(pingInterval);
 
-	KZGlobalService2::state.store(State::Configured);
+	KZGlobalService::state.store(State::Configured);
 
 	return true;
 }
 
-void KZGlobalService2::OnWebSocketMessage(KZWebSocket &socket, const ix::WebSocketMessagePtr &message)
+void KZGlobalService::OnWebSocketMessage(KZWebSocket &socket, const ix::WebSocketMessagePtr &message)
 {
 	// Runs on the ixwebsocket thread.
 
@@ -463,12 +489,12 @@ void KZGlobalService2::OnWebSocketMessage(KZWebSocket &socket, const ix::WebSock
 	}
 }
 
-void KZGlobalService2::WS_OnOpenMessage()
+void KZGlobalService::WS_OnOpenMessage()
 {
-	KZGlobalService2::state.store(State::Connected);
+	KZGlobalService::state.store(State::Connected);
 }
 
-void KZGlobalService2::WS_OnCloseMessage(const ix::WebSocketCloseInfo &info)
+void KZGlobalService::WS_OnCloseMessage(const ix::WebSocketCloseInfo &info)
 {
 	switch (info.code)
 	{
@@ -477,36 +503,36 @@ void KZGlobalService2::WS_OnCloseMessage(const ix::WebSocketCloseInfo &info)
 			// These can be spurious.
 			if ((info.reason.find("timeout") != -1) || (info.reason.find("already connected") != -1))
 			{
-				KZGlobalService2::socket->EnableAutomaticReconnection();
+				KZGlobalService::socket->EnableAutomaticReconnection();
 			}
 		}
 		break;
 	}
 
-	if (!KZGlobalService2::socket->MayReconnect())
+	if (!KZGlobalService::socket->MayReconnect())
 	{
-		KZGlobalService2::state.store(State::Disconnected);
+		KZGlobalService::state.store(State::Disconnected);
 	}
 }
 
-void KZGlobalService2::WS_OnErrorMessage(const ix::WebSocketErrorInfo &info)
+void KZGlobalService::WS_OnErrorMessage(const ix::WebSocketErrorInfo &info)
 {
-	if (!KZGlobalService2::socket->MayReconnect())
+	if (!KZGlobalService::socket->MayReconnect())
 	{
-		KZGlobalService2::state.store(State::Disconnected);
+		KZGlobalService::state.store(State::Disconnected);
 	}
 }
 
-void KZGlobalService2::WS_InitiateHandshake()
+void KZGlobalService::WS_InitiateHandshake()
 {
-	State currentState = KZGlobalService2::state.load();
+	State currentState = KZGlobalService::state.load();
 
 	if (currentState != State::Connected)
 	{
 		return;
 	}
 
-	if (!KZGlobalService2::state.compare_exchange_strong(currentState, State::HandshakeInitiated))
+	if (!KZGlobalService::state.compare_exchange_strong(currentState, State::HandshakeInitiated))
 	{
 		return;
 	}
@@ -514,16 +540,16 @@ void KZGlobalService2::WS_InitiateHandshake()
 	KZ_LOG_INFO(LogChannel::Global, "Initiating WebSocket handshake...\n");
 
 	bool mapNameOk = false;
-	KZGlobalService2::socketHandshakeState.expectedMapName = g_pKZUtils->GetCurrentMapName(&mapNameOk);
+	KZGlobalService::socketHandshakeState.expectedMapName = g_pKZUtils->GetCurrentMapName(&mapNameOk);
 
 	if (!mapNameOk)
 	{
 		KZ_LOG_WARN(LogChannel::Global, "Failed to get current map name.\n");
-		KZGlobalService2::state.store(State::Disconnected);
+		KZGlobalService::state.store(State::Disconnected);
 		return;
 	}
 
-	KZ::api::messages::handshake::Hello hello(g_KZPlugin.GetMD5(), KZGlobalService2::socketHandshakeState.expectedMapName.c_str(),
+	KZ::api::messages::handshake::Hello hello(g_KZPlugin.GetMD5(), KZGlobalService::socketHandshakeState.expectedMapName.c_str(),
 											  g_pKZUtils->GetServerGlobals()->maxClients);
 
 	for (Player *player : g_pPlayerManager->GetAllSlots())
@@ -535,14 +561,14 @@ void KZGlobalService2::WS_InitiateHandshake()
 	}
 
 	KZWebSocket::Message helloMessage(hello);
-	KZGlobalService2::socketHandshakeState.helloMessageID = helloMessage.id;
+	KZGlobalService::socketHandshakeState.helloMessageID = helloMessage.id;
 
-	KZGlobalService2::socket->SendMessage(std::move(helloMessage));
+	KZGlobalService::socket->SendMessage(std::move(helloMessage));
 }
 
-bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessage)
+bool KZGlobalService::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessage)
 {
-	if (receivedMessage.id != KZGlobalService2::socketHandshakeState.helloMessageID)
+	if (receivedMessage.id != KZGlobalService::socketHandshakeState.helloMessageID)
 	{
 		KZ_LOG_WARN(LogChannel::Global, "First message received has an unexpected ID\n");
 		return false;
@@ -564,7 +590,7 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 
 	KZ_LOG_INFO(LogChannel::Global, "Completing WebSocket handshake...\n");
 
-	State currentState = KZGlobalService2::state.load();
+	State currentState = KZGlobalService::state.load();
 
 	bool mapMismatch = false;
 
@@ -572,7 +598,7 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 		bool mapOk = false;
 		std::string currentMapName = g_pKZUtils->GetCurrentMapName(&mapOk);
 
-		if (mapOk && currentMapName == KZGlobalService2::socketHandshakeState.expectedMapName)
+		if (mapOk && currentMapName == KZGlobalService::socketHandshakeState.expectedMapName)
 		{
 			char md5[33];
 			g_pKZUtils->GetCurrentMapMD5(md5, sizeof(md5));
@@ -591,7 +617,7 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 		else
 		{
 			KZ_LOG_INFO(LogChannel::Global, "Map changed during handshake (sent '%s', current '%s'); re-sending map_change.\n",
-						KZGlobalService2::socketHandshakeState.expectedMapName.c_str(), mapOk ? currentMapName.c_str() : "<unknown>");
+						KZGlobalService::socketHandshakeState.expectedMapName.c_str(), mapOk ? currentMapName.c_str() : "<unknown>");
 			mapOk = false;
 			mapMismatch = true;
 		}
@@ -602,14 +628,14 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 		}
 
 		{
-			std::lock_guard _guard(KZGlobalService2::currentMap.mutex);
-			KZGlobalService2::currentMap.info = mapOk ? std::move(ack.mapInfo) : std::nullopt;
-			KZGlobalService2::currentMap.confirmed = true;
+			std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+			KZGlobalService::currentMap.info = mapOk ? std::move(ack.mapInfo) : std::nullopt;
+			KZGlobalService::currentMap.confirmed = true;
 		}
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService2::globalModes.mutex);
+		std::lock_guard _guard(KZGlobalService::globalModes.mutex);
 
 		for (const KZ::api::messages::handshake::HelloAck::ModeInfo &modeInfo : ack.modes)
 		{
@@ -618,9 +644,9 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 				case KZ::api::Mode::Vanilla:
 				{
 #ifdef _WIN32
-					KZGlobalService2::globalModes.checksums.vanilla = modeInfo.windowsChecksum;
+					KZGlobalService::globalModes.checksums.vanilla = modeInfo.windowsChecksum;
 #else
-					KZGlobalService2::globalModes.checksums.vanilla = modeInfo.linuxChecksum;
+					KZGlobalService::globalModes.checksums.vanilla = modeInfo.linuxChecksum;
 #endif
 				}
 				break;
@@ -628,9 +654,9 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 				case KZ::api::Mode::Classic:
 				{
 #ifdef _WIN32
-					KZGlobalService2::globalModes.checksums.classic = modeInfo.windowsChecksum;
+					KZGlobalService::globalModes.checksums.classic = modeInfo.windowsChecksum;
 #else
-					KZGlobalService2::globalModes.checksums.classic = modeInfo.linuxChecksum;
+					KZGlobalService::globalModes.checksums.classic = modeInfo.linuxChecksum;
 #endif
 				}
 				break;
@@ -639,8 +665,8 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService2::globalStyles.mutex);
-		KZGlobalService2::globalStyles.checksums.clear();
+		std::lock_guard _guard(KZGlobalService::globalStyles.mutex);
+		KZGlobalService::globalStyles.checksums.clear();
 
 		for (const KZ::api::messages::handshake::HelloAck::StyleInfo &styleInfo : ack.styles)
 		{
@@ -650,16 +676,16 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 			const std::string &checksum = styleInfo.linuxChecksum;
 #endif
 
-			KZGlobalService2::globalStyles.checksums.emplace_back(KZGlobalService2::GlobalStyleChecksum {styleInfo.style, checksum});
+			KZGlobalService::globalStyles.checksums.emplace_back(KZGlobalService::GlobalStyleChecksum {styleInfo.style, checksum});
 		}
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService2::globalAnnouncements.mutex);
-		KZGlobalService2::globalAnnouncements.announcements.swap(ack.announcements);
+		std::lock_guard _guard(KZGlobalService::globalAnnouncements.mutex);
+		KZGlobalService::globalAnnouncements.announcements.swap(ack.announcements);
 	}
 
-	if (!KZGlobalService2::state.compare_exchange_strong(currentState, KZGlobalService2::State::HandshakeCompleted))
+	if (!KZGlobalService::state.compare_exchange_strong(currentState, KZGlobalService::State::HandshakeCompleted))
 	{
 		KZ_LOG_INFO(LogChannel::Global, "State changed unexpectedly during `CompleteHandshake()`.\n");
 	}
@@ -677,47 +703,20 @@ bool KZGlobalService2::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessa
 	{
 		if (player->IsAuthenticated())
 		{
-			player->globalService2->OnPlayerAuthorized();
+			player->globalService->OnPlayerAuthorized();
 		}
 	}
 
 	return true;
 }
 
-void KZGlobalService2::RegisterGlobalCourseIDs(const KZ::api::Map &mapInfo)
+void KZGlobalService::RegisterGlobalCourseIDs(const KZ::api::Map &mapInfo)
 {
 	for (const auto &course : mapInfo.courses)
 	{
 		KZ::course::UpdateCourseGlobalID(course.name.c_str(), course.id);
 		KZ_LOG_INFO(LogChannel::Global, "Registered course '%s' with ID %i!\n", course.name.c_str(), course.id);
 	}
-}
-
-bool GetAPIURL(std::string &url)
-{
-	url = KZOptionService::GetOptionStr("apiUrl", "https://api.cs2kz.org");
-
-	if (url.empty())
-	{
-		KZ_LOG_INFO(LogChannel::Global, "`apiUrl` is empty. GlobalService will be disabled.\n");
-		return false;
-	}
-
-	if (url.size() < 4 || url.substr(0, 4) != "http")
-	{
-		KZ_LOG_INFO(LogChannel::Global, "`apiUrl` is invalid. GlobalService will be disabled.\n");
-		return false;
-	}
-
-	if (url.back() != '/')
-	{
-		url += "/";
-	}
-
-	url.replace(0, 4, "ws");
-	url += "auth/cs2";
-
-	return true;
 }
 
 bool GetAPIKey(std::string &key)

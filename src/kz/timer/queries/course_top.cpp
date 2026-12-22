@@ -252,6 +252,44 @@ struct CourseTopRequest : public BaseRequest
 		}
 	}
 
+	struct OnGlobalCourseTopQueried : public KZGlobalService::MessageCallback<KZ::api::messages::CourseTop>
+	{
+		u64 uid;
+
+		inline OnGlobalCourseTopQueried(u64 uid) : uid(uid) {}
+
+		virtual void OnSuccess(KZ::api::messages::CourseTop &&ctop) override
+		{
+			CourseTopRequest *req = (CourseTopRequest *)CourseTopRequest::Find(this->uid);
+			if (!req)
+			{
+				return;
+			}
+
+			if (ctop.map.has_value() && ctop.course.has_value())
+			{
+				req->mapName = ctop.map->name.c_str();
+				req->courseName = ctop.course->name.c_str();
+				req->globalStatus = ResponseStatus::RECEIVED;
+			}
+			else
+			{
+				req->globalStatus = ResponseStatus::DISABLED;
+				return;
+			}
+			for (const auto &record : ctop.overall)
+			{
+				req->wrData.overallData.push_back({record.id, record.player.name, record.teleports, record.time, record.player.id,
+												   (u64)floor(record.nubPoints), record.nubMaxRank});
+			}
+			for (const auto &record : ctop.pro)
+			{
+				req->wrData.proData.push_back(
+					{record.id, record.player.name, 0, record.time, record.player.id, (u64)floor(record.proPoints), record.proMaxRank});
+			}
+		}
+	};
+
 	virtual void QueryGlobal()
 	{
 		if (this->requestingFirstCourse)
@@ -270,40 +308,7 @@ struct CourseTopRequest : public BaseRequest
 			params.limit = this->limit;
 			params.offset = this->offset;
 
-			KZGlobalService::MessageCallback<KZ::api::messages::CourseTop> callback(CourseTopRequest::OnGlobalCourseTopQueried, this->uid);
-
-			KZGlobalService::QueryCourseTop(std::move(params), std::move(callback));
-		}
-	}
-
-	static void OnGlobalCourseTopQueried(const KZ::api::messages::CourseTop &ctop, u64 uid)
-	{
-		CourseTopRequest *req = (CourseTopRequest *)CourseTopRequest::Find(uid);
-		if (!req)
-		{
-			return;
-		}
-
-		if (ctop.map.has_value() && ctop.course.has_value())
-		{
-			req->mapName = ctop.map->name.c_str();
-			req->courseName = ctop.course->name.c_str();
-			req->globalStatus = ResponseStatus::RECEIVED;
-		}
-		else
-		{
-			req->globalStatus = ResponseStatus::DISABLED;
-			return;
-		}
-		for (const auto &record : ctop.overall)
-		{
-			req->wrData.overallData.push_back(
-				{record.id, record.player.name, record.teleports, record.time, record.player.id, (u64)floor(record.nubPoints), record.nubMaxRank});
-		}
-		for (const auto &record : ctop.pro)
-		{
-			req->wrData.proData.push_back(
-				{record.id, record.player.name, 0, record.time, record.player.id, (u64)floor(record.proPoints), record.proMaxRank});
+			KZGlobalService::QueryCourseTop(std::move(params), OnGlobalCourseTopQueried(this->uid));
 		}
 	}
 

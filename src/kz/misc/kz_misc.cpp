@@ -1,3 +1,5 @@
+#include "cs2kz.h"
+
 #include "src/common.h"
 #include "utils/utils.h"
 #include "utils/ctimer.h"

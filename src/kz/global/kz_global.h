@@ -9,15 +9,14 @@
 #include <vector>
 
 #include "kz/kz.h"
-#include "kz/timer/submission.h"
 
 #include "utils/json.h"
 #include "utils/ws.h"
 
-#include "kz/global_/api.h"
-#include "kz/global_/messages.h"
+#include "kz/global/api.h"
+#include "kz/global/messages.h"
 
-class KZGlobalService2 : public KZBaseService
+class KZGlobalService : public KZBaseService
 {
 public:
 	using KZBaseService::KZBaseService;
@@ -45,6 +44,18 @@ public:
 
 	private:
 		std::string value;
+	};
+
+	struct GlobalModeChecksums
+	{
+		std::string vanilla;
+		std::string classic;
+	};
+
+	struct GlobalStyleChecksum
+	{
+		std::string style;
+		std::string checksum;
 	};
 
 private:
@@ -86,7 +97,7 @@ private:
 
 	class MessageCallbackErased
 	{
-		friend class KZGlobalService2;
+		friend class KZGlobalService;
 
 		enum class CancelReason
 		{
@@ -132,39 +143,7 @@ private:
 		bool confirmed;
 	} currentMap;
 
-	template<typename F>
-	inline static auto WithCurrentMap(F &&f)
-	{
-		std::lock_guard _guard(currentMap.mutex);
-		const std::optional<KZ::api::Map> &mapInfo = currentMap.info;
-		bool confirmed = currentMap.confirmed;
-
-		if constexpr (std::is_invocable_v<F, const std::optional<KZ::api::Map> &>)
-		{
-			return f(mapInfo);
-		}
-		else if constexpr (std::is_invocable_v<F, const std::optional<KZ::api::Map> &, bool>)
-		{
-			return f(mapInfo, confirmed);
-		}
-		else
-		{
-			static_assert(false && "function must be invocable with `const std::optional<KZ::api::Map> &`");
-		}
-	}
-
-	/**
-	 * Returns true only when the API has confirmed the current map is NOT global.
-	 * Returns false if the map IS global or if the API response is still pending.
-	 * Also returns true when the service is permanently disconnected because a global confirmation will never arrive in that case.
-	 */
-	static bool IsCurrentMapConfirmedNotGlobal();
-
-	struct GlobalModeChecksums
-	{
-		std::string vanilla;
-		std::string classic;
-	};
+	static void OnMapChange();
 
 	/**
 	 * API information about modes.
@@ -175,20 +154,6 @@ private:
 		GlobalModeChecksums checksums;
 	} globalModes;
 
-	template<typename F>
-	inline static auto WithGlobalModes(F &&f)
-	{
-		std::lock_guard _guard(globalModes.mutex);
-		const GlobalModeChecksums &checksums = globalModes.checksums;
-		return f(checksums);
-	}
-
-	struct GlobalStyleChecksum
-	{
-		std::string style;
-		std::string checksum;
-	};
-
 	/**
 	 * API information about styles.
 	 */
@@ -198,14 +163,6 @@ private:
 		std::vector<GlobalStyleChecksum> checksums;
 	} globalStyles;
 
-	template<typename F>
-	inline static auto WithGlobalStyles(F &&f)
-	{
-		std::lock_guard _guard(globalStyles.mutex);
-		const std::vector<GlobalStyleChecksum> &checksums = globalStyles.checksums;
-		return f(checksums);
-	}
-
 	/**
 	 * API announcements.
 	 */
@@ -214,8 +171,6 @@ private:
 		std::mutex mutex;
 		std::vector<KZ::api::messages::handshake::HelloAck::Announcement> announcements;
 	} globalAnnouncements;
-
-	void PrintAnnouncements();
 
 	static inline struct ReplayManager
 	{
@@ -241,7 +196,120 @@ private:
 		static void RetryUpload(std::shared_ptr<PendingUpload> upload, const char *reason);
 	} replayManager;
 
-	static void QueueReplayUpload(const UUID_t &recordID, const std::string &uploadKey, std::vector<char> &&replayData);
+public:
+	template<typename Data>
+	class MessageCallback : public MessageCallbackErased
+	{
+	protected:
+		inline virtual void OnResponse(const KZWebSocket::Message &message) override
+		{
+			if (message.tag == "error")
+			{
+				KZ::api::messages::Error error;
+
+				if (error.FromJson(message.data))
+				{
+					this->OnError(error);
+				}
+				else
+				{
+					KZ_LOG_WARN(LogChannel::Global, "Failed to decode error message data.\n");
+				}
+			}
+			else if (message.tag == Data::tag)
+			{
+				Data data;
+
+				if (data.FromJson(message.data))
+				{
+					this->OnSuccess(std::move(data));
+				}
+				else
+				{
+					KZ_LOG_WARN(LogChannel::Global, "Failed to decode `%s` message data.\n", message.tag.c_str());
+				}
+			}
+			else
+			{
+				KZ_LOG_WARN(LogChannel::Global, "Received unexpected tag `%s`.\n", message.tag.c_str());
+			}
+		}
+
+		inline virtual void OnCancelled(const std::string &messageID, CancelReason reason) override
+		{
+			this->OnCancelled();
+		}
+
+		virtual void OnSuccess(Data &&messageData) = 0;
+
+		inline virtual void OnError(const KZ::api::messages::Error &error)
+		{
+			KZ_LOG_WARN(LogChannel::Global, "Received error response to WebSocket message: %s\n", error.message.c_str());
+		}
+
+		inline virtual void OnCancelled() {}
+	};
+
+	template<typename F>
+	inline static auto WithCurrentMap(F &&f)
+	{
+		std::lock_guard _guard(currentMap.mutex);
+		const std::optional<KZ::api::Map> &mapInfo = currentMap.info;
+		bool confirmed = currentMap.confirmed;
+
+		if constexpr (std::is_invocable_v<F, const std::optional<KZ::api::Map> &>)
+		{
+			return f(mapInfo);
+		}
+		else if constexpr (std::is_invocable_v<F, const std::optional<KZ::api::Map> &, bool>)
+		{
+			return f(mapInfo, confirmed);
+		}
+		else
+		{
+			static_assert(false && "function must be invocable with `const std::optional<KZ::api::Map> &`");
+		}
+	}
+
+	template<typename F>
+	inline static auto WithGlobalModes(F &&f)
+	{
+		std::lock_guard _guard(globalModes.mutex);
+		const GlobalModeChecksums &checksums = globalModes.checksums;
+		return f(checksums);
+	}
+
+	template<typename F>
+	inline static auto WithGlobalStyles(F &&f)
+	{
+		std::lock_guard _guard(globalStyles.mutex);
+		const std::vector<GlobalStyleChecksum> &checksums = globalStyles.checksums;
+		return f(checksums);
+	}
+
+	static void Init();
+	static void Cleanup();
+
+	// Frees the heap-allocated ConVar references.
+	// Plugin unload only.
+	static void CleanupConVars();
+
+	static void OnActivateServer();
+	static void OnServerGamePostSimulate();
+	void OnPlayerAuthorized();
+	void OnClientDisconnect();
+
+	/**
+	 * Sends a message to the API that the player has been confirmed to have prime status.
+	 */
+	void OnPrimeStatusConfirmed();
+
+	void PrintAnnouncements();
+
+	static void UpdateRecordCache();
+
+	// Fetches this player's global records on the current map into their PB cache.
+	void UpdatePlayerRecordCache();
 
 	struct GlobalCheck
 	{
@@ -263,10 +331,7 @@ private:
 	// Everything but the player's authentication fails while the server isn't connected to the API.
 	static GlobalCheck CheckGlobalStatus(KZPlayer *player);
 
-	static void UpdateRecordCache();
-
-	// Fetches this player's global records on the current map into their PB cache.
-	void UpdatePlayerRecordCache();
+	static void QueueReplayUpload(const UUID_t &recordID, const std::string &uploadKey, std::vector<char> &&replayData);
 
 	struct QueryPBParams
 	{
@@ -363,7 +428,7 @@ private:
 		f64 time;
 		u32 teleports;
 		std::string modeMD5;
-		std::vector<RunSubmission::StyleInfo> styles;
+		std::vector<KZ::api::StyleInfo> styles;
 		std::string metadata;
 	};
 
@@ -414,15 +479,12 @@ private:
 		message.playerID = this->player->GetSteamId64();
 		message.filterID = data.filterID;
 		message.modeChecksum = data.modeMD5;
-		for (const RunSubmission::StyleInfo &style : data.styles)
-		{
-			message.styles.push_back({std::string(KZ::api::GetStyleApiName(style.name)), style.md5});
-		}
+		message.styles = data.styles;
 		message.teleports = data.teleports;
 		message.time = data.time;
 		message.metadata = data.metadata;
 
-		if (KZGlobalService2::state.load() == State::Disconnected)
+		if (KZGlobalService::state.load() == State::Disconnected)
 		{
 			return SubmitRecordResult::NotConnected;
 		}
@@ -433,74 +495,14 @@ private:
 
 	static void SubmitBan(u64 steamID, std::string reason, std::string details);
 
-public:
-	template<typename Data>
-	class MessageCallback : public MessageCallbackErased
-	{
-	protected:
-		inline virtual void OnResponse(const KZWebSocket::Message &message) override
-		{
-			if (message.tag == "error")
-			{
-				KZ::api::messages::Error error;
-
-				if (error.FromJson(message.data))
-				{
-					this->OnError(error);
-				}
-				else
-				{
-					KZ_LOG_WARN(LogChannel::Global, "Failed to decode error message data.\n");
-				}
-			}
-			else if (message.tag == Data::tag)
-			{
-				Data data;
-
-				if (data.FromJson(message.data))
-				{
-					this->OnSuccess(std::move(data));
-				}
-				else
-				{
-					KZ_LOG_WARN(LogChannel::Global, "Failed to decode `%s` message data.\n", message.tag.c_str());
-				}
-			}
-			else
-			{
-				KZ_LOG_WARN(LogChannel::Global, "Received unexpected tag `%s`.\n", message.tag.c_str());
-			}
-		}
-
-		virtual void OnSuccess(Data &&messageData) = 0;
-
-		inline virtual void OnError(const KZ::api::messages::Error &error)
-		{
-			KZ_LOG_WARN(LogChannel::Global, "Received error response to WebSocket message: %s\n", error.message.c_str());
-		}
-	};
-
-	static void Init();
-	static void Cleanup();
-
-	static void OnActivateServer();
-	static void OnServerGamePostSimulate();
-	void OnPlayerAuthorized();
-	void OnClientDisconnect();
-
-	/**
-	 * Sends a message to the API that the player has been confirmed to have prime status.
-	 */
-	void OnPrimeStatusConfirmed();
-
-	static void OnMapChange();
-
 	/**
 	 * Applies a reloaded server configuration by restarting the WebSocket connection.
 	 *
 	 * Must be called on the main thread. Blocks until the WebSocket thread has been joined.
 	 */
 	static void ReloadConfig();
+
+	static bool GetApiUrl(std::string &);
 
 	inline static bool IsAvailable()
 	{
@@ -513,6 +515,13 @@ public:
 	}
 
 	/**
+	 * Returns true only when the API has confirmed the current map is NOT global.
+	 * Returns false if the map IS global or if the API response is still pending.
+	 * Also returns true when the service is permanently disconnected because a global confirmation will never arrive in that case.
+	 */
+	static bool IsCurrentMapConfirmedNotGlobal();
+
+	/**
 	 * Whether the player is globally banned.
 	 */
 	inline bool IsBanned() const
@@ -523,10 +532,6 @@ public:
 private:
 	static void EnforceConVars();
 	static void RestoreConVars();
-
-	// Frees the heap-allocated ConVar references.
-	// Plugin unload only.
-	static void CleanupConVars();
 
 	static bool ConfigureWebSocket(std::shared_ptr<KZWebSocket> &);
 
@@ -557,18 +562,18 @@ private:
 	template<typename T>
 	inline static bool SendMessageToAPI(const T &data)
 	{
-		if (KZGlobalService2::state.load() != State::Connected)
+		if (KZGlobalService::state.load() != State::Connected)
 		{
 			return false;
 		}
 
-		return KZGlobalService2::socket->SendMessage(KZWebSocket::Message(data));
+		return KZGlobalService::socket->SendMessage(KZWebSocket::Message(data));
 	}
 
 	template<typename T, typename CB>
 	inline static bool SendMessageToAPI(const T &data, CB &&callback)
 	{
-		if (KZGlobalService2::state.load() != State::Connected)
+		if (KZGlobalService::state.load() != State::Connected)
 		{
 			return false;
 		}
@@ -576,16 +581,16 @@ private:
 		KZWebSocket::Message message(data);
 		std::string messageID(message.id);
 
-		if (!KZGlobalService2::socket->SendMessage(std::move(message)))
+		if (!KZGlobalService::socket->SendMessage(std::move(message)))
 		{
 			return false;
 		}
 
 		{
-			std::lock_guard _guard(KZGlobalService2::socketMessageCallbacks.mutex);
+			std::lock_guard _guard(KZGlobalService::socketMessageCallbacks.mutex);
 
 			// clang-format off
-			KZGlobalService2::socketMessageCallbacks.callbacks.emplace(std::move(messageID),
+			KZGlobalService::socketMessageCallbacks.callbacks.emplace(std::move(messageID),
 			                                                           std::make_unique<CB>(std::forward<CB>(callback)));
 			// clang-format on
 		}

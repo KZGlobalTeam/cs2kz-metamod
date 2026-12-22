@@ -7,7 +7,7 @@ Record submission flow:
    - `local = KZDatabaseService::IsReady() && IsMapSetUp()`.
    - Decodes `apiMode` from the run's mode. If the mode isn't a valid global mode, the run can
      never be global.
-   - Determines global status from `KZGlobalService::WithCurrentMapState()`:
+   - Determines global status from `KZGlobalService::WithCurrentMap()`:
      - Map **confirmed** and approved → resolves `globalFilterID` by matching the run's course
        name against the API's course list. `global = true` if a course matches.
      - Map **confirmed** and not approved → `global = false`.
@@ -33,7 +33,7 @@ Record submission flow:
 
 3. `TryFinalize()` (also called from `OnAPIResponse` and each `CheckAll` frame):
    - **Deferred map resolution** (only while `mapResolutionPending`): re-reads
-     `WithCurrentMapState()` every frame. The run is treated as global only if the map is now
+     `WithCurrentMap()` every frame. The run is treated as global only if the map is now
      confirmed, approved, **and** its name matches the map this run was played on; a confirmation
      naming any other map never resolves it global. Gives up, downgrading to local-only, once
      `timeout = 5.0s` elapses or the global service becomes permanently unavailable

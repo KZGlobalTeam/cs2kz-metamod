@@ -212,14 +212,6 @@ namespace KZ::api::messages
 
 	struct NewRecord
 	{
-		struct StyleInfo
-		{
-			std::string name;
-			std::string checksum;
-
-			bool ToJson(Json &json) const;
-		};
-
 		inline static constexpr const char *tag = "new_record";
 
 		u64 playerID;
@@ -227,7 +219,7 @@ namespace KZ::api::messages
 		std::string modeChecksum;
 		u32 teleports;
 		f64 time;
-		std::vector<StyleInfo> styles;
+		std::vector<KZ::api::StyleInfo> styles;
 		std::string metadata;
 
 		inline static const char *Name()

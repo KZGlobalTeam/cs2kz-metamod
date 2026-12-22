@@ -60,7 +60,7 @@ void KZGlobalService::ReplayManager::ProcessUploads()
 
 	std::string apiUrl;
 
-	if (!KZGlobalService::GetApiHttpUrl(apiUrl))
+	if (!KZGlobalService::GetApiUrl(apiUrl))
 	{
 		KZ_LOG_WARN(LogChannel::Global, "Dropping %zu replay upload(s) because `apiUrl` is invalid.\n", uploadsToProcess.size());
 		for (const PendingUpload &upload : uploadsToProcess)

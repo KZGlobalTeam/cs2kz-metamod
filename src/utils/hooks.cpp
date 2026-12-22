@@ -21,6 +21,8 @@
 
 #include "sdk/steamnetworkingsockets.h"
 
+#include "cs2kz.h"
+
 #include "kz/kz.h"
 #include "kz/away/kz_away.h"
 #include "kz/anticheat/kz_anticheat.h"
