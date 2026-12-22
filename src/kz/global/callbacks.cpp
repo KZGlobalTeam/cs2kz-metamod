@@ -88,7 +88,7 @@ void KZGlobalService::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo_
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+		std::scoped_lock _guard(KZGlobalService::currentMap.mutex);
 		KZGlobalService::currentMap.info = mapOk ? std::move(mapInfo) : std::nullopt;
 		KZGlobalService::currentMap.confirmed = true;
 	}

@@ -210,7 +210,20 @@ void KZWebSocket::RunDispatchLoop()
 void KZWebSocket::OnWebSocketMessage(const std::string &data, bool binary)
 {
 	KZ_LOG_INFO(LogChannel::WS, "received %s message\n", binary ? "binary" : "text");
-	KZ_LOG_DEBUG(LogChannel::WS, "message payload:\n```\n%s\n```\n", data.c_str());
+
+	if (!binary)
+	{
+		if (data.size() <= 1024)
+		{
+			KZ_LOG_DEBUG(LogChannel::WS, "message payload:\n```\n%s\n```\n", data.c_str());
+		}
+		else
+		{
+			std::string truncatedData(data);
+			truncatedData.resize(1024);
+			KZ_LOG_DEBUG(LogChannel::WS, "message payload:\n```\n%s...(truncated)\n```\n", truncatedData.c_str());
+		}
+	}
 
 	Json json(data);
 	Message message;

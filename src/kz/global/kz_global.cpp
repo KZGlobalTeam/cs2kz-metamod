@@ -15,7 +15,7 @@ bool KZGlobalService::IsCurrentMapConfirmedNotGlobal()
 		return true;
 	}
 
-	std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+	std::scoped_lock _guard(KZGlobalService::currentMap.mutex);
 	return KZGlobalService::currentMap.confirmed && !KZGlobalService::currentMap.info.has_value();
 }
 
@@ -34,7 +34,7 @@ void KZGlobalService::OnMapChange()
 	// while waiting for the API response.
 	KZ_LOG_INFO(LogChannel::Global, "Sending map change for '%s'...\n", currentMapName.c_str());
 	{
-		std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+		std::scoped_lock _guard(KZGlobalService::currentMap.mutex);
 		KZGlobalService::currentMap.info = std::nullopt;
 		KZGlobalService::currentMap.confirmed = false;
 	}
@@ -200,7 +200,7 @@ void KZGlobalService::OnActivateServer()
 
 	// Ensure that no stale map data survives map changes.
 	{
-		std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+		std::scoped_lock _guard(KZGlobalService::currentMap.mutex);
 		KZGlobalService::currentMap.info = {};
 		KZGlobalService::currentMap.confirmed = {};
 	}
@@ -266,11 +266,61 @@ void KZGlobalService::OnServerGamePostSimulate()
 			{
 				KZGlobalService::socket->ReceiveMessages(receivedMessages);
 
+				// pull out all callbacks collected so far
+				std::unordered_map<std::string, std::unique_ptr<MessageCallbackErased>> callbacks;
+				{
+					std::scoped_lock _guard(KZGlobalService::socketMessageCallbacks.mutex);
+					KZGlobalService::socketMessageCallbacks.callbacks.swap(callbacks);
+				}
+
 				for (const KZWebSocket::Message &message : receivedMessages)
 				{
 					KZ_LOG_DEBUG(LogChannel::Global, "processing message %s (%s)\n", message.id.c_str(), message.tag.c_str());
 
-					KZ_LOG_WARN(LogChannel::Racing, "incoming message contained an unknown tag: `%s`\n", message.tag.c_str());
+					{
+						auto callbackHandle = callbacks.extract(message.id);
+
+						if (callbackHandle)
+						{
+							KZ_LOG_INFO(LogChannel::Global, "Running callback for message %s...\n", message.id.c_str());
+
+							if ((std::chrono::steady_clock::now() - callbackHandle.mapped()->createdAt) > callbackHandle.mapped()->expiresAfter)
+							{
+								callbackHandle.mapped()->OnCancelled(message.id, MessageCallbackErased::CancelReason::Timeout);
+							}
+							else
+							{
+								callbackHandle.mapped()->OnResponse(message);
+							}
+						}
+						else
+						{
+							KZ_LOG_WARN(LogChannel::Global, "unrecognized incoming message (tag=%s)\n", message.tag.c_str());
+						}
+					}
+				}
+
+				// Time out callbacks whose response never arrived.
+				// Without this they would sit in the map forever on a connection that stays open.
+				const auto now = std::chrono::steady_clock::now();
+				for (auto it = callbacks.begin(); it != callbacks.end();)
+				{
+					if ((now - it->second->createdAt) > it->second->expiresAfter)
+					{
+						it->second->OnCancelled(it->first, MessageCallbackErased::CancelReason::Timeout);
+						it = callbacks.erase(it);
+					}
+					else
+					{
+						++it;
+					}
+				}
+
+				// put back any callbacks we didn't end up processing
+				if (!callbacks.empty())
+				{
+					std::scoped_lock _guard(KZGlobalService::socketMessageCallbacks.mutex);
+					KZGlobalService::socketMessageCallbacks.callbacks.merge(callbacks);
 				}
 			}
 			break;
@@ -364,7 +414,7 @@ void KZGlobalService::OnPrimeStatusConfirmed()
 
 void KZGlobalService::PrintAnnouncements()
 {
-	std::lock_guard _guard(KZGlobalService::globalAnnouncements.mutex);
+	std::scoped_lock _guard(KZGlobalService::globalAnnouncements.mutex);
 	for (const KZ::api::messages::handshake::HelloAck::Announcement &announcement : KZGlobalService::globalAnnouncements.announcements)
 	{
 		time_t now = std::time(nullptr);
@@ -624,18 +674,18 @@ bool KZGlobalService::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessag
 
 		if (mapOk)
 		{
-			// RegisterGlobalCourseIDs(ack.mapInfo.value());
+			RegisterGlobalCourseIDs(ack.mapInfo.value());
 		}
 
 		{
-			std::lock_guard _guard(KZGlobalService::currentMap.mutex);
+			std::scoped_lock _guard(KZGlobalService::currentMap.mutex);
 			KZGlobalService::currentMap.info = mapOk ? std::move(ack.mapInfo) : std::nullopt;
 			KZGlobalService::currentMap.confirmed = true;
 		}
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService::globalModes.mutex);
+		std::scoped_lock _guard(KZGlobalService::globalModes.mutex);
 
 		for (const KZ::api::messages::handshake::HelloAck::ModeInfo &modeInfo : ack.modes)
 		{
@@ -665,7 +715,7 @@ bool KZGlobalService::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessag
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService::globalStyles.mutex);
+		std::scoped_lock _guard(KZGlobalService::globalStyles.mutex);
 		KZGlobalService::globalStyles.checksums.clear();
 
 		for (const KZ::api::messages::handshake::HelloAck::StyleInfo &styleInfo : ack.styles)
@@ -681,7 +731,7 @@ bool KZGlobalService::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessag
 	}
 
 	{
-		std::lock_guard _guard(KZGlobalService::globalAnnouncements.mutex);
+		std::scoped_lock _guard(KZGlobalService::globalAnnouncements.mutex);
 		KZGlobalService::globalAnnouncements.announcements.swap(ack.announcements);
 	}
 

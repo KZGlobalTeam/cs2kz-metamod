@@ -231,7 +231,7 @@ public:
 			}
 			else
 			{
-				KZ_LOG_WARN(LogChannel::Global, "Received unexpected tag `%s`.\n", message.tag.c_str());
+				KZ_LOG_WARN(LogChannel::Global, "Received unexpected tag `%s` (expected `%s`).\n", message.tag.c_str(), Data::tag);
 			}
 		}
 
@@ -253,7 +253,7 @@ public:
 	template<typename F>
 	inline static auto WithCurrentMap(F &&f)
 	{
-		std::lock_guard _guard(currentMap.mutex);
+		std::scoped_lock _guard(currentMap.mutex);
 		const std::optional<KZ::api::Map> &mapInfo = currentMap.info;
 		bool confirmed = currentMap.confirmed;
 
@@ -274,7 +274,7 @@ public:
 	template<typename F>
 	inline static auto WithGlobalModes(F &&f)
 	{
-		std::lock_guard _guard(globalModes.mutex);
+		std::scoped_lock _guard(globalModes.mutex);
 		const GlobalModeChecksums &checksums = globalModes.checksums;
 		return f(checksums);
 	}
@@ -282,7 +282,7 @@ public:
 	template<typename F>
 	inline static auto WithGlobalStyles(F &&f)
 	{
-		std::lock_guard _guard(globalStyles.mutex);
+		std::scoped_lock _guard(globalStyles.mutex);
 		const std::vector<GlobalStyleChecksum> &checksums = globalStyles.checksums;
 		return f(checksums);
 	}
@@ -562,7 +562,7 @@ private:
 	template<typename T>
 	inline static bool SendMessageToAPI(const T &data)
 	{
-		if (KZGlobalService::state.load() != State::Connected)
+		if (!KZGlobalService::socket || (!KZGlobalService::socket->IsConnected() && KZGlobalService::socket->MayReconnect()))
 		{
 			return false;
 		}
@@ -573,7 +573,7 @@ private:
 	template<typename T, typename CB>
 	inline static bool SendMessageToAPI(const T &data, CB &&callback)
 	{
-		if (KZGlobalService::state.load() != State::Connected)
+		if (!KZGlobalService::socket || (!KZGlobalService::socket->IsConnected() && KZGlobalService::socket->MayReconnect()))
 		{
 			return false;
 		}
@@ -587,7 +587,7 @@ private:
 		}
 
 		{
-			std::lock_guard _guard(KZGlobalService::socketMessageCallbacks.mutex);
+			std::scoped_lock _guard(KZGlobalService::socketMessageCallbacks.mutex);
 
 			// clang-format off
 			KZGlobalService::socketMessageCallbacks.callbacks.emplace(std::move(messageID),

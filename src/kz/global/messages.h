@@ -289,7 +289,7 @@ namespace KZ::api::messages
 
 	struct PersonalBest
 	{
-		inline static constexpr const char *tag = "persona_best";
+		inline static constexpr const char *tag = "personal_best";
 
 		std::optional<Player> player;
 		std::optional<MapDetails> map;
