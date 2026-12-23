@@ -149,7 +149,7 @@ static_function void GetCourseInfo(KZPlayer *viewer, KZPlayer *source, CourseInf
 	// Checked out here because the check takes the current map's lock.
 	const bool playerGlobal = replay || KZGlobalService::CheckGlobalStatus(source).RunsGlobal();
 	i32 nubTier = 0, proTier = 0;
-	KZGlobalService::WithCurrentMapState(
+	KZGlobalService::WithCurrentMap(
 		[&](const std::optional<KZ::api::Map> &map, bool confirmed)
 		{
 			// A map is non-global until the API confirms it.

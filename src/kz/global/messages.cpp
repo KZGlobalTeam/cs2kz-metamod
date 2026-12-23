@@ -56,6 +56,11 @@ bool KZ::api::messages::MapChange::ToJson(Json &json) const
 	return json.Set("new_map", this->name);
 }
 
+bool KZ::api::messages::MapInfo::FromJson(const Json &json)
+{
+	return json.Decode(this->map);
+}
+
 bool KZ::api::messages::WantMapInfo::ToJson(Json &json) const
 {
 	return json.Set("map", this->map);
@@ -101,11 +106,6 @@ bool KZ::api::messages::WantWorldRecordsForCache::ToJson(Json &json) const
 bool KZ::api::messages::WorldRecordsForCache::FromJson(const Json &json)
 {
 	return json.Get("records", this->records);
-}
-
-bool KZ::api::messages::NewRecord::StyleInfo::ToJson(Json &json) const
-{
-	return json.Set("style", this->name) && json.Set("checksum", this->checksum);
 }
 
 bool KZ::api::messages::NewRecord::ToJson(Json &json) const

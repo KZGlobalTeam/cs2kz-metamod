@@ -36,6 +36,11 @@ const char *KZ::api::GetModeShortName(Mode mode)
 	return mode == Mode::Vanilla ? "VNL" : "CKZ";
 }
 
+bool KZ::api::StyleInfo::ToJson(Json &json) const
+{
+	return json.Set("style", this->name) && json.Set("checksum", this->checksum);
+}
+
 std::string_view KZ::api::GetStyleApiName(std::string_view shortName)
 {
 	if (shortName == "ABH")

@@ -20,6 +20,8 @@ namespace KZ::api::messages
 				bool ToJson(Json &json) const;
 			};
 
+			inline static constexpr const char *tag = "hello";
+
 			std::string_view checksum;
 			std::string_view currentMapName;
 			std::unordered_map<u64, PlayerInfo> players;
@@ -69,6 +71,8 @@ namespace KZ::api::messages
 				bool FromJson(const Json &json);
 			};
 
+			inline static constexpr const char *tag = "hello_ack";
+
 			std::optional<KZ::api::Map> mapInfo {};
 			std::vector<ModeInfo> modes {};
 			std::vector<StyleInfo> styles {};
@@ -81,6 +85,8 @@ namespace KZ::api::messages
 
 	struct Error
 	{
+		inline static constexpr const char *tag = "error";
+
 		std::string message;
 
 		bool FromJson(const Json &json);
@@ -88,6 +94,8 @@ namespace KZ::api::messages
 
 	struct MapChange
 	{
+		inline static constexpr const char *tag = "map_change";
+
 		std::string_view name;
 
 		inline static const char *Name()
@@ -98,8 +106,19 @@ namespace KZ::api::messages
 		bool ToJson(Json &json) const;
 	};
 
+	struct MapInfo
+	{
+		inline static constexpr const char *tag = "map_info";
+
+		std::optional<KZ::api::Map> map;
+
+		bool FromJson(const Json &json);
+	};
+
 	struct WantMapInfo
 	{
+		inline static constexpr const char *tag = "want_map_info";
+
 		std::string_view map;
 
 		inline static const char *Name()
@@ -112,6 +131,8 @@ namespace KZ::api::messages
 
 	struct PlayerJoin
 	{
+		inline static constexpr const char *tag = "player_join";
+
 		std::string_view id;
 		std::string_view name;
 		std::string_view ipAddress;
@@ -127,6 +148,8 @@ namespace KZ::api::messages
 
 	struct PlayerPrimeConfirmed
 	{
+		inline static constexpr const char *tag = "player_prime_confirmed";
+
 		u64 id;
 
 		inline static const char *Name()
@@ -139,6 +162,8 @@ namespace KZ::api::messages
 
 	struct PlayerJoinAck
 	{
+		inline static constexpr const char *tag = "player_join_ack";
+
 		Json preferences;
 		bool isBanned;
 		bool hasPrime;
@@ -148,6 +173,8 @@ namespace KZ::api::messages
 
 	struct PlayerLeave
 	{
+		inline static constexpr const char *tag = "player_leave";
+
 		std::string_view id;
 		std::string_view name;
 		std::optional<Json> preferences;
@@ -162,6 +189,8 @@ namespace KZ::api::messages
 
 	struct WantWorldRecordsForCache
 	{
+		inline static constexpr const char *tag = "want_world_records_for_cache";
+
 		u16 mapID;
 
 		inline static const char *Name()
@@ -174,6 +203,8 @@ namespace KZ::api::messages
 
 	struct WorldRecordsForCache
 	{
+		inline static constexpr const char *tag = "world_records_for_cache";
+
 		std::vector<KZ::api::Record> records {};
 
 		bool FromJson(const Json &json);
@@ -181,20 +212,14 @@ namespace KZ::api::messages
 
 	struct NewRecord
 	{
-		struct StyleInfo
-		{
-			std::string name;
-			std::string checksum;
-
-			bool ToJson(Json &json) const;
-		};
+		inline static constexpr const char *tag = "new_record";
 
 		u64 playerID;
 		u16 filterID;
 		std::string modeChecksum;
 		u32 teleports;
 		f64 time;
-		std::vector<StyleInfo> styles;
+		std::vector<KZ::api::StyleInfo> styles;
 		std::string metadata;
 
 		inline static const char *Name()
@@ -213,6 +238,8 @@ namespace KZ::api::messages
 			f64 points = -1;
 			u64 leaderboardSize {};
 		};
+
+		inline static constexpr const char *tag = "new_record_ack";
 
 		std::string recordId {};
 		// Single-use bearer token for `POST /records/{record_id}/replay`.
@@ -244,6 +271,8 @@ namespace KZ::api::messages
 
 	struct WantPersonalBest
 	{
+		inline static constexpr const char *tag = "want_personal_best";
+
 		std::string_view player;
 		std::string_view map;
 		std::string_view course;
@@ -260,6 +289,8 @@ namespace KZ::api::messages
 
 	struct PersonalBest
 	{
+		inline static constexpr const char *tag = "personal_best";
+
 		std::optional<Player> player;
 		std::optional<MapDetails> map;
 		std::optional<CourseDetails> course;
@@ -271,6 +302,8 @@ namespace KZ::api::messages
 
 	struct WantCourseTop
 	{
+		inline static constexpr const char *tag = "want_course_top";
+
 		std::string_view map;
 		std::string_view course;
 		KZ::api::Mode mode;
@@ -287,6 +320,8 @@ namespace KZ::api::messages
 
 	struct CourseTop
 	{
+		inline static constexpr const char *tag = "course_top";
+
 		std::optional<MapDetails> map;
 		std::optional<CourseDetails> course;
 		std::vector<KZ::api::Record> overall;
@@ -297,6 +332,8 @@ namespace KZ::api::messages
 
 	struct WantWorldRecords
 	{
+		inline static constexpr const char *tag = "want_world_records";
+
 		std::string_view map;
 		std::string_view course;
 		Mode mode;
@@ -311,6 +348,8 @@ namespace KZ::api::messages
 
 	struct WorldRecords
 	{
+		inline static constexpr const char *tag = "world_records";
+
 		std::optional<MapDetails> map;
 		std::optional<CourseDetails> course;
 		std::optional<KZ::api::Record> overall;
@@ -321,6 +360,8 @@ namespace KZ::api::messages
 
 	struct WantPlayerRecords
 	{
+		inline static constexpr const char *tag = "want_player_records";
+
 		u16 mapID;
 		u64 playerID;
 
@@ -334,6 +375,8 @@ namespace KZ::api::messages
 
 	struct PlayerRecords
 	{
+		inline static constexpr const char *tag = "player_records";
+
 		std::vector<Record> records {};
 
 		bool FromJson(const Json &json);
