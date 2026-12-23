@@ -560,7 +560,11 @@ void KZGlobalService::OnWebSocketCloseMessage(const ix::WebSocketCloseInfo &info
 		break;
 	}
 
-	if (!KZGlobalService::socket->MayReconnect())
+	if (KZGlobalService::socket->MayReconnect())
+	{
+		KZGlobalService::state.store(State::Configured);
+	}
+	else
 	{
 		KZGlobalService::state.store(State::Disconnected);
 	}
