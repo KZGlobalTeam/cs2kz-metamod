@@ -126,7 +126,7 @@ private:
 	/**
 	 * Information about the current player we received from the API when the player connected.
 	 */
-	static inline struct PlayerInfo
+	struct PlayerInfo
 	{
 		bool isBanned;
 	} playerInfo;
