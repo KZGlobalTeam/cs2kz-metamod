@@ -242,7 +242,7 @@ void KZGlobalService::OnServerGamePostSimulate()
 		{
 			case State::Connected:
 			{
-				WS_InitiateHandshake();
+				InitiateWebSocketHandshake();
 			}
 			break;
 
@@ -253,7 +253,7 @@ void KZGlobalService::OnServerGamePostSimulate()
 					KZWebSocket::Message receivedMessage = std::move(receivedMessages.back());
 					receivedMessages.pop_back();
 
-					if (!WS_CompleteHandshake(std::move(receivedMessage)))
+					if (!CompleteWebSocketHandshake(std::move(receivedMessage)))
 					{
 						// TODO
 						assert(0);
@@ -526,25 +526,25 @@ void KZGlobalService::OnWebSocketMessage(KZWebSocket &socket, const ix::WebSocke
 	switch (message->type)
 	{
 		case ix::WebSocketMessageType::Open:
-			return WS_OnOpenMessage();
+			return OnWebSocketOpenMessage();
 
 		case ix::WebSocketMessageType::Close:
-			return WS_OnCloseMessage(message->closeInfo);
+			return OnWebSocketCloseMessage(message->closeInfo);
 
 		case ix::WebSocketMessageType::Error:
-			return WS_OnErrorMessage(message->errorInfo);
+			return OnWebSocketErrorMessage(message->errorInfo);
 
 		default:
 			return;
 	}
 }
 
-void KZGlobalService::WS_OnOpenMessage()
+void KZGlobalService::OnWebSocketOpenMessage()
 {
 	KZGlobalService::state.store(State::Connected);
 }
 
-void KZGlobalService::WS_OnCloseMessage(const ix::WebSocketCloseInfo &info)
+void KZGlobalService::OnWebSocketCloseMessage(const ix::WebSocketCloseInfo &info)
 {
 	switch (info.code)
 	{
@@ -565,7 +565,7 @@ void KZGlobalService::WS_OnCloseMessage(const ix::WebSocketCloseInfo &info)
 	}
 }
 
-void KZGlobalService::WS_OnErrorMessage(const ix::WebSocketErrorInfo &info)
+void KZGlobalService::OnWebSocketErrorMessage(const ix::WebSocketErrorInfo &info)
 {
 	if (!KZGlobalService::socket->MayReconnect())
 	{
@@ -573,7 +573,7 @@ void KZGlobalService::WS_OnErrorMessage(const ix::WebSocketErrorInfo &info)
 	}
 }
 
-void KZGlobalService::WS_InitiateHandshake()
+void KZGlobalService::InitiateWebSocketHandshake()
 {
 	State currentState = KZGlobalService::state.load();
 
@@ -616,7 +616,7 @@ void KZGlobalService::WS_InitiateHandshake()
 	KZGlobalService::socket->SendMessage(std::move(helloMessage));
 }
 
-bool KZGlobalService::WS_CompleteHandshake(KZWebSocket::Message &&receivedMessage)
+bool KZGlobalService::CompleteWebSocketHandshake(KZWebSocket::Message &&receivedMessage)
 {
 	if (receivedMessage.id != KZGlobalService::socketHandshakeState.helloMessageID)
 	{

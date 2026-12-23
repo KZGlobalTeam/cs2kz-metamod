@@ -541,20 +541,20 @@ private:
 	/**
 	 * Helper function called by `OnWebSocketMessage()` if we get an `Open` message.
 	 */
-	static void WS_OnOpenMessage();
+	static void OnWebSocketOpenMessage();
 
 	/**
 	 * Helper function called by `OnWebSocketMessage()` if we get a `Close` message.
 	 */
-	static void WS_OnCloseMessage(const ix::WebSocketCloseInfo &);
+	static void OnWebSocketCloseMessage(const ix::WebSocketCloseInfo &);
 
 	/**
 	 * Helper function called by `OnWebSocketMessage()` if we get an `Error` message.
 	 */
-	static void WS_OnErrorMessage(const ix::WebSocketErrorInfo &);
+	static void OnWebSocketErrorMessage(const ix::WebSocketErrorInfo &);
 
-	static void WS_InitiateHandshake();
-	static bool WS_CompleteHandshake(KZWebSocket::Message &&helloAckMessage);
+	static void InitiateWebSocketHandshake();
+	static bool CompleteWebSocketHandshake(KZWebSocket::Message &&helloAckMessage);
 
 	/**
 	 * Sends a message to the API.
