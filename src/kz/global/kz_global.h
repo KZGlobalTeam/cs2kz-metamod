@@ -23,21 +23,21 @@ public:
 
 	struct PlayerIdentifier
 	{
-		inline static PlayerIdentifier SteamID(u64 steamID)
+		static PlayerIdentifier SteamID(u64 steamID)
 		{
 			PlayerIdentifier identifier;
 			identifier.value = std::to_string(steamID);
 			return identifier;
 		}
 
-		inline static PlayerIdentifier Name(std::string_view name)
+		static PlayerIdentifier Name(std::string_view name)
 		{
 			PlayerIdentifier identifier;
 			identifier.value = name;
 			return identifier;
 		}
 
-		inline std::string_view Value() const
+		std::string_view Value() const
 		{
 			return this->value;
 		}
@@ -201,7 +201,7 @@ public:
 	class MessageCallback : public MessageCallbackErased
 	{
 	protected:
-		inline virtual void OnResponse(const KZWebSocket::Message &message) override
+		virtual void OnResponse(const KZWebSocket::Message &message) override
 		{
 			if (message.tag == "error")
 			{
@@ -235,23 +235,23 @@ public:
 			}
 		}
 
-		inline virtual void OnCancelled(const std::string &messageID, CancelReason reason) override
+		virtual void OnCancelled(const std::string &messageID, CancelReason reason) override
 		{
 			this->OnCancelled();
 		}
 
 		virtual void OnSuccess(Data &&messageData) = 0;
 
-		inline virtual void OnError(const KZ::api::messages::Error &error)
+		virtual void OnError(const KZ::api::messages::Error &error)
 		{
 			KZ_LOG_WARN(LogChannel::Global, "Received error response to WebSocket message: %s\n", error.message.c_str());
 		}
 
-		inline virtual void OnCancelled() {}
+		virtual void OnCancelled() {}
 	};
 
 	template<typename F>
-	inline static auto WithCurrentMap(F &&f)
+	static auto WithCurrentMap(F &&f)
 	{
 		std::scoped_lock _guard(currentMap.mutex);
 		const std::optional<KZ::api::Map> &mapInfo = currentMap.info;
@@ -272,7 +272,7 @@ public:
 	}
 
 	template<typename F>
-	inline static auto WithGlobalModes(F &&f)
+	static auto WithGlobalModes(F &&f)
 	{
 		std::scoped_lock _guard(globalModes.mutex);
 		const GlobalModeChecksums &checksums = globalModes.checksums;
@@ -280,7 +280,7 @@ public:
 	}
 
 	template<typename F>
-	inline static auto WithGlobalStyles(F &&f)
+	static auto WithGlobalStyles(F &&f)
 	{
 		std::scoped_lock _guard(globalStyles.mutex);
 		const std::vector<GlobalStyleChecksum> &checksums = globalStyles.checksums;
@@ -321,7 +321,7 @@ public:
 		bool modeGlobal = false;
 		bool stylesGlobal = false;
 
-		inline bool RunsGlobal() const
+		bool RunsGlobal() const
 		{
 			return this->serverConnected && this->mapGlobal && this->playerGlobal && this->modeGlobal && this->stylesGlobal;
 		}
@@ -343,7 +343,7 @@ public:
 	};
 
 	template<typename CB>
-	inline static bool QueryPB(const QueryPBParams &params, CB &&callback)
+	static bool QueryPB(const QueryPBParams &params, CB &&callback)
 	{
 		if (!IsAvailable())
 		{
@@ -505,12 +505,12 @@ public:
 
 	static bool GetApiUrl(std::string &);
 
-	inline static bool IsAvailable()
+	static bool IsAvailable()
 	{
 		return state.load() == State::HandshakeCompleted;
 	}
 
-	inline static bool MayBecomeAvailable()
+	static bool MayBecomeAvailable()
 	{
 		return state.load() != State::Disconnected;
 	}
@@ -525,7 +525,7 @@ public:
 	/**
 	 * Whether the player is globally banned.
 	 */
-	inline bool IsBanned() const
+	bool IsBanned() const
 	{
 		return this->playerInfo.isBanned;
 	}
@@ -561,7 +561,7 @@ private:
 	 * Sends a message to the API.
 	 */
 	template<typename T>
-	inline static bool SendMessageToAPI(const T &data)
+	static bool SendMessageToAPI(const T &data)
 	{
 		if (!KZGlobalService::socket || (!KZGlobalService::socket->IsConnected() && KZGlobalService::socket->MayReconnect()))
 		{
@@ -572,7 +572,7 @@ private:
 	}
 
 	template<typename T, typename CB>
-	inline static bool SendMessageToAPI(const T &data, CB &&callback)
+	static bool SendMessageToAPI(const T &data, CB &&callback)
 	{
 		if (!KZGlobalService::socket || (!KZGlobalService::socket->IsConnected() && KZGlobalService::socket->MayReconnect()))
 		{
@@ -606,7 +606,7 @@ private:
 	{
 		std::string sentMapName;
 
-		inline OnMapInfo(const std::string &sentMapName) : sentMapName(sentMapName) {}
+		OnMapInfo(const std::string &sentMapName) : sentMapName(sentMapName) {}
 
 		virtual void OnSuccess(KZ::api::messages::MapInfo &&) override;
 	};
@@ -615,7 +615,7 @@ private:
 	{
 		u64 steamID;
 
-		inline OnPlayerJoinAck(u64 steamID) : steamID(steamID) {}
+		OnPlayerJoinAck(u64 steamID) : steamID(steamID) {}
 
 		virtual void OnSuccess(KZ::api::messages::PlayerJoinAck &&) override;
 	};
@@ -629,7 +629,7 @@ private:
 	{
 		u64 steamID;
 
-		inline OnPlayerRecords(u64 steamID) : steamID(steamID) {}
+		OnPlayerRecords(u64 steamID) : steamID(steamID) {}
 
 		virtual void OnSuccess(KZ::api::messages::PlayerRecords &&) override;
 	};
