@@ -551,7 +551,7 @@ void KZGlobalService::WS_OnCloseMessage(const ix::WebSocketCloseInfo &info)
 		case 1008 /* POLICY VIOLATION */:
 		{
 			// These can be spurious.
-			if ((info.reason.find("timeout") != -1) || (info.reason.find("already connected") != -1))
+			if ((info.reason.find("timeout") != info.reason.npos) || (info.reason.find("already connected") != info.reason.npos))
 			{
 				KZGlobalService::socket->EnableAutomaticReconnection();
 			}
