@@ -270,6 +270,11 @@ void RunSubmission::SubmitGlobal()
 			}
 			break;
 		}
+		case KZGlobalService::SubmitRecordResult::QueuedAndWillProbablyBeSentVerySoon:
+		{
+			this->global = true;
+			break;
+		}
 	}
 }
 

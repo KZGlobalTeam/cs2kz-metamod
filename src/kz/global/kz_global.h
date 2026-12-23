@@ -454,6 +454,11 @@ public:
 		 * We queued up the record to be submitted as soon as possible.
 		 */
 		Queued,
+
+		/**
+		 * We queued up the record to be submitted as soon as possible, and it's likely that it will actually get sent reasonably soon.
+		 */
+		QueuedAndWillProbablyBeSentVerySoon
 	};
 
 	template<typename CB>
@@ -485,13 +490,19 @@ public:
 		message.time = data.time;
 		message.metadata = data.metadata;
 
-		if (SendMessageToAPI(message, std::forward<CB>(callback)))
+		SendMessageToAPI(message, std::forward<CB>(callback));
+
+		switch (KZGlobalService::state.load())
 		{
-			return SubmitRecordResult::Queued;
-		}
-		else
-		{
-			return SubmitRecordResult::NotConnected;
+			case State::Configured:
+				return SubmitRecordResult::Queued;
+
+			case State::Connecting: /* fallthrough */
+			case State::Connected:
+				return SubmitRecordResult::QueuedAndWillProbablyBeSentVerySoon;
+
+			default:
+				return SubmitRecordResult::NotConnected;
 		}
 	}
 
