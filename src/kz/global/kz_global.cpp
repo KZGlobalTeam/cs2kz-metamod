@@ -166,6 +166,7 @@ void KZGlobalService::Init()
 
 	if (!ConfigureWebSocket(socket))
 	{
+		KZGlobalService::state.store(State::Disconnected);
 		return;
 	}
 
