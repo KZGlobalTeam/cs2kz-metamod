@@ -237,6 +237,7 @@ public:
 
 		virtual void OnCancelled(const std::string &messageID, CancelReason reason) override
 		{
+			MessageCallbackErased::OnCancelled(messageID, reason);
 			this->OnCancelled();
 		}
 
