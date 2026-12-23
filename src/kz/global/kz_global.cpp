@@ -555,6 +555,7 @@ void KZGlobalService::OnWebSocketCloseMessage(const ix::WebSocketCloseInfo &info
 			if ((info.reason.find("timeout") != info.reason.npos) || (info.reason.find("already connected") != info.reason.npos))
 			{
 				KZGlobalService::socket->EnableAutomaticReconnection();
+				KZGlobalService::socket->SetMinWaitBetweenReconnectionRetries(std::chrono::seconds(5));
 			}
 		}
 		break;

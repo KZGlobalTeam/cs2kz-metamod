@@ -1,6 +1,7 @@
 #pragma once
 
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <limits>
 #include <memory>
@@ -69,6 +70,32 @@ public:
 		bool MayReconnect();
 
 		bool EnableAutomaticReconnection();
+
+		template<typename Rep, typename Period>
+		bool SetMaxWaitBetweenReconnectionRetries(std::chrono::duration<Rep, Period> duration)
+		{
+			if (std::shared_ptr<KZWebSocket> socket = this->socket.lock())
+			{
+				socket->socket.setMaxWaitBetweenReconnectionRetries(
+					std::chrono::duration_cast<std::chrono::milliseconds, Rep, Period>(duration).count());
+				return true;
+			}
+
+			return false;
+		}
+
+		template<typename Rep, typename Period>
+		bool SetMinWaitBetweenReconnectionRetries(std::chrono::duration<Rep, Period> duration)
+		{
+			if (std::shared_ptr<KZWebSocket> socket = this->socket.lock())
+			{
+				socket->socket.setMinWaitBetweenReconnectionRetries(
+					std::chrono::duration_cast<std::chrono::milliseconds, Rep, Period>(duration).count());
+				return true;
+			}
+
+			return false;
+		}
 
 		/**
 		 * Receives up to `limit` messages into the given buffer.
