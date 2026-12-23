@@ -484,13 +484,14 @@ public:
 		message.time = data.time;
 		message.metadata = data.metadata;
 
-		if (KZGlobalService::state.load() == State::Disconnected)
+		if (SendMessageToAPI(message, std::forward<CB>(callback)))
+		{
+			return SubmitRecordResult::Queued;
+		}
+		else
 		{
 			return SubmitRecordResult::NotConnected;
 		}
-
-		SendMessageToAPI(message, std::forward<CB>(callback));
-		return SubmitRecordResult::Queued;
 	}
 
 	static void SubmitBan(u64 steamID, std::string reason, std::string details);
