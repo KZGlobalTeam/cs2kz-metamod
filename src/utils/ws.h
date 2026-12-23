@@ -75,7 +75,7 @@ public:
 		 *
 		 * Returns how many messages have been received.
 		 */
-		size_t ReceiveMessages(std::vector<Message> &buf, size_t limit = std::numeric_limits<size_t>::max());
+		size_t ReceiveMessages(std::vector<Message> &buf, size_t limit = (std::numeric_limits<size_t>::max)());
 
 		/**
 		 * Enqueues a message to be sent as soon as possible.
