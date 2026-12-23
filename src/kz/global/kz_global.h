@@ -267,7 +267,7 @@ public:
 		}
 		else
 		{
-			static_assert(false && "function must be invocable with `const std::optional<KZ::api::Map> &`");
+			static_assert(false, "function must be invocable with `const std::optional<KZ::api::Map> &`");
 		}
 	}
 
