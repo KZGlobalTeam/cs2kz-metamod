@@ -1728,14 +1728,35 @@ void hooks::RemoveEntityHooks(CBaseEntity *entity)
 
 void EntListener::OnEntityCreated(CEntityInstance *pEntity) {}
 
+static_global CConVar<bool>
+	kz_transmit_triggers("kz_transmit_triggers", FCVAR_NONE,
+						 "Clear EF_NODRAW on trigger_multiple entities on dedicated servers (evaluated when entities spawn / on round restart).",
+						 true);
+static_global CConVarRef<bool> svCheats("sv_cheats");
+
+static_function bool ShouldTransmitTriggerMultiple()
+{
+	// Evaluated at entity spawn; changing kz_transmit_triggers or sv_cheats takes effect when entities spawn / on round restart.
+	if (!interfaces::pEngine || !interfaces::pEngine->IsDedicatedServer() || kz_transmit_triggers.Get())
+	{
+		return true;
+	}
+	return svCheats.IsValidRef() && svCheats.IsConVarDataAvailable() && svCheats.Get();
+}
+
 void EntListener::OnEntitySpawned(CEntityInstance *pEntity)
 {
-	if (KZTriggerService::IsValidTrigger(static_cast<CBaseEntity *>(pEntity)))
+	CBaseEntity *entity = static_cast<CBaseEntity *>(pEntity);
+	if (KZTriggerService::IsValidTrigger(entity))
 	{
-		CBaseTrigger *trigger = static_cast<CBaseTrigger *>(pEntity);
-		trigger->m_fEffects() &= ~EF_NODRAW;
-		hooks::AddEntityHooks(static_cast<CBaseEntity *>(pEntity));
-		KZ::mapapi::CheckEndTimerTrigger((CBaseTrigger *)pEntity);
+		CBaseTrigger *trigger = static_cast<CBaseTrigger *>(entity);
+		const char *classname = entity->GetClassname();
+		if (!classname || !KZ_STREQI(classname, "trigger_multiple") || ShouldTransmitTriggerMultiple())
+		{
+			trigger->m_fEffects() &= ~EF_NODRAW;
+		}
+		hooks::AddEntityHooks(entity);
+		KZ::mapapi::CheckEndTimerTrigger(trigger);
 	}
 }
 
