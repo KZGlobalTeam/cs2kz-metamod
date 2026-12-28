@@ -33,6 +33,7 @@
 #include "kz/option/pref_registry.h"
 #include "kz/language/kz_language.h"
 #include "kz/mappingapi/kz_mappingapi.h"
+#include "kz/debugdraw/debug_mesh.h"
 #include "kz/global/kz_global.h"
 #include "kz/beam/kz_beam.h"
 #include "kz/pistol/kz_pistol.h"
@@ -152,6 +153,7 @@ bool KZPlugin::Unload(char *error, size_t maxlen)
 	KZQuietService::Cleanup();
 	KZ::pubapi::Shutdown();
 	KZ::misc::UnrestrictTimeLimit();
+	KZ::debugmesh::ClearAll();
 	KZRecordingService::Shutdown();
 	AsyncFileIO::Cleanup();
 	KZRacingService::Cleanup();
@@ -212,6 +214,11 @@ void KZPlugin::OnLevelInit(char const *pMapName, char const *pMapEntities, char 
 {
 	KZProgressService::OnMapChange();
 	m_sCurrentMap = pMapName;
+}
+
+void KZPlugin::OnLevelShutdown()
+{
+	KZ::debugmesh::ClearAll();
 }
 
 void KZPlugin::AddonInit()

@@ -333,6 +333,21 @@
 				"windows"		"48 83 EC ?? F3 0F 10 81 ?? ?? ?? ?? 0F 2E 05"
 				"linux"			"F3 0F 10 05 ?? ?? ?? ?? 0F 2E 87 ?? ?? ?? ?? 7A ?? 74 ?? 48 8B 47"
 			}
+			// The entries below are only for drawing triggers, player clips and collision on listen servers.
+			// Check for "CreatePhysicsBodySceneObject(" on Windows, "CreatePhysicsBodySceneObject Job" on Linux
+			"CreatePhysicsBodySceneObject"
+			{
+				"library"		"vphysics2"
+				"windows"		"48 8B C4 48 89 50 10 55 53 57 41 54 41 56 48 8D A8 38 FF FF FF 48 81 EC A0 01 00 00"
+				"linux"			"55 48 89 E5 41 57 4C 63 FA 41 56 45 31 F6 41 55 41 54 53 31 DB 48 81 EC A8 02 00 00"
+			}
+			// The global read by the physics world listener of CPhysicsGameSystem, right before it adds or removes the debug scene world
+			"LoopModeGame"
+			{
+				"library"		"server"
+				"windows"		"48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 10 48 85 C0 74 ?? 48 8B C8 4C 8B 00 48 8B 53 20"
+				"linux"			"48 8D 05 ?? ?? ?? ?? 48 8B 38 48 8B 07 FF 10 48 89 C7 48 85 C0 74 ?? 80 7B 28 00 48 8B 00 48 8B 73 20"
+			}
 		}
 		"Offsets"
 		{
@@ -435,6 +450,18 @@
 				"windows"		"2"
 				"linux"			"3"
 			}
+			// Check for debugoverlay_show_text_outline
+			"DebugText"
+			{
+				"windows"		"21"
+				"linux"			"34"
+			}
+			// In DebugDrawMesh, offset used when solid=false
+			"DebugLine"
+			{
+				"windows"		"57"
+				"linux"			"55"
+			}
 			// CCSPlayer_MovementServices
 			// Check for sv_runcmds
 			"PlayerRunCommand"
@@ -447,6 +474,36 @@
 			{
 				"windows"		"38"
 				"linux"			"39"
+			}
+			// The entries below are only for drawing triggers, player clips and collision on listen servers.
+			// CSceneSystem
+			"CreateSceneWorld"
+			{
+				"windows"		"44"
+				"linux"			"44"
+			}
+			// Check for "CSceneSystem::DeleteSceneObject"
+			"DeleteSceneObject"
+			{
+				"windows"		"16"
+				"linux"			"16"
+			}
+			// CRenderingWorldSession, called right after the LoopModeGame signature. The next one removes the world.
+			"AddWorldToRenderingSession"
+			{
+				"windows"		"9"
+				"linux"			"9"
+			}
+			// Written to the object that CreatePhysicsBodySceneObject returns, right after the call. The color is three bytes, the alpha is a float.
+			"SceneObjectColor"
+			{
+				"windows"		"148"
+				"linux"			"132"
+			}
+			"SceneObjectAlpha"
+			{
+				"windows"		"116"
+				"linux"			"100"
 			}
 		}
 	}

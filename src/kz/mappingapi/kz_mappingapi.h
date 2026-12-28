@@ -203,6 +203,8 @@ namespace KZ::mapapi
 	const KZCourseDescriptor *GetCourseDescriptorFromTrigger(CBaseTrigger *trigger);
 	const KZCourseDescriptor *GetCourseDescriptorFromTrigger(const KzTrigger *trigger);
 
+	const char *GetTriggerTypeName(KzTriggerType type);
+
 	inline bool IsBhopTrigger(KzTriggerType triggerType)
 	{
 		return triggerType == KZTRIGGER_MULTI_BHOP || triggerType == KZTRIGGER_SINGLE_BHOP || triggerType == KZTRIGGER_SEQUENTIAL_BHOP;

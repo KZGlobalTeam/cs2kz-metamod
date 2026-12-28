@@ -1,4 +1,5 @@
 #pragma once
+#include "gametrace.h"
 #include "utils/schema.h"
 
 class CBaseModelEntity;
@@ -11,6 +12,12 @@ struct VPhysicsCollisionAttribute_t
 	SCHEMA_FIELD(uint64, m_nInteractsAs)
 	SCHEMA_FIELD(uint64, m_nInteractsWith)
 	SCHEMA_FIELD(uint16, m_nHierarchyId)
+
+	// The fields have the same layout, the game also passes them to the physics system like this.
+	const RnCollisionAttr_t &GetAttributes()
+	{
+		return *reinterpret_cast<const RnCollisionAttr_t *>(&m_nInteractsAs());
+	}
 };
 
 class CCollisionProperty

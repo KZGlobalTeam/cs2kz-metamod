@@ -3,13 +3,11 @@
 #include "utils/hooks.h"
 #include "utils/addresses.h"
 #include "utils/simplecmds.h"
-#include "utils/gamesystem.h"
 #include "utils/gameconfig.h"
 #include "utils/ctimer.h"
 
 #include "entityclass.h"
 #include "spawngroupmgrgamesystem.h"
-#include "steam/steam_gameserver.h"
 #include "tier0/buffer_string.h"
 #include "engine2/igameeventsystem.h"
 #include "engine2/gamesessionconfiguration.h"
@@ -30,7 +28,6 @@
 #include "kz/progress/kz_progress.h"
 #include "kz/jumpstats/kz_jumpstats.h"
 #include "kz/option/kz_option.h"
-#include "kz/option/pref_registry.h"
 #include "kz/paint/kz_paint.h"
 #include "kz/quiet/kz_quiet.h"
 #include "kz/timer/kz_timer.h"
@@ -40,9 +37,9 @@
 #include "kz/trigger/kz_trigger.h"
 #include "kz/db/kz_db.h"
 #include "kz/mappingapi/kz_mappingapi.h"
+#include "kz/debugdraw/kz_debugdraw.h"
 #include "kz/global/kz_global.h"
 #include "kz/profile/kz_profile.h"
-#include "kz/pistol/kz_pistol.h"
 #include "kz/recording/kz_recording.h"
 #include "kz/replays/kz_replaysystem.h"
 #include "kz/racing/kz_racing.h"
@@ -70,8 +67,6 @@ class EntListener : public IEntityListener
 	virtual void OnEntitySpawned(CEntityInstance *pEntity);
 	virtual void OnEntityDeleted(CEntityInstance *pEntity);
 } entityListener;
-
-static_global bool ignoreTouchEvent {};
 
 static MovementPlayerManager *playerManager;
 
@@ -604,6 +599,7 @@ static KHook::Return<bool> ActivateServerPost(CNetworkGameServerBase *pThis)
 
 	RunSubmission::OnMapChange();
 	KZ::misc::OnActivateServer();
+	KZ::debugdraw::OnActivateServer();
 	KZDatabaseService::SetupMap();
 	// Leaderboards may have changed since the last map.
 	KZ::replaysystem::RequestDatabaseChecks();
@@ -834,7 +830,7 @@ static KHook::Function<bool, const void *, const Ray_t &, const Vector &, const 
 static KHook::Return<void> CPhysicsGameSystemFrameBoundaryPost(void *pThis)
 {
 	VPROF_BUDGET(__func__, "CS2KZ");
-	KZ::misc::OnPhysicsGameSystemFrameBoundary(pThis);
+	KZ::debugdraw::OnPhysicsGameSystemFrameBoundary(pThis);
 	return {KHook::Action::Ignore};
 }
 

@@ -320,7 +320,6 @@ namespace KZ
 		void InitTimeLimit();
 		void EnforceTimeLimit();
 		void UnrestrictTimeLimit();
-		void OnPhysicsGameSystemFrameBoundary(void *pThis);
 		void HandleTeleportToCourse(KZPlayer *player, const CCommand *args);
 		// Teleports the player to the custom start position if `startPosCourse` is null.
 		void TeleportToCourse(KZPlayer *player, const KZCourseDescriptor *startPosCourse);

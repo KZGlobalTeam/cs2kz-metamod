@@ -66,6 +66,7 @@ public:
 	virtual void OnPluginUnload(PluginId id) override;
 	virtual void OnLevelInit(char const *pMapName, char const *pMapEntities, char const *pOldLevel, char const *pLandmarkName, bool loadGame,
 							 bool background) override;
+	virtual void OnLevelShutdown() override;
 
 	bool simulatingPhysics = false;
 	CGlobalVars serverGlobals;

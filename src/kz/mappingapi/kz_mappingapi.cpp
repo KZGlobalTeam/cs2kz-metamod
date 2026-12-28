@@ -55,9 +55,9 @@ static_global struct
 static_global CTimer<> *g_errorTimer;
 static_global const char *g_errorPrefix = "{darkred} ERROR: ";
 static_global const char *g_warningPrefix = "{gold} WARNING: ";
-static_global const char *g_triggerNames[] = {"Disabled",   "Modifier",   "Reset Checkpoints", "Single Bhop Reset", "Antibhop",
-											  "Start zone", "End zone",   "Split zone",        "Checkpoint zone",   "Stage zone",
-											  "Teleport",   "Multi bhop", "Single bhop",       "Sequential bhop"};
+static_global const char *g_triggerNames[KZTRIGGER_COUNT] = {"Disabled",   "Modifier",   "Reset Checkpoints", "Single Bhop Reset", "Antibhop",
+															 "Start zone", "End zone",   "Split zone",        "Checkpoint zone",   "Stage zone",
+															 "Teleport",   "Multi bhop", "Single bhop",       "Sequential bhop",   "Push"};
 
 static_function MappingInterface g_mappingInterface;
 
@@ -806,6 +806,11 @@ const KZCourseDescriptor *KZ::mapapi::GetCourseDescriptorFromTrigger(CBaseTrigge
 		return nullptr;
 	}
 	return KZ::mapapi::GetCourseDescriptorFromTrigger(kzTrigger);
+}
+
+const char *KZ::mapapi::GetTriggerTypeName(KzTriggerType type)
+{
+	return g_triggerNames[type];
 }
 
 const KZCourseDescriptor *KZ::mapapi::GetCourseDescriptorFromTrigger(const KzTrigger *trigger)
