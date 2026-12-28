@@ -1728,8 +1728,6 @@ void EntListener::OnEntitySpawned(CEntityInstance *pEntity)
 {
 	if (KZTriggerService::IsValidTrigger(static_cast<CBaseEntity *>(pEntity)))
 	{
-		CBaseTrigger *trigger = static_cast<CBaseTrigger *>(pEntity);
-		trigger->m_fEffects() &= ~EF_NODRAW;
 		hooks::AddEntityHooks(static_cast<CBaseEntity *>(pEntity));
 		KZ::mapapi::CheckEndTimerTrigger((CBaseTrigger *)pEntity);
 	}
