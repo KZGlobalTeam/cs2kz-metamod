@@ -312,6 +312,11 @@ public:
 	// The order is the order the player enabled the styles in and it shifts when they add or remove one.
 	// An index is not a stable identifier for a style but the short name is.
 	virtual bool GetStyle(int slot, int index, KZStyleInfo *out) = 0;
+
+	// ============================== Language ============================
+
+	// The language code CS2KZ uses for this player (e.g. "en"), falls back to cl_language if they never picked one.
+	virtual const char *GetPreferredLanguage(int slot) = 0;
 };
 
 #endif // _INCLUDE_ICS2KZ_H_

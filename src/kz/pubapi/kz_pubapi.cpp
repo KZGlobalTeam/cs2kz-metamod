@@ -4,6 +4,7 @@
 #include "kz/anticheat/kz_anticheat.h"
 #include "kz/checkpoint/kz_checkpoint.h"
 #include "kz/hud/kz_hud.h"
+#include "kz/language/kz_language.h"
 #include "kz/mappingapi/kz_mappingapi.h"
 #include "kz/mode/kz_mode.h"
 #include "kz/profile/kz_profile.h"
@@ -535,6 +536,12 @@ public:
 
 		*out = info;
 		return true;
+	}
+
+	virtual const char *GetPreferredLanguage(int slot) override
+	{
+		KZPlayer *player = ResolveSlot(slot);
+		return player && player->languageService ? player->languageService->GetLanguage() : "";
 	}
 
 private:
