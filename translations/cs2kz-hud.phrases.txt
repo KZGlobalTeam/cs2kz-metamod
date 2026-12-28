@@ -656,7 +656,7 @@
 	"HUD - Course All"
 	{
 		"en"		"All"
-		"chi"		"全部"
+		"chi"		"总体"
 		"zho"		"全部"
 		"ua"		"Всі"
 		"ru"		"Все"
@@ -693,7 +693,7 @@
 	{
 		"#format"	"name:s"
 		"en"		"by {name}"
-		"chi"		"作者 {name}"
+		"chi"		"由 {name} 保持"
 		"zho"		"由 {name} 創下"
 		"ua"		"від {name}"
 		"ru"		"от {name}"
