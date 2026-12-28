@@ -254,6 +254,7 @@ void KZTriggerService::OnMappingApiTriggerStartTouchPost(TriggerTouchTracker tra
 
 		case KZTRIGGER_ZONE_START:
 		{
+			this->saveDestination.clear();
 			this->player->checkpointService->ResetCheckpoints();
 			this->player->timerService->StartZoneStartTouch(course);
 		}
@@ -324,6 +325,12 @@ void KZTriggerService::OnMappingApiTriggerTouchPost(TriggerTouchTracker tracker)
 		case KZTRIGGER_PUSH:
 		{
 			this->TouchPushTrigger(tracker);
+		}
+		break;
+		case KZTRIGGER_SAVE_ZONE:
+		{
+			// Every touch counts because a start zone on the same platform might clear the save after the first one.
+			this->saveDestination = tracker.kzTrigger->save.destination;
 		}
 		break;
 	}

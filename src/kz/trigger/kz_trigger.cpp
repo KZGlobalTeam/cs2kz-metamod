@@ -21,6 +21,7 @@ void KZTriggerService::Reset()
 	this->lastTouchedSingleBhop = {};
 	this->bhopTouchCount = {};
 	this->lastTouchedSequentialBhops = {};
+	this->saveDestination.clear();
 	this->pushEvents.clear();
 	this->slideApplied = {};
 	this->antiBhopApplied = {};

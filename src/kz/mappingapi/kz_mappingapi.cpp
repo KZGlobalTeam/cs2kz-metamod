@@ -55,9 +55,9 @@ static_global struct
 static_global CTimer<> *g_errorTimer;
 static_global const char *g_errorPrefix = "{darkred} ERROR: ";
 static_global const char *g_warningPrefix = "{gold} WARNING: ";
-static_global const char *g_triggerNames[KZTRIGGER_COUNT] = {"Disabled",   "Modifier",   "Reset Checkpoints", "Single Bhop Reset", "Antibhop",
-															 "Start zone", "End zone",   "Split zone",        "Checkpoint zone",   "Stage zone",
-															 "Teleport",   "Multi bhop", "Single bhop",       "Sequential bhop",   "Push"};
+static_global const char *g_triggerNames[KZTRIGGER_COUNT] = {
+	"Disabled",        "Modifier",   "Reset Checkpoints", "Single Bhop Reset", "Antibhop",    "Start zone",      "End zone", "Split zone",
+	"Checkpoint zone", "Stage zone", "Teleport",          "Multi bhop",        "Single bhop", "Sequential bhop", "Push",     "Save zone"};
 
 static_function MappingInterface g_mappingInterface;
 
@@ -328,6 +328,7 @@ static_function void Mapi_OnTriggerMultipleSpawn(const EntitySpawnInfo_t *info)
 			trigger.teleport.resetSpeed = ekv->GetBool("timer_teleport_reset_speed");
 			trigger.teleport.reorientPlayer = ekv->GetBool("timer_teleport_reorient_player");
 			trigger.teleport.relative = ekv->GetBool("timer_teleport_relative");
+			trigger.teleport.useSave = ekv->GetBool("timer_teleport_use_save");
 		}
 		break;
 		case KZTRIGGER_PUSH:
@@ -351,6 +352,18 @@ static_function void Mapi_OnTriggerMultipleSpawn(const EntitySpawnInfo_t *info)
 			trigger.push.pushConditions |= ekv->GetBool("timer_push_condition_attack") ? KzMapPush::KZ_PUSH_ATTACK : 0;
 			trigger.push.pushConditions |= ekv->GetBool("timer_push_condition_attack2") ? KzMapPush::KZ_PUSH_ATTACK2 : 0;
 			trigger.push.pushConditions |= ekv->GetBool("timer_push_condition_use") ? KzMapPush::KZ_PUSH_USE : 0;
+		}
+		break;
+		case KZTRIGGER_SAVE_ZONE:
+		{
+			const char *destination = ekv->GetString("timer_teleport_destination");
+			if (!destination || !destination[0])
+			{
+				Mapi_Error("Destination of %s trigger is empty! Hammer ID %i, origin (%.0f %.0f %.0f)", g_triggerNames[type], hammerId, origin.x,
+						   origin.y, origin.z);
+				return;
+			}
+			V_snprintf(trigger.save.destination, sizeof(trigger.save.destination), "%s", destination);
 		}
 		break;
 		case KZTRIGGER_DISABLED:

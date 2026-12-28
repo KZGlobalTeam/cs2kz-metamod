@@ -46,6 +46,8 @@ enum KzTriggerType
 	KZTRIGGER_SEQUENTIAL_BHOP,
 
 	KZTRIGGER_PUSH,
+
+	KZTRIGGER_SAVE_ZONE,
 	KZTRIGGER_COUNT,
 };
 
@@ -85,6 +87,8 @@ struct KzMapTeleport
 	bool resetSpeed;
 	bool reorientPlayer;
 	bool relative;
+	// Prefer the destination of the last touched save zone.
+	bool useSave;
 };
 
 // KZTRIGGER_PUSH
@@ -110,6 +114,12 @@ struct KzMapPush
 	bool cancelOnTeleport;
 	f32 cooldown;
 	f32 delay;
+};
+
+// KZTRIGGER_SAVE_ZONE
+struct KzMapSave
+{
+	char destination[128];
 };
 
 struct KZCourseDescriptor
@@ -184,6 +194,7 @@ struct KzTrigger
 		KzMapZone zone;
 		KzMapTeleport teleport;
 		KzMapPush push;
+		KzMapSave save;
 	};
 };
 

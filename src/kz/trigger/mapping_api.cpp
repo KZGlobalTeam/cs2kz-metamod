@@ -192,12 +192,17 @@ bool KZTriggerService::TouchTeleportTrigger(TriggerTouchTracker tracker)
 		return false;
 	}
 
-	CEntityHandle destinationHandle = GameEntitySystem()->FindFirstEntityHandleByName(tracker.kzTrigger->teleport.destination);
+	const char *destinationName = tracker.kzTrigger->teleport.destination;
+	if (tracker.kzTrigger->teleport.useSave && !this->saveDestination.empty())
+	{
+		destinationName = this->saveDestination.c_str();
+	}
+	CEntityHandle destinationHandle = GameEntitySystem()->FindFirstEntityHandleByName(destinationName);
 	CBaseEntity *destination = dynamic_cast<CBaseEntity *>(GameEntitySystem()->GetEntityInstance(destinationHandle));
 	if (!destinationHandle.IsValid() || !destination)
 	{
-		KZ_LOG_WARN(LogChannel::Trigger, "Invalid teleport destination \"%s\" on trigger with hammerID %i.\n",
-					tracker.kzTrigger->teleport.destination, tracker.kzTrigger->hammerId);
+		KZ_LOG_WARN(LogChannel::Trigger, "Invalid teleport destination \"%s\" on trigger with hammerID %i.\n", destinationName,
+					tracker.kzTrigger->hammerId);
 		return false;
 	}
 

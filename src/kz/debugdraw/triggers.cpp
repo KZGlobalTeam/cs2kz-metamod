@@ -82,6 +82,7 @@ CConVar<Color> kz_trigger_multiple_colors[KZTRIGGER_COUNT] =
 	{"kz_trigger_mappingapi_single_bhop_color", FCVAR_NONE, "Color of Mapping API's Single Bhop trigger (rgba) drawn by kz_showtriggers.", Color(31, 107, 255, 0x80), OnTriggerCvarChanged<Color>},
 	{"kz_trigger_mappingapi_sequential_bhop_color", FCVAR_NONE, "Color of Mapping API's Sequential Bhop trigger (rgba) drawn by kz_showtriggers.", Color(196, 84, 214, 0x80), OnTriggerCvarChanged<Color>},
 	{"kz_trigger_mappingapi_push_color", FCVAR_NONE, "Color of Mapping API's Push trigger (rgba) drawn by kz_showtriggers.", Color(155, 255, 0, 0x80), OnTriggerCvarChanged<Color>},
+	{"kz_trigger_mappingapi_save_zone_color", FCVAR_NONE, "Color of Mapping API's Save Zone trigger (rgba) drawn by kz_showtriggers.", Color(160, 110, 60, 0x80), OnTriggerCvarChanged<Color>},
 };
 
 // clang-format on
@@ -135,6 +136,10 @@ static_function const char *GetTriggerDestinationName(CBaseTrigger *trigger, con
 	if (kzTrigger && (KZ::mapapi::IsTeleportTrigger(kzTrigger->type) || KZ::mapapi::IsBhopTrigger(kzTrigger->type)))
 	{
 		return kzTrigger->teleport.destination;
+	}
+	if (kzTrigger && kzTrigger->type == KZTRIGGER_SAVE_ZONE)
+	{
+		return kzTrigger->save.destination;
 	}
 	if (KZ_STREQI(trigger->GetClassname(), "trigger_teleport"))
 	{
@@ -223,6 +228,7 @@ static_function std::vector<std::string> GetTriggerInfoLines(CBaseTrigger *trigg
 			{
 				const KzMapTeleport &teleport = kzTrigger->teleport;
 				lines.push_back(tfm::format("Destination: %s", teleport.destination));
+				lines.push_back(tfm::format("Use save: %s", yesNo(teleport.useSave)));
 				lines.push_back(tfm::format("Delay: %.2f", teleport.delay));
 				lines.push_back(tfm::format("Use destination angles: %s", yesNo(teleport.useDestinationAngles)));
 				lines.push_back(tfm::format("Reset speed: %s", yesNo(teleport.resetSpeed)));
@@ -249,6 +255,11 @@ static_function std::vector<std::string> GetTriggerInfoLines(CBaseTrigger *trigg
 				lines.push_back(tfm::format("Cancel on teleport: %s", yesNo(push.cancelOnTeleport)));
 				lines.push_back(tfm::format("Cooldown: %.2f", push.cooldown));
 				lines.push_back(tfm::format("Delay: %.2f", push.delay));
+				break;
+			}
+			case KZTRIGGER_SAVE_ZONE:
+			{
+				lines.push_back(tfm::format("Destination: %s", kzTrigger->save.destination));
 				break;
 			}
 			default:

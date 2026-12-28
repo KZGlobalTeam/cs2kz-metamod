@@ -120,6 +120,9 @@ private:
 	static constexpr size_t maxSequentialBhops = 64;
 	std::deque<CEntityHandle> lastTouchedSequentialBhops;
 
+	// Destination of the last touched save zone, empty if there is none.
+	std::string saveDestination;
+
 	void TouchModifierTrigger(TriggerTouchTracker tracker);
 	void TouchAntibhopTrigger(TriggerTouchTracker tracker);
 	bool TouchTeleportTrigger(TriggerTouchTracker tracker);
