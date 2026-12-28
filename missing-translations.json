@@ -1,9 +1,9 @@
 {
   "summary": {
     "total_languages": 15,
-    "total_phrases": 1272,
-    "phrases_with_missing": 1054,
-    "total_missing_entries": 8301,
+    "total_phrases": 1276,
+    "phrases_with_missing": 1058,
+    "total_missing_entries": 8357,
     "all_languages": [
       "chi",
       "de",
@@ -59,10 +59,34 @@
   "languages": {
     "chi": {
       "name": "schinese",
-      "coverage_percent": 99.76,
+      "coverage_percent": 99.45,
       "translated": 1269,
-      "missing": 3,
+      "missing": 7,
       "missing_phrases": [
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
+        },
         {
           "file": "translations/cs2kz-tips.phrases.txt",
           "phrase": "Welcome - Mode Later",
@@ -95,9 +119,9 @@
     },
     "de": {
       "name": "german",
-      "coverage_percent": 40.96,
+      "coverage_percent": 40.83,
       "translated": 521,
-      "missing": 751,
+      "missing": 755,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -884,6 +908,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -4615,7 +4663,7 @@
     "en": {
       "name": "english",
       "coverage_percent": 100.0,
-      "translated": 1272,
+      "translated": 1276,
       "missing": 0,
       "missing_phrases": [],
       "menu": {
@@ -4626,9 +4674,9 @@
     },
     "es": {
       "name": "spanish",
-      "coverage_percent": 38.13,
+      "coverage_percent": 38.01,
       "translated": 485,
-      "missing": 787,
+      "missing": 791,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -5139,6 +5187,30 @@
           "phrase": "Courses - Workshop Approved",
           "line": 307,
           "english_text": "Workshop ID {id}, approved {date}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-goto.phrases.txt",
@@ -9361,9 +9433,9 @@
     },
     "fi": {
       "name": "finnish",
-      "coverage_percent": 18.47,
+      "coverage_percent": 18.42,
       "translated": 235,
-      "missing": 1037,
+      "missing": 1041,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -10666,6 +10738,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -15601,9 +15697,9 @@
     },
     "it": {
       "name": "italian",
-      "coverage_percent": 17.85,
+      "coverage_percent": 17.79,
       "translated": 227,
-      "missing": 1045,
+      "missing": 1049,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -16924,6 +17020,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -21889,9 +22009,9 @@
     },
     "ko": {
       "name": "koreana",
-      "coverage_percent": 51.49,
+      "coverage_percent": 51.33,
       "translated": 655,
-      "missing": 617,
+      "missing": 621,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -22390,6 +22510,30 @@
           "phrase": "Courses - Workshop Approved",
           "line": 307,
           "english_text": "Workshop ID {id}, approved {date}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-goto.phrases.txt",
@@ -25604,9 +25748,9 @@
     },
     "lv": {
       "name": "latvian",
-      "coverage_percent": 25.86,
+      "coverage_percent": 25.78,
       "translated": 329,
-      "missing": 943,
+      "missing": 947,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -26657,6 +26801,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -31275,10 +31443,35 @@
     },
     "nl": {
       "name": "dutch",
-      "coverage_percent": 100.0,
+      "coverage_percent": 99.69,
       "translated": 1272,
-      "missing": 0,
-      "missing_phrases": [],
+      "missing": 4,
+      "missing_phrases": [
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
+        }
+      ],
       "menu": {
         "file_exists": true,
         "missing_groups": [],
@@ -31287,9 +31480,9 @@
     },
     "pl": {
       "name": "polish",
-      "coverage_percent": 41.12,
+      "coverage_percent": 40.99,
       "translated": 523,
-      "missing": 749,
+      "missing": 753,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -32064,6 +32257,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -35794,9 +36011,9 @@
     },
     "ru": {
       "name": "russian",
-      "coverage_percent": 78.3,
+      "coverage_percent": 78.06,
       "translated": 996,
-      "missing": 276,
+      "missing": 280,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -36271,6 +36488,30 @@
           "phrase": "Courses - Workshop Approved",
           "line": 307,
           "english_text": "Workshop ID {id}, approved {date}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-goto.phrases.txt",
@@ -37463,9 +37704,9 @@
     },
     "sv": {
       "name": "swedish",
-      "coverage_percent": 30.9,
+      "coverage_percent": 30.8,
       "translated": 393,
-      "missing": 879,
+      "missing": 883,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -38348,6 +38589,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -42750,9 +43015,9 @@
     },
     "tr": {
       "name": "turkish",
-      "coverage_percent": 20.75,
+      "coverage_percent": 20.69,
       "translated": 264,
-      "missing": 1008,
+      "missing": 1012,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-anticheat.phrases.txt",
@@ -44013,6 +44278,30 @@
           "phrase": "Tier Info",
           "line": 395,
           "english_text": "{default}{course}{grey} ({purple}{state}{grey}) - Tier {yellow}{tier_nub}{grey}/{blue}{tier_pro}{grey}{description}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-fov.phrases.txt",
@@ -48816,10 +49105,34 @@
     },
     "ua": {
       "name": "ukrainian",
-      "coverage_percent": 99.76,
+      "coverage_percent": 99.45,
       "translated": 1269,
-      "missing": 3,
+      "missing": 7,
       "missing_phrases": [
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
+        },
         {
           "file": "translations/cs2kz-menu.phrases.txt",
           "phrase": "Prefs - Export Lines Note",
@@ -48847,9 +49160,9 @@
     },
     "zho": {
       "name": "tchinese",
-      "coverage_percent": 84.04,
+      "coverage_percent": 83.78,
       "translated": 1069,
-      "missing": 203,
+      "missing": 207,
       "missing_phrases": [
         {
           "file": "translations/cs2kz-commands.phrases.txt",
@@ -49000,6 +49313,30 @@
           "phrase": "Courses - Workshop Approved",
           "line": 307,
           "english_text": "Workshop ID {id}, approved {date}"
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console."
+        },
+        {
+          "file": "translations/cs2kz-debugdraw.phrases.txt",
+          "phrase": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden."
         },
         {
           "file": "translations/cs2kz-goto.phrases.txt",
@@ -55610,6 +55947,107 @@
             "pl",
             "sv",
             "tr"
+          ]
+        }
+      ]
+    },
+    "translations/cs2kz-debugdraw.phrases.txt": {
+      "phrases_with_missing": 4,
+      "phrases": [
+        {
+          "name": "Trigger Info - Not Found",
+          "line": 3,
+          "english_text": "{darkred}No trigger found where you are aiming.",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
+          ]
+        },
+        {
+          "name": "Trigger Info - Printed",
+          "line": 7,
+          "english_text": "{grey}Info for {default}{classname} #{index}{grey} printed to console.",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
+          ]
+        },
+        {
+          "name": "Trigger Info - Printed Multiple",
+          "line": 12,
+          "english_text": "{grey}Info for {default}{count}{grey} triggers printed to console.",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
+          ]
+        },
+        {
+          "name": "Trigger Info - Hidden",
+          "line": 17,
+          "english_text": "{grey}Trigger info hidden.",
+          "existing_languages": [
+            "en"
+          ],
+          "missing_languages": [
+            "chi",
+            "de",
+            "es",
+            "fi",
+            "it",
+            "ko",
+            "lv",
+            "nl",
+            "pl",
+            "ru",
+            "sv",
+            "tr",
+            "ua",
+            "zho"
           ]
         }
       ]

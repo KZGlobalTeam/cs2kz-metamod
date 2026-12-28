@@ -6,28 +6,28 @@ Generated for: /home/runner/work/cs2kz-metamod/cs2kz-metamod
 SUMMARY
 ----------------------------------------------------------------------
 Total languages: 15
-Total phrases: 1272
-Phrases with missing translations: 1054
-Total missing translation entries: 8301
+Total phrases: 1276
+Phrases with missing translations: 1058
+Total missing translation entries: 8357
 
 LANGUAGE COVERAGE (Phrases)
 ----------------------------------------------------------------------
 
-  chi (schinese)       [███████████████████░]  99.8% (1269/1272)
-  de (german)          [████████░░░░░░░░░░░░]  41.0% (521/1272)
-  en (english)         [████████████████████] 100.0% (1272/1272)
-  es (spanish)         [███████░░░░░░░░░░░░░]  38.1% (485/1272)
-  fi (finnish)         [███░░░░░░░░░░░░░░░░░]  18.5% (235/1272)
-  it (italian)         [███░░░░░░░░░░░░░░░░░]  17.8% (227/1272)
-  ko (koreana)         [██████████░░░░░░░░░░]  51.5% (655/1272)
-  lv (latvian)         [█████░░░░░░░░░░░░░░░]  25.9% (329/1272)
-  nl (dutch)           [████████████████████] 100.0% (1272/1272)
-  pl (polish)          [████████░░░░░░░░░░░░]  41.1% (523/1272)
-  ru (russian)         [███████████████░░░░░]  78.3% (996/1272)
-  sv (swedish)         [██████░░░░░░░░░░░░░░]  30.9% (393/1272)
-  tr (turkish)         [████░░░░░░░░░░░░░░░░]  20.8% (264/1272)
-  ua (ukrainian)       [███████████████████░]  99.8% (1269/1272)
-  zho (tchinese)       [████████████████░░░░]  84.0% (1069/1272)
+  chi (schinese)       [███████████████████░]  99.5% (1269/1276)
+  de (german)          [████████░░░░░░░░░░░░]  40.8% (521/1276)
+  en (english)         [████████████████████] 100.0% (1276/1276)
+  es (spanish)         [███████░░░░░░░░░░░░░]  38.0% (485/1276)
+  fi (finnish)         [███░░░░░░░░░░░░░░░░░]  18.4% (235/1276)
+  it (italian)         [███░░░░░░░░░░░░░░░░░]  17.8% (227/1276)
+  ko (koreana)         [██████████░░░░░░░░░░]  51.3% (655/1276)
+  lv (latvian)         [█████░░░░░░░░░░░░░░░]  25.8% (329/1276)
+  nl (dutch)           [███████████████████░]  99.7% (1272/1276)
+  pl (polish)          [████████░░░░░░░░░░░░]  41.0% (523/1276)
+  ru (russian)         [███████████████░░░░░]  78.1% (996/1276)
+  sv (swedish)         [██████░░░░░░░░░░░░░░]  30.8% (393/1276)
+  tr (turkish)         [████░░░░░░░░░░░░░░░░]  20.7% (264/1276)
+  ua (ukrainian)       [███████████████████░]  99.5% (1269/1276)
+  zho (tchinese)       [████████████████░░░░]  83.8% (1069/1276)
 
 Global languages (15): chi, de, en, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
 
@@ -550,6 +550,17 @@ translations/cs2kz-course.phrases.txt
     Missing (7): de, fi, it, lv, pl, sv, tr
   Line 395: "Tier Info"
     Missing (7): de, fi, it, lv, pl, sv, tr
+
+translations/cs2kz-debugdraw.phrases.txt
+----------------------------------------------------------------------
+  Line 3: "Trigger Info - Not Found"
+    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
+  Line 7: "Trigger Info - Printed"
+    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
+  Line 12: "Trigger Info - Printed Multiple"
+    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
+  Line 17: "Trigger Info - Hidden"
+    Missing (14): chi, de, es, fi, it, ko, lv, nl, pl, ru, sv, tr, ua, zho
 
 translations/cs2kz-fov.phrases.txt
 ----------------------------------------------------------------------
