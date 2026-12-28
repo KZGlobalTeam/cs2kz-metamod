@@ -896,7 +896,15 @@ void KZGlobalService::WS::InitiateHandshake()
 	}
 
 	KZGlobalService::WS::handshakeMapName = currentMapName.c_str();
-	KZ::api::messages::handshake::Hello hello(g_KZPlugin.GetMD5(), currentMapName.c_str(), g_pKZUtils->GetServerGlobals()->maxClients);
+
+	i32 maxPlayers = g_pKZUtils->GetServerGlobals()->maxClients;
+	static_persist CConVarRef<int32> sv_visiblemaxplayers("sv_visiblemaxplayers");
+	if (sv_visiblemaxplayers.IsValidRef() && sv_visiblemaxplayers.IsConVarDataAvailable() && sv_visiblemaxplayers.Get() > 0)
+	{
+		maxPlayers = Min(sv_visiblemaxplayers.Get(), MAX_PLAYERS);
+	}
+
+	KZ::api::messages::handshake::Hello hello(g_KZPlugin.GetMD5(), currentMapName.c_str(), maxPlayers);
 
 	for (Player *player : g_pPlayerManager->GetAllSlots())
 	{
