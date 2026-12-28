@@ -2064,6 +2064,7 @@
 		"en"		"Each line holds one menu page. Leave out a line or a key=value pair to skip it.\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
 		"chi"		"每行对应一个菜单页。省略某行或某个 key=value 键值对即可跳过它。\nkz_exportprefs <page> 仅导出名称以 <page> 开头的页，例如 kz_exportprefs hud."
 		"nl"		"Elke regel bevat één menupagina. Laat een regel of een key=value-paar weg om die over te slaan.\nkz_exportprefs <page> exporteert alleen de pagina's waarvan de naam begint met <page>, bijvoorbeeld kz_exportprefs hud."
+		"ua"		"Кожен рядок відповідає одній сторінці меню. Щоб пропустити елемент, не вказуйте відповідний рядок або пару ключ=значення.\nkz_exportprefs <page> експортує лише сторінки, назви яких починаються з <page>, наприклад kz_exportprefs hud."
 	}
 	"Prefs - Unknown Section"
 	{
@@ -2071,6 +2072,7 @@
 		"en"		"{grey}No preference page starts with {default}{name}{grey}. The page names are listed in your console."
 		"chi"		"{grey}没有以 {default}{name}{grey} 开头的偏好页。页名已列在控制台."
 		"nl"		"{grey}Er is geen voorkeurspagina die begint met {default}{name}{grey}. De paginanamen staan in je console."
+		"ua"		"{grey}Немає сторінки налаштувань, яка починається з {default}{name}{grey}. Назви сторінок наведено у вашій консолі."
 	}
 	"Prefs - Section List"
 	{
@@ -2078,6 +2080,7 @@
 		"en"		"Preference pages: {names}"
 		"chi"		"偏好页：{names}"
 		"nl"		"Voorkeurspagina's: {names}"
+		"ua"		"Сторінки налаштувань: {names}"
 	}
 	"Menu - Unavailable"
 	{
