@@ -81,9 +81,9 @@ Automated translation linter reports for cs2kz-metamod.
 
 ## Last Updated
 
-- **Commit:** [`cda24471`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/cda24471bd7f00c080f3aced3f187948bb5e22e0)
-- **Time:** 2026-12-28 04:26:14 UTC
-- **Message:** Improve kz_showtriggers and kz_showplayerclips performance, add kz_triggerinfo(_
+- **Commit:** [`b26cefe5`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/b26cefe59d0b42ab6f27e8f139e9d219afd85a1f)
+- **Time:** 2026-12-28 19:33:41 UTC
+- **Message:** Fix chinese translations in course info (#700)
 
 ---
 
