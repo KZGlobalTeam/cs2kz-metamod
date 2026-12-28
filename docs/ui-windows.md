@@ -61,6 +61,9 @@ ui->Close(foo);                                // also closes anything above it
 `OpenMode::Replace` (the default) closes every open window first. Use `Push` for a window the player should come
 back from, such as HUD edit started from the options menu.
 
+Pressing ESC closes every open window. The client sends `single_player_pause` when its pause menu opens, and
+`KZUIService::OnClientCommand` calls `CloseAll` for it, so a window needs no handling of its own.
+
 A window that belongs to an existing service can be a base of that service instead of going through
 `GetWindow`, as `KZMenuService` is. `KZHUDService::HudEditWindow` shows a window that borrows another layout
 (the MHUD's) instead of owning one.

@@ -106,6 +106,7 @@ public:
 	void OnClientDisconnect();
 
 	static void OnCustomHudClicked(CPlayerSlot slot, CCSCustomHudLayout *layout, const char *buttonId);
+	static void OnClientCommand(CPlayerSlot slot, const char *command);
 	static void OnCheckTransmit(CCheckTransmitInfo **pInfo, int infoCount);
 	static void Cleanup();
 

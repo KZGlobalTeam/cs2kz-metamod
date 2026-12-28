@@ -398,6 +398,7 @@ static KHook::Return<void> ClientCommandPre(ISource2GameClients *pThis, CPlayerS
 	{
 		return {KHook::Action::Supersede};
 	}
+	KZUIService::OnClientCommand(slot, args[0]);
 	if (scmd::OnClientCommand(slot, args))
 	{
 		return {KHook::Action::Supersede};

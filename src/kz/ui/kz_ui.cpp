@@ -194,6 +194,20 @@ void KZUIService::OnCustomHudClicked(CPlayerSlot slot, CCSCustomHudLayout *layou
 	}
 }
 
+void KZUIService::OnClientCommand(CPlayerSlot slot, const char *command)
+{
+	// Sent by the client when ESC brings up the pause menu.
+	if (!KZ_STREQI(command, "single_player_pause"))
+	{
+		return;
+	}
+	KZPlayer *player = g_pKZPlayerManager->ToPlayer(slot);
+	if (player && player->uiService)
+	{
+		player->uiService->CloseAll(CloseReason::Closed);
+	}
+}
+
 void KZUIService::OnCheckTransmit(CCheckTransmitInfo **pInfo, int infoCount)
 {
 	PlayerLayout::OnCheckTransmit(pInfo, infoCount);
