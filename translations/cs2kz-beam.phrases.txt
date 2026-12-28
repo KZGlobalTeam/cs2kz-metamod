@@ -63,7 +63,7 @@
 		"zho"		"{grey}用法：{default}kz_beam <off/feet/ground>"
 		"pl"		"{grey}Użycie: {default}kz_beam <off/feet/ground>"
 		"sv"		"{grey}Användning: {default}kz_beam <off/feet/ground>"
-		"ua"		"{grey}Використання：{default}kz_beam <off/feet/ground>"
+		"ua"		"{grey}Використання: {default}kz_beam <off/feet/ground>"
 		"de"		"{grey}Verwendung: {default}kz_beam <off/feet/ground>"
 		"ru"		"{grey}Применение: {default}kz_beam <off/feet/ground>"
 		"es"		"{grey}Uso: {default}kz_beam <off/feet/ground>"

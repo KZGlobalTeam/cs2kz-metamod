@@ -96,7 +96,7 @@
 		"chi"		"{darkred}你观察的玩家不再是存活状态."
 		"zho"		"{darkred}你觀察的玩家不再是存活狀態."
 		"pl"		"{darkred}Wybrany gracz nie żyje."
-		"ua"		"{darkred}Вказаний вами гравець не живий."
+		"ua"		"{darkred}Вказаний гравець зараз не в грі."
 		"sv"		"{darkred}Spelaren du har angett lever inte."
 		"ru"		"{darkred}Указанный вами игрок не живой."
 		"ko"		"{darkred}해당 플레이어는 살아있는 상태가 아닙니다."

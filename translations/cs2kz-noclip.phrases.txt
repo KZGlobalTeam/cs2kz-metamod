@@ -9,7 +9,7 @@
 		"ru"		"{grey}Noclip включен."
 		"fi"		"{grey}Noclip asetettu päälle."
 		"sv"		"{grey}Noclip aktiverat."
-		"ua"		"{grey}Noclip активовано."
+		"ua"		"{grey}Noclip увімкнено."
 		"tr"		"{grey}Noclip açıldı."
 		"it"		"{grey}Noclip abilitato."
 		"es"		"{grey}Noclip activado."

@@ -42,7 +42,7 @@
 		"en"		"The legacy centre-screen HUD; also affects the legacy layout HUD style"
 		"chi"		"旧版屏幕中心 HUD; 同时影响旧版布局 HUD 风格"
 		"zho"		"舊版畫面中央 HUD；也會影響舊版配置式 HUD 樣式"
-		"ua"		"Центральний HUD старого зразка; також впливає на стиль HUD старого компонування"
+		"ua"		"Старий центральний HUD; також впливає на стиль Legacy"
 		"ru"		"Старый HUD по центру экрана; также влияет на стиль старого HUD"
 		"nl"		"De legacy HUD in het midden van het scherm; beïnvloedt ook de legacy layout-HUD-stijl"
 	}
@@ -69,7 +69,7 @@
 		"en"		"Mimic Spectated Player"
 		"chi"		"模仿被观察玩家"
 		"zho"		"套用觀戰玩家的設定"
-		"ua"		"Використовувати налаштування гравця під час спостереження"
+		"ua"		"Копіювати HUD гравця"
 		"ru"		"Скопировать у наблюдаемого игрока"
 		"nl"		"Bekeken speler kopiëren"
 	}
@@ -78,7 +78,7 @@
 		"en"		"Use their HUD settings while spectating them"
 		"chi"		"观察该玩家时使用其 HUD 设置"
 		"zho"		"觀戰其他玩家時使用該玩家的 HUD 設定"
-		"ua"		"Використовувати їхні налаштування HUD під час спостереження за ними"
+		"ua"		"Використовувати HUD гравця під час спостереження"
 		"ru"		"Показывать HUD наблюдаемого игрока"
 		"nl"		"Gebruik hun HUD-instellingen tijdens het spectaten"
 	}
@@ -106,7 +106,7 @@
 		"chi"		"这是隐藏聊天和雷达的唯一方式，也会影响直接观察你的玩家"
 		"zho"		"這是隱藏聊天欄與雷達的唯一方式，也會影響直接觀戰你的玩家"
 		"ru"		"Единственный способ скрыть чат и радар. Также скрывает их от наблюдателей"
-		"ua"		"Єдиний спосіб приховати чат і радар. Також застовується для спостерігачів"
+		"ua"		"Єдиний спосіб приховати чат і радар. Також застосовується для спостерігачів"
 		"nl"		"De enige manier om de chat en de radar te verbergen. Geldt ook voor iedereen die je rechtstreeks bekijkt"
 	}
 	"Menu - Game HUD Spectators Sub"
@@ -168,7 +168,7 @@
 		"en"		"Outline"
 		"chi"		"轮廓"
 		"zho"		"輪廓"
-		"ua"		"Контур"
+		"ua"		"Обводка"
 		"ru"		"Контур"
 		"nl"		"Omlijning"
 	}
@@ -186,7 +186,7 @@
 		"en"		"* depends on your local font installation, type !fonts for more information"
 		"chi"		"* 取决于你本地安装的字体, 输入 !fonts 了解更多信息"
 		"zho"		"* 取決於你本地安裝的字體, 輸入 !fonts 瞭解更多信息"
-		"ua"		"* залежить від того, які шрифти встановлено у вашій системі, для отримання додаткової інформації введіть команду !fonts"
+		"ua"		"* залежить від встановлених шрифтів; деталі — !fonts"
 		"ru"		"* зависит от локально установленных шрифтов, напишите !fonts для подробностей"
 		"nl"		"* hangt af van je lokaal geïnstalleerde lettertypen, typ !fonts voor meer informatie"
 	}
@@ -240,7 +240,7 @@
 		"en"		"Prespeed"
 		"chi"		"地速"
 		"zho"		"起跳前速度"
-		"ua"		"Пре-швидкість"
+		"ua"		"Pre швидкість"
 		"ru"		"Prespeed"
 		"nl"		"Prespeed"
 	}
@@ -303,7 +303,7 @@
 		"en"		"Show paused and stopped"
 		"chi"		"显示暂停和停止状态"
 		"zho"		"顯示暫停和停止狀態"
-		"ua"		"Показувати текстово стан паузи/зупинки таймера"
+		"ua"		"Статус таймера: пауза/зупинка"
 		"ru"		"Показывать паузу/остановку таймера"
 		"nl"		"Gepauzeerd en gestopt tonen"
 	}
@@ -321,7 +321,7 @@
 		"en"		"Use decimal places"
 		"chi"		"使用小数位"
 		"zho"		"使用小數位"
-		"ua"		"Використовувати десяткові знаки"
+		"ua"		"Десяткові знаки"
 		"ru"		"Использовать десятичные знаки"
 		"nl"		"Decimalen gebruiken"
 	}
@@ -339,7 +339,7 @@
 		"en"		"None"
 		"chi"		"无"
 		"zho"		"無"
-		"ua"		"Без контуру"
+		"ua"		"Немає"
 		"ru"		"Нет"
 		"nl"		"Geen"
 	}
@@ -366,7 +366,7 @@
 		"en"		"Jump/Ladder only ignores walk-offs, Always keeps it shown on the ground"
 		"chi"		"仅跳跃/梯子会忽略走下边缘的情况, 始终会在地面上持续显示"
 		"zho"		"「僅跳躍／梯子」會忽略直接走出邊緣的情況；「始終顯示」則會在地面上持續顯示"
-		"ua"		"Лише Стрибок/Драбина, ігнорує, коли ви сходите з краю блоку, Завжди показує пре-швидкість на землі"
+		"ua"		"«Стрибок/Драбина» ігнорує сходження з краю; «Завжди» показує і на землі"
 		"ru"		"Только прыжок/лестница игнорирует сход с края, Всегда показывает prespeed на земле"
 		"nl"		"Jump/Ladder negeert alleen afstappen van randen, houdt het altijd zichtbaar op de grond"
 	}
@@ -375,7 +375,7 @@
 		"en"		"Normal"
 		"chi"		"普通"
 		"zho"		"普通"
-		"ua"		"Нормально"
+		"ua"		"Стандарт"
 		"ru"		"Нормально"
 		"nl"		"Normaal"
 	}
@@ -384,7 +384,7 @@
 		"en"		"Jump/Ladder only"
 		"chi"		"仅跳跃/梯子"
 		"zho"		"僅跳躍／梯子"
-		"ua"		"Тільки Стрибок/Драбина"
+		"ua"		"Лише стрибок/драбина"
 		"ru"		"Только прыжок/лестница"
 		"nl"		"Alleen Jump/Ladder"
 	}
@@ -456,7 +456,7 @@
 		"en"		"Perfect bhop outline"
 		"chi"		"Perf 轮廓"
 		"zho"		"Perf 輪廓"
-		"ua"		"Контур Perfect bhop"
+		"ua"		"Обводка Perfect bhop"
 		"ru"		"Контур Perfect bhop"
 		"nl"		"Perfect bhop-omlijning"
 	}
@@ -537,7 +537,7 @@
 		"en"		"Crouch jump outline"
 		"chi"		"蹲跳轮廓"
 		"zho"		"蹲跳輪廓"
-		"ua"		"Контур Crouch jump"
+		"ua"		"Обводка Crouch jump"
 		"ru"		"Контур Crouch jump"
 		"nl"		"Crouch jump-omlijning"
 	}
@@ -617,7 +617,7 @@
 		"en"		"Jumpbug outline"
 		"chi"		"Jumpbug 轮廓"
 		"zho"		"Jumpbug 輪廓"
-		"ua"		"Контур Jumpbug"
+		"ua"		"Обводка Jumpbug"
 		"ru"		"Контур Jumpbug"
 		"nl"		"Jumpbug-omlijning"
 	}
@@ -680,7 +680,7 @@
 		"en"		"Warn on the two overlapping keys instead of the whole overlay"
 		"chi"		"仅警告两个重叠的按键, 而非整个叠加层"
 		"zho"		"只標示同時按下的兩個衝突按鍵，而非整個按鍵顯示區"
-		"ua"		"Попереджати про Overlap лише на двух клавішах, замість всього оверлею"
+		"ua"		"Попереджати про Overlap лише на двох клавішах, замість всього оверлею"
 		"ru"		"Предупреждает об Overlap только на двух клавишах, вместо всего оверлея"
 		"nl"		"Waarschuw bij de twee overlappende toetsen in plaats van bij de hele overlay"
 	}
@@ -747,7 +747,7 @@
 	{
 		"en"		"Recolors the value while air acceleration is cut to a quarter, from rising slower than 140 u/s"
 		"chi"		"当空中加速降为四分之一（因空中加速速率度低于 140 u/s）时，为该数值重新着色"
-		"ua"		"Змінює колір швидкості, коли прискорення в повітрі падає до чверті та при зростанні <140 u/s"
+		"ua"		"Змінює колір при 0.25x прискоренні в повітрі (верт. швидкість < 140 u/s)"
 		"nl"		"Geeft de waarde een andere kleur zolang de luchtversnelling tot een kwart is teruggebracht, doordat je langzamer stijgt dan 140 u/s"
 	}
 	"Menu - Color Pro"
@@ -827,7 +827,7 @@
 		"en"		"Layout"
 		"chi"		"布局"
 		"zho"		"配置式"
-		"ua"		"Компонування (mhud стиль)"
+		"ua"		"Компонування"
 		"ru"		"Макет"
 		"nl"		"Indeling"
 	}
@@ -899,7 +899,7 @@
 		"en"		"Use WASD letters"
 		"chi"		"使用 WASD 字母"
 		"zho"		"使用 WASD 字母"
-		"ua"		"Використовувати літери WASD"
+		"ua"		"Літери WASD"
 		"ru"		"Используйте кнопки WASD"
 		"nl"		"WASD-letters gebruiken"
 	}
@@ -908,7 +908,7 @@
 		"en"		"Count jump inputs"
 		"chi"		"统计跳跃按键次数"
 		"zho"		"統計跳躍輸入次數"
-		"ua"		"Підраховувати кількість інпутів стрибка"
+		"ua"		"Лічильник інпутів стрибка"
 		"ru"		"Считать нажатия прыжка"
 		"nl"		"Sprongpogingen tellen"
 	}
@@ -917,7 +917,7 @@
 		"en"		"J shows how many jump presses came in, for jumping with the scroll wheel"
 		"chi"		"J 显示跳跃键的触发次数，适用于使用滚轮跳跃"
 		"zho"		"J 會顯示跳躍輸入次數，適用於使用滑鼠滾輪跳躍"
-		"ua"		"J показує, скільки натискань стрибка було зроблено, для стрибків за допомогою колесика миші"
+		"ua"		"J показує кількість натискань стрибка (для коліщатка миші)"
 		"ru"		"J показывает, сколько раз нажат прыжок, для прыжков колёсиком мыши"
 		"nl"		"J toont hoeveel sprongdrukken er binnenkwamen, voor springen met het scrollwiel"
 	}
@@ -1016,7 +1016,7 @@
 		"en"		"Moves the main menu to the left when a popup opens, so it fits on a 4:3 screen"
 		"chi"		"弹出窗口打开时将主菜单左移, 以便在 4:3 屏幕上完整显示"
 		"zho"		"彈出視窗開啟時將主選單往左移，讓內容能完整顯示於 4:3 畫面"
-		"ua"		"Переміщує головне меню вліво при спливаючому вікні, щоб воно помістилося на екрані 4:3"
+		"ua"		"Зсуває меню вліво при відкритті вікон, щоб усе вміщалося на 4:3"
 		"ru"		"Перемещает главное меню налево при появлении окна, чтобы оно поместилось на разрешении 4:3"
 		"nl"		"Verplaatst het hoofdmenu naar links wanneer er een pop-up opent, zodat het op een 4:3-scherm past"
 	}
@@ -1079,7 +1079,7 @@
 		"en"		"Beam offset"
 		"chi"		"光束偏移"
 		"zho"		"光束偏移"
-		"ua"		"Зсув променя"
+		"ua"		"Зміщення променя"
 		"ru"		"Смещение луча"
 		"nl"		"Spelerstraal offset"
 	}
@@ -1088,7 +1088,7 @@
 		"en"		"Use !beamoffset for a finer value"
 		"chi"		"使用 !beamoffset 进行更精细的调整"
 		"zho"		"使用 !beamoffset 進行更精細的調整"
-		"ua"		"Використовуйте !beamoffset для точнішого значення"
+		"ua"		"Введіть !beamoffset для точнішого значення"
 		"ru"		"Напишите !beamoffset для точного значения"
 		"nl"		"Gebruik !beamoffset voor een fijnere waarde"
 	}
@@ -1448,7 +1448,7 @@
 		"en"		"Use !recordvolume for a finer value"
 		"chi"		"使用 !recordvolume 进行更精细的调整"
 		"zho"		"使用 !recordvolume 進行更精細的調整"
-		"ua"		"Використовуйте !recordvolume для точнішого значення"
+		"ua"		"Введіть !recordvolume для точнішого значення"
 		"ru"		"Напишите !recordvolume для точного значения"
 		"nl"		"Gebruik !recordvolume voor een fijnere waarde"
 	}
@@ -1457,7 +1457,7 @@
 		"en"		"Use !jsvolume for a finer value"
 		"chi"		"使用 !jsvolume 进行更精细的调整"
 		"zho"		"使用 !jsvolume 進行更精細的調整"
-		"ua"		"Використовуйте !jsvolume для точнішого значення"
+		"ua"		"Введіть !jsvolume для точнішого значення"
 		"ru"		"Напишите !jsvolume для точного значения"
 		"nl"		"Gebruik !jsvolume voor een fijnere waarde"
 	}
@@ -1493,7 +1493,7 @@
 		"en"		"Prints checkpoint/stage/split times to console for third-party map overlay tools to read"
 		"chi"		"将存点/阶段/分段计时输出到控制台, 供第三方地图叠加工具读取"
 		"zho"		"將儲存點／階段／分段時間輸出至控制台，供第三方地圖覆蓋介面工具讀取"
-		"ua"		"Виводить час чекпoiнтів/етапів/сплітів в консоль для інтеграції зі сторонніми оверлеями"
+		"ua"		"Виводить час чекпоінтів/етапів/сплітів у консоль для сторонніх оверлеїв"
 		"ru"		"Выводит время чекпоинтов/этапов/сплитов в консоль для интеграции сторонних оверлеев"
 		"nl"		"Print checkpoint-/stage-/splittijden naar de console zodat overlaytools van derden voor maps ze kunnen uitlezen"
 	}
@@ -1517,7 +1517,7 @@
 	{
 		"en"		"Pauses the timer once your player stands still while you spectate"
 		"chi"		"观察时若角色静止，则暂停计时器"
-		"ua"		"Ставить таймер на паузу, коли ваш гравець стоїть на місці під час спостереження"
+		"ua"		"Ставить таймер на паузу, коли ви стоїте на місці у спостереженні"
 		"nl"		"Pauzeert de timer zodra je speler stilstaat terwijl je spectate"
 	}
 	"Menu - Spectate Resume"
@@ -1531,7 +1531,7 @@
 	{
 		"en"		"Resumes a paused timer when you stop spectating"
 		"chi"		"停止观察时继续已暂停的计时器"
-		"ua"		"Відновлює таймер після того, як ви виходите з режиму спостереження"
+		"ua"		"Відновлює таймер після виходу зі спостереження"
 		"nl"		"Hervat een gepauzeerde timer wanneer je stopt met spectaten"
 	}
 	"Menu - Timer Stop Sound"
@@ -1548,7 +1548,7 @@
 		"en"		"Blocks commands that would reset your timer during a valid run"
 		"chi"		"在有效跑图中阻止会重置计时器的命令"
 		"zho"		"在有效的跑圖過程中阻止會重設計時器的指令"
-		"ua"		"Блокує команди, які можуть скинути ваш таймер під час проходження мапи"
+		"ua"		"Блокує команди, що скидають таймер під час проходження"
 		"ru"		"Блокирует команды, которые могут сбросить таймер на прохождении"
 		"nl"		"Blokkeert commando's die je timer tijdens een geldige run zouden resetten"
 	}
@@ -1557,7 +1557,7 @@
 		"en"		"Safeguard"
 		"chi"		"安全防护"
 		"zho"		"計時保護"
-		"ua"		"Запобіжник (Safeguard)"
+		"ua"		"Захист таймера"
 		"ru"		"Защита таймера"
 		"nl"		"Safeguard"
 	}
@@ -1566,7 +1566,7 @@
 		"en"		"Off"
 		"chi"		"关闭"
 		"zho"		"關閉"
-		"ua"		"Вимкнено"
+		"ua"		"Вимк."
 		"ru"		"Выкл"
 		"nl"		"Uit"
 	}
@@ -1575,7 +1575,7 @@
 		"en"		"On (NUB)"
 		"chi"		"开 (NUB)"
 		"zho"		"開 (NUB)"
-		"ua"		"Увімкнено (NUB)"
+		"ua"		"Увімк. (NUB)"
 		"ru"		"Вкл (NUB)"
 		"nl"		"Aan (NUB)"
 	}
@@ -1584,7 +1584,7 @@
 		"en"		"On (PRO)"
 		"chi"		"开 (裸跳)"
 		"zho"		"開 (PRO)"
-		"ua"		"Увімкнено (PRO)"
+		"ua"		"Увімк. (PRO)"
 		"ru"		"Вкл (PRO)"
 		"nl"		"Aan (PRO)"
 	}
@@ -1593,7 +1593,7 @@
 		"en"		"Which time your checkpoint/stage diffs are measured against during a run"
 		"chi"		"跑图过程中, 存点/阶段的时间差将与哪个记录进行比较"
 		"zho"		"跑圖時，選擇要將儲存點／階段的時間差與哪筆紀錄比較"
-		"ua"		"Який час використовується для порівняння різниці чекпоінтів/етапів під час проходження мапи"
+		"ua"		"З яким часом порівнювати чекпоінти/етапи під час проходження"
 		"ru"		"Рекорд, с которым сравниваются чекпоинты/сплиты на прохождении"
 		"nl"		"Met welke tijd je checkpoint-/stageverschillen tijdens een run worden vergeleken"
 	}
@@ -1729,7 +1729,7 @@
 		"en"		"Report every jump, ignoring the tier thresholds below"
 		"chi"		"显示每次跳跃, 忽略下方的评级阈值"
 		"zho"		"顯示每次跳躍，忽略下方的等級門檻"
-		"ua"		"Повідомляти про кожен стрибок, ігноруючи встановлені пороги нижче"
+		"ua"		"Повідомляти про кожен стрибок, ігноруючи встановлені рівні (tier) нижче"
 		"ru"		"Показывать каждый прыжок, игнорируя установленный порог"
 		"nl"		"Rapporteer elke sprong, zonder rekening te houden met de tierdrempels hieronder"
 	}
@@ -1765,7 +1765,7 @@
 		"en"		"Failstats in console"
 		"chi"		"控制台失败数据"
 		"zho"		"在控制台顯示失敗跳躍統計"
-		"ua"		"Статистика невдалих стрибків в консолі"
+		"ua"		"Статистика невдалих стрибків у консолі"
 		"ru"		"Статистика недолётов в консоли"
 		"nl"		"Failstats in console"
 	}
@@ -1774,7 +1774,7 @@
 		"en"		"Minimum chat tier"
 		"chi"		"聊天跳跃数据最低评级"
 		"zho"		"聊天欄跳躍數據最低等級"
-		"ua"		"Мінімальний поріг стрибку для відображення в чаті"
+		"ua"		"Мін. рівень для чату"
 		"ru"		"Минимальный tier в чате"
 		"nl"		"Minimale chattier"
 	}
@@ -1783,7 +1783,7 @@
 		"en"		"Minimum HUD tier"
 		"chi"		"HUD 跳跃数据最低评级"
 		"zho"		"HUD 跳躍數據最低等級"
-		"ua"		"Мінімальний поріг стрибку для відображення в HUD"
+		"ua"		"Мін. рівень для HUD"
 		"ru"		"Минимальный tier в HUD"
 		"nl"		"Minimale HUD-tier"
 	}
@@ -1792,7 +1792,7 @@
 		"en"		"Minimum console tier"
 		"chi"		"控制台跳跃数据最低评级"
 		"zho"		"控制台跳躍數據最低等級"
-		"ua"		"Мінімальний поріг стрибку для відображення в консолі"
+		"ua"		"Мін. рівень для консолі"
 		"ru"		"Минимальный tier в консоли"
 		"nl"		"Minimale consoletier"
 	}
@@ -1801,7 +1801,7 @@
 		"en"		"Minimum sound tier"
 		"chi"		"跳跃音效最低评级"
 		"zho"		"跳躍提示音最低等級"
-		"ua"		"Мінімальний поріг стрибку для відтворення звукового ефекту"
+		"ua"		"Мін. рівень для звуку"
 		"ru"		"Минимальный tier для звуков"
 		"nl"		"Minimale geluidstier"
 	}
@@ -1810,7 +1810,7 @@
 		"en"		"Minimum broadcast tier"
 		"chi"		"广播跳跃数据最低评级"
 		"zho"		"廣播跳躍數據最低等級"
-		"ua"		"Мінімальний поріг стрибку для трансляції в чаті"
+		"ua"		"Мін. рівень трансляції (чат)"
 		"ru"		"Минимальный tier для трансляций прыжков в чате"
 		"nl"		"Minimale broadcasttier"
 	}
@@ -1819,7 +1819,7 @@
 		"en"		"Minimum broadcast console tier"
 		"chi"		"控制台广播跳跃数据最低评级"
 		"zho"		"控制台廣播跳躍數據最低等級"
-		"ua"		"Мінімальний поріг стрибку для трансляції в консолі"
+		"ua"		"Мін. рівень трансляції (консоль)"
 		"ru"		"Минимальный tier для трансляций прыжков в консоли"
 		"nl"		"Minimale broadcast-consoletier"
 	}
@@ -1828,7 +1828,7 @@
 		"en"		"Minimum broadcast sound tier"
 		"chi"		"广播跳跃数据音效最低评级"
 		"zho"		"廣播跳躍數據音效最低等級"
-		"ua"		"Мінімальний поріг стрибку для трансляції звукового ефекту"
+		"ua"		"Мін. рівень трансляції звуку"
 		"ru"		"Минимальный tier для трансляций звуков"
 		"nl"		"Minimale broadcast-geluidstier"
 	}
@@ -2035,7 +2035,7 @@
 		"en"		"----- end. To stop a page from following you, run: setinfo kzp_<page> \"\" -----"
 		"chi"		"----- 结束. 若要阻止某项偏好设置跟随你, 请运行: setinfo kzp_<name> \"\" -----"
 		"zho"		"----- 結束. 若要阻止某項偏好設定跟隨你, 請運行: setinfo kzp_<name> \"\" -----"
-		"ua"		"----- кінець. Щоб зупинити відстеження налаштування, виконайте: setinfo kzp_<name> \"\" -----"
+		"ua"		"----- кінець. Щоб зупинити відстеження налаштування, виконайте: setinfo kzp_<сторінка> \"\" -----"
 		"ru"		"----- конец. Чтобы открепить от вас настройку, напишите: setinfo kzp_<название> \"\" -----"
 		"nl"		"----- einde. Om te voorkomen dat een pagina je blijft volgen, gebruik: setinfo kzp_<page> \"\" -----"
 	}
@@ -2064,7 +2064,7 @@
 		"en"		"Each line holds one menu page. Leave out a line or a key=value pair to skip it.\nkz_exportprefs <page> exports only the pages whose name starts with <page>, for example kz_exportprefs hud."
 		"chi"		"每行对应一个菜单页。省略某行或某个 key=value 键值对即可跳过它。\nkz_exportprefs <page> 仅导出名称以 <page> 开头的页，例如 kz_exportprefs hud."
 		"nl"		"Elke regel bevat één menupagina. Laat een regel of een key=value-paar weg om die over te slaan.\nkz_exportprefs <page> exporteert alleen de pagina's waarvan de naam begint met <page>, bijvoorbeeld kz_exportprefs hud."
-		"ua"		"Кожен рядок відповідає одній сторінці меню. Щоб пропустити елемент, не вказуйте відповідний рядок або пару ключ=значення.\nkz_exportprefs <page> експортує лише сторінки, назви яких починаються з <page>, наприклад kz_exportprefs hud."
+		"ua"		"Кожен рядок відповідає одній сторінці меню. Щоб пропустити елемент, не вказуйте відповідний рядок або пару ключ=значення.\nkz_exportprefs <сторінка> експортує лише сторінки, назви яких починаються з <сторінка>, наприклад kz_exportprefs hud."
 	}
 	"Prefs - Unknown Section"
 	{
@@ -2087,7 +2087,7 @@
 		"en"		"{grey}The options menu is currently unavailable."
 		"chi"		"{grey}选项菜单当前不可用."
 		"zho"		"{grey}選項選單當前不可用."
-		"ua"		"{grey}Меню опцій наразі недоступне."
+		"ua"		"{grey}Меню налаштувань наразі недоступне."
 		"ru"		"{grey}Меню настроек сейчас недоступно."
 		"nl"		"{grey}Het optiesmenu is momenteel niet beschikbaar."
 	}
@@ -2123,7 +2123,7 @@
 		"en"		"Screen aspect ratio"
 		"chi"		"屏幕宽高比"
 		"zho"		"螢幕長寬比"
-		"ua"		"Співвідношення сторін екрану"
+		"ua"		"Співвідношення сторін екрана"
 		"ru"		"Соотношение сторон экрана"
 		"nl"		"Beeldverhouding van het scherm"
 	}
@@ -2132,7 +2132,7 @@
 		"en"		"Match your resolution so Move elements drags and snaps evenly on both axes"
 		"chi"		"匹配你的屏幕分辨率，使移动元素时在两个轴向上的拖动和吸附保持一致"
 		"zho"		"配合你的螢幕解析度，讓移動元素時的水平與垂直拖曳及吸附行為一致"
-		"ua"		"Допомагає елементам рівномірно перетягуватися та прив'язуватися по обох осях при переміщенні"
+		"ua"		"Вкажіть ваш формат екрана для рівномірного переміщення елементів"
 		"ru"		"Настройте соотношение так, чтобы при перемещении элементы равномерно перетягивались и привязывались по обеим осям."
 		"nl"		"Pas dit aan op je resolutie zodat Elementen verplaatsen op beide assen gelijkmatig sleept en vastklikt"
 	}
@@ -2168,7 +2168,7 @@
 		"en"		"Your last few jumps, stacked next to the panel"
 		"chi"		"最近几次跳跃数据，排列在面板旁边"
 		"zho"		"最近幾次跳躍紀錄，排列在面板旁邊"
-		"ua"		"Ваші останні кілька стрибків, будуть розташовані над панеллю"
+		"ua"		"Ваші останні кілька стрибків, розташовані поруч із панеллю"
 		"ru"		"Ваши предыдущие прыжки, рядом с панелью"
 		"nl"		"Je laatste paar sprongen, gestapeld naast het paneel"
 	}
@@ -2186,7 +2186,7 @@
 		"en"		"Stack the history under the panel instead of above it"
 		"chi"		"将历史记录排列在面板下方，而不是上方"
 		"zho"		"將歷史紀錄排列在面板下方，而不是上方"
-		"ua"		"Розташувати історію під панеллю замість над нею"
+		"ua"		"Розташувати історію під панеллю, а не над нею"
 		"ru"		"Показывать историю под панелью, а не над ней"
 		"nl"		"Stapel de geschiedenis onder het paneel in plaats van erboven"
 	}
@@ -2195,7 +2195,7 @@
 		"en"		"Panel duration"
 		"chi"		"面板显示时长"
 		"zho"		"面板顯示時長"
-		"ua"		"Тривалість відображення панелі"
+		"ua"		"Час показу панелі"
 		"ru"		"Длительность отображения панели"
 		"nl"		"Paneelduur"
 	}
@@ -2240,7 +2240,7 @@
 		"en"		"Pre and max speed"
 		"chi"		"地速和空速"
 		"zho"		"起跳前速度與最大空速"
-		"ua"		"Пре-швидкість та максимальна швидкість"
+		"ua"		"Pre та макс. швидкість"
 		"ru"		"Pre и макс. скорость"
 		"nl"		"Pre- en maxsnelheid"
 	}
@@ -2294,7 +2294,7 @@
 		"en"		"Bad angles, overlap and dead air"
 		"chi"		"无效角度、冲突和无操作"
 		"zho"		"無效角度、按鍵衝突與無操作"
-		"ua"		"Bad angles, Перекриття (Overlap) та dead air"
+		"ua"		"Bad angles, Overlap (перекриття) та Dead air"
 		"ru"		"Bad angles, overlap и dead air"
 		"nl"		"Slechte hoeken, overlap en dode lucht"
 	}
@@ -2312,7 +2312,7 @@
 		"en"		"Offset"
 		"chi"		"落差"
 		"zho"		"位移"
-		"ua"		"Зсув"
+		"ua"		"Зміщення"
 		"ru"		"Сдвиг"
 		"nl"		"Offset"
 	}
@@ -2339,7 +2339,7 @@
 		"en"		"Miss"
 		"chi"		"距离差"
 		"zho"		"距離差"
-		"ua"		"Брак (Miss)"
+		"ua"		"Недоліт (Miss)"
 		"ru"		"Нехватка"
 		"nl"		"Miss"
 	}
@@ -2348,7 +2348,7 @@
 		"en"		"Fields"
 		"chi"		"数据项目"
 		"zho"		"數據項目"
-		"ua"		"Елементи статистики"
+		"ua"		"Поля"
 		"ru"		"Элементы"
 		"nl"		"Velden"
 	}
@@ -2357,7 +2357,7 @@
 		"en"		"Order"
 		"chi"		"顺序"
 		"zho"		"順序"
-		"ua"		"Послідовність"
+		"ua"		"Порядок"
 		"ru"		"Последовательность"
 		"nl"		"Volgorde"
 	}
@@ -2366,7 +2366,7 @@
 		"en"		"Only the fields that are on are listed. The chat and the HUD panel share the order"
 		"chi"		"仅列出已启用的项目；聊天与 HUD 面板共用相同顺序"
 		"zho"		"僅列出已啓用的項目；聊天欄與 HUD 面板共用相同順序"
-		"ua"		"Відображаються лише увімкнені елементи. Порядок відображення в чаті та HUD є однаковим"
+		"ua"		"Лише увімкнені елементи. Порядок спільний для чату та панелі HUD"
 		"ru"		"Отображены только включенные элементы. Порядок одинаков в чате и HUD."
 		"nl"		"Alleen de velden die aan staan worden getoond. De chat en het HUD-paneel delen de volgorde"
 	}
@@ -2375,7 +2375,7 @@
 		"en"		"In chat, only on the extended stats line"
 		"chi"		"在聊天中，仅显示在扩展统计行"
 		"zho"		"在聊天欄中，僅顯示在擴展統計行"
-		"ua"		"Відображається в чаті лише при увімкненій розширеній статистиці"
+		"ua"		"У чаті — лише в рядку розширеної статистики"
 		"ru"		"В чате, только в расширенной статистике"
 		"nl"		"In chat alleen op de uitgebreide statistiekenregel"
 	}
@@ -2448,7 +2448,7 @@
 		"chi"		"显示每个分段、存点和阶段的时间，并与你通过 !comparelevel 设置的记录进行比较"
 		"zho"		"顯示每個分段、儲存點與階段的時間，並與透過 !comparelevel 設定的紀錄比較"
 		"ru"		"Индикатор для каждого сплита, чекпоинта и этапа, в сравнении с вашим рекордом !comparelevel"
-		"ua"		"Міні-сповіщення для кожного спліту/чекпоінту/етапу, у порівнянні з вашим часом !comparelevel"
+		"ua"		"Сповіщення для кожного спліту/чекпоінту/етапу проти !comparelevel"
 		"nl"		"Een pill voor elke split, elk checkpoint en elke stage, afgezet tegen je !comparelevel-tijd"
 	}
 	"Menu - Color Early"
@@ -2465,7 +2465,7 @@
 		"en"		"Perfect"
 		"chi"		"完美"
 		"zho"		"完美"
-		"ua"		"Досконало"
+		"ua"		"Ідеально"
 		"ru"		"Идеально"
 		"nl"		"Perfect"
 	}
@@ -2492,7 +2492,7 @@
 		"en"		"Stages, checkpoints and splits reached, on courses that have them"
 		"chi"		"在包含相应区域的关卡中显示已到达的阶段、存点和分段"
 		"zho"		"在具有對應區域的關卡中，顯示已到達的階段、儲存點與分段"
-		"ua"		"Етапи, контрольні точки та спліти, досягнуті на курсах, якщо такі є"
+		"ua"		"Етапи, чекпоінти та спліти, досягнуті на курсах, якщо такі є"
 		"ru"		"Достигнутые этапы, контрольные точки и сплиты, если они есть"
 		"nl"		"Stages, checkpoints en splits die bereikt zijn, op routes die ze hebben"
 	}
@@ -2514,7 +2514,7 @@
 	{
 		"en"		"Route progress label"
 		"chi"		"跳图进度标签"
-		"ua"		"Надпис прогресу маршруту"
+		"ua"		"Напис прогресу маршруту"
 		"nl"		"Label voor voortgang langs de route"
 	}
 	"Menu - Course Show Records"
@@ -2531,7 +2531,7 @@
 		"en"		"The world record and your gap to it, or the server record on a non-global map"
 		"chi"		"显示世界记录及你与它的时间差；非全球地图则显示服务器记录"
 		"zho"		"顯示世界紀錄及你與它的時間差；非全球排名地圖則顯示伺服器紀錄"
-		"ua"		"Світовий рекорд і ваше відставання від нього, або рекорд сервера на неглобальній карті"
+		"ua"		"Світовий рекорд і відставання (або рекорд сервера для неглобальних)"
 		"ru"		"Мировой рекорд и ваша с ним разница, либо рекорд сервера на неглобальной карте"
 		"nl"		"Het wereldrecord en jouw achterstand daarop, of het serverrecord op een niet-globale map"
 	}
@@ -2553,7 +2553,7 @@
 	{
 		"en"		"Count down the time left instead of showing the time limit once a race starts"
 		"chi"		"比赛开始后倒计时剩余时间，而非显示时间限制"
-		"ua"		"Показує залишок часу, замість того, щоб показувати ліміт часу після старту перегонів"
+		"ua"		"Показує зворотний відлік замість ліміту часу після старту перегонів"
 		"nl"		"Tel de resterende tijd af in plaats van de tijdslimiet te tonen zodra een race begint"
 	}
 	"Menu - Race PB"

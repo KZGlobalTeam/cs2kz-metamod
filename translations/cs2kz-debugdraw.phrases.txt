@@ -9,13 +9,13 @@
 	{
 		"#format"	"classname:s,index:i"
 		"en"		"{grey}Info for {default}{classname} #{index}{grey} printed to console."
-		"ua"		"{grey}Інформація для {default}{classname} #{index}{grey} надрукована в консолі."
+		"ua"		"{grey}Інформацію для {default}{classname} #{index}{grey} виведено в консоль."
 	}
 	"Trigger Info - Printed Multiple"
 	{
 		"#format"	"count:i"
 		"en"		"{grey}Info for {default}{count}{grey} triggers printed to console."
-		"ua"		"{grey}Інформація для {default}{count}{grey} тригерів надрукована в консолі."
+		"ua"		"{grey}Інформацію про {default}{count}{grey} тригерів виведено в консоль."
 	}
 	"Trigger Info - Hidden"
 	{

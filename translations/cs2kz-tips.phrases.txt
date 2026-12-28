@@ -28,7 +28,7 @@
 		"pl"		"{grey}Od teraz na czacie nie będą się wyświetlać wskazówki."
 		"fi"		"{grey}Et enää näe satunnaisia vihjeitä chatissäsi määräajoin."
 		"sv"		"{grey}Nu kommer du inte att se tips i chatten med jämna mellanrum."
-		"ua"		"{grey}Ви більше не будете бачити підказок в чаті."
+		"ua"		"{grey}Ви більше не будете бачити підказок у чаті."
 		"tr"		"{grey}Periyodik olarak sohbette rastgele öneriler görmeyeceksin."
 		"it"		"{grey}Non riceverai più i consigli casuali."
 		"es"		"{grey}No verás más consejos aleatorios en el chat de forma periódica."
@@ -57,7 +57,7 @@
 	{
 		"en"		"KreedZ (KZ) is a movement game mode. Climb and navigate through obstacle courses using techniques like bunnyhopping and strafing."
 		"chi"		"KreedZ（KZ）是一种移动玩法模式。运用连跳、加速等技巧攀爬并穿越障碍关卡."
-		"ua"		"KreedZ (KZ) - це режим про вміння пересуватися (мувмент). Підіймайся та долай перешкоди, використовуючи такі техніки, як баніхоп та стрейфи."
+		"ua"		"KreedZ (KZ) — це мувмент-режим. Підіймайтеся та долайте смуги перешкод за допомогою таких технік, як баніхоп і стрейфи."
 		"nl"		"KreedZ (KZ) is een gamemodus waarin beweging centraal staat. Klim en navigeer door hindernisbanen met technieken zoals bunnyhoppen en strafen."
 	}
 	"Welcome - Goal"
@@ -106,14 +106,14 @@
 	{
 		"en"		"More challenging. Identical to competitive CS2 movement. Some courses might not be possible on this mode."
 		"chi"		"更具挑战。与 CS2 官匹模式完全一致。部分关卡在此模式下可能无法完成."
-		"ua"		"Складніший режим. Механіка руху (мувменту) повністю ідентична змагальному CS2. Деякі курси можуть бути непрохідними в цьому режимі."
+		"ua"		"Складніший режим. Мувмент ідентичний змагальному CS2. Деякі курси можуть бути непрохідними в цьому режимі."
 		"nl"		"Een uitdagendere modus die identiek is aan de bewegingsmechanieken van competitief CS2. Sommige routes zijn mogelijk niet haalbaar in deze modus."
 	}
 	"Welcome - Mode Later"
 	{
 		// Follows "Type [/mode]".
 		"en"		"to switch at any time."
-		"ua"		", щоб змінити режим в будь-який час."
+		"ua"		"для зміни режиму в будь-який час."
 		"nl"		"om op elk moment te kunnen wisselen."
 	}
 	"Welcome - Radio Title"
@@ -127,28 +127,28 @@
 	{
 		// Followed by the radio1 command and the player's key for it: "Press the key bound to [radio1] ([X])".
 		"en"		"Press the key bound to"
-		"ua"		"Натисніть клавішу, яка відповідає"
+		"ua"		"Натисніть клавішу команди"
 		"nl"		"Druk op de toets die is gekoppeld aan"
 	}
 	"Welcome - Radio Open"
 	{
 		"en"		"to open the teleport menu, then pick an option with its number key."
 		"chi"		"打开传送菜单，然后用数字键选择选项."
-		"ua"		", щоб відкрити телепорт меню, а потім оберіть опцію за її номером."
+		"ua"		"щоб відкрити телепорт меню, і оберіть пункт відповідною цифрою."
 		"nl"		"om het teleporteermenu te openen. Kies vervolgens een optie met de bijbehorende nummertoets."
 	}
 	"Welcome - Radio Save"
 	{
 		"en"		"Save a checkpoint where you stand, and teleport back to it when you fall."
 		"chi"		"在站立处保存存点，掉落时传送回去."
-		"ua"		"Робіть чекпоїнт на місці, де стоїте, і повертайтеся до нього телепортом у разі падіння."
+		"ua"		"Робіть чекпоінт на місці, де стоїте, і повертайтеся до нього телепортом у разі падіння."
 		"nl"		"Sla een checkpoint op je huidige locatie op en teleporteer ernaar terug wanneer je valt."
 	}
 	"Welcome - Radio Runs"
 	{
 		"en"		"A run without teleports counts as PRO; one with them counts as TP."
 		"chi"		"不使用传送的跑图计为裸跳，使用传送的计为传送跑图."
-		"ua"		"Проходження без телепортацій рахується як PRO; з ними - як TP."
+		"ua"		"Проходження без телепортів зараховується як PRO; з ними — як TP."
 		"nl"		"Een run zonder teleports telt als PRO; een run met teleports telt als TP."
 	}
 	"Welcome - Commands Title"
@@ -162,7 +162,7 @@
 	{
 		"en"		"Type these in chat. New to KZ? Start on tier 1 and 2 courses."
 		"chi"		"在聊天中输入这些命令。刚接触 KZ？从难度等级 1 和 2 的关卡开始."
-		"ua"		"Напишіть ці команди в чаті. Новачок у KZ? Почніть свій шлях на легших мапах — tier 1 та 2."
+		"ua"		"Пишіть ці команди в чаті. Новачок у KZ? Почніть гру з легших мап — tier 1 та 2."
 		"nl"		"Typ deze commando's in de chat. Nieuw met KZ? Begin dan met routes van tier 1 en 2."
 	}
 	"Welcome - Command Restart"
@@ -225,14 +225,14 @@
 	{
 		"en"		"for every command, or"
 		"chi"		"查看全部命令，或"
-		"ua"		", щоб переглянути всі команди, або"
+		"ua"		"— переглянути усі команди, або"
 		"nl"		"voor alle beschikbare commando's, of"
 	}
 	"Welcome - More Again"
 	{
 		"en"		"to see this again."
 		"chi"		"再次查看本教程."
-		"ua"		", щоб переглянути цей посібник знову."
+		"ua"		"— щоб показати цей посібник знову."
 		"nl"		"om dit opnieuw te bekijken."
 	}
 }

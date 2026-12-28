@@ -161,7 +161,7 @@
 		"ru"		"Кнопки: {left} {forward} {back} {right} {duck} {jump}"
 		"fi"		"Näppäimet: {left} {forward} {back} {right} {duck} {jump}"
 		"sv"		"Knappar: {left} {forward} {back} {right} {duck} {jump}"
-		"ua"		"Кнопки: {left} {forward} {back} {right} {duck} {jump}"
+		"ua"		"Клавіші: {left} {forward} {back} {right} {duck} {jump}"
 		"tr"		"Tuşlar: {left} {forward} {back} {right} {duck} {jump}"
 		"it"		"Tasti: {left} {forward} {back} {right} {duck} {jump}"
 		"es"		"Teclas: {left} {forward} {back} {right} {duck} {jump}"
@@ -307,7 +307,7 @@
 		"#format"	"elements:s"
 		"en"		"{grey}Shown: {default}{elements}{grey}."
 		"chi"		"{grey}已显示：{default}{elements}{grey}."
-		"ua"		"{grey}Показується: {default}{elements}{grey}."
+		"ua"		"{grey}Показано: {default}{elements}{grey}."
 		"nl"		"{grey}Getoond: {default}{elements}{grey}."
 	}
 	"HideHUD Command Usage"
@@ -411,7 +411,7 @@
 		"en"		"Click an element to move it, or one of its corners to resize it"
 		"chi"		"点击元素可移动它，点击其角点可调整大小"
 		"zho"		"點擊元素可移動位置，拖曳角落可調整大小"
-		"ua"		"Натисніть на елемент, щоб перемістити його, або на один із його кутів, щоб змінити його розмір"
+		"ua"		"Клікніть елемент, щоб перемістити, або кут, щоб змінити розмір"
 		"ru"		"Кликните на элемент, чтобы его переместить, или на угол, чтобы изменить его размер"
 		"nl"		"Klik op een element om het te verplaatsen, of op een van de hoeken om het formaat te wijzigen"
 	}
@@ -447,7 +447,7 @@
 		"en"		"Hold: no snapping"
 		"chi"		"按住：不吸附"
 		"zho"		"按住：停用吸附"
-		"ua"		"Утримуйте щоб вільно переміщати"
+		"ua"		"Утрим.: без прив'язки"
 		"ru"		"Удержание: свободное перемещение"
 		"nl"		"Ingedrukt houden: vrij bewegen"
 	}
@@ -465,7 +465,7 @@
 		"en"		"{grey}Moving HUD elements needs the layout HUD style and a living player."
 		"chi"		"{grey}移动 HUD 元素需要布局 HUD 风格且玩家存活."
 		"zho"		"{grey}必須使用版面配置 HUD 樣式，且玩家處於存活狀態，才能移動 HUD 元素。"
-		"ua"		"{grey}Для переміщення елементів HUD потрібно увімкнути стиль Компонування (mhud стиль) та мати живого гравця на сервері."
+		"ua"		"{grey}Для переміщення елементів HUD потрібен стиль «Компонування» і бути живим (не в спостерігачах)."
 		"ru"		"{grey}Вы должны включить HUD и быть живы, чтобы перемещать элементы HUD."
 		"nl"		"{grey}Voor het verplaatsen van HUD-elementen is de layout-HUD-stijl en een levende speler nodig."
 	}
@@ -715,7 +715,7 @@
 		"en"		"No records yet"
 		"chi"		"暂无记录"
 		"zho"		"尚無紀錄"
-		"ua"		"Немає даних"
+		"ua"		"Рекордів немає"
 		"ru"		"Нет рекордов... пока"
 		"nl"		"Nog geen records"
 	}
