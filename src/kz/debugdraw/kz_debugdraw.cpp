@@ -7,6 +7,7 @@
 extern CConVar<i32> kz_showtriggers;
 extern CConVar<bool> kz_showplayerclips;
 extern CConVar<i32> kz_showcollision;
+extern CConVar<bool> kz_showbreakables;
 
 const CPhysAggregateData *KZ::debugdraw::GetAggregateData(CBaseEntity *entity)
 {
@@ -41,6 +42,7 @@ void KZ::debugdraw::OnPhysicsGameSystemFrameBoundary(void *pThis)
 		KZ::debugdraw::HideTriggerInfo();
 		KZ::debugdraw::ResetPlayerClips();
 		KZ::debugdraw::ResetCollision();
+		KZ::debugdraw::ResetBreakables();
 	}
 	if (kz_showtriggers.Get())
 	{
@@ -50,6 +52,11 @@ void KZ::debugdraw::OnPhysicsGameSystemFrameBoundary(void *pThis)
 	if (kz_showplayerclips.Get())
 	{
 		KZ::debugdraw::DrawPlayerClips(physicsGameSystem);
+	}
+	// Before the collision, which leaves out the breakables that are drawn here.
+	if (kz_showbreakables.Get())
+	{
+		KZ::debugdraw::DrawBreakables();
 	}
 	if (kz_showcollision.Get())
 	{
@@ -63,5 +70,6 @@ void KZ::debugdraw::OnActivateServer()
 	kz_showplayerclips.Set(false);
 	kz_showtriggers.Set(0);
 	kz_showcollision.Set(0);
+	kz_showbreakables.Set(false);
 	KZ::debugdraw::HideTriggerInfo();
 }

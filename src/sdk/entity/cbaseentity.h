@@ -81,6 +81,7 @@ public:
 	SCHEMA_FIELD(CUtlString, m_sUniqueHammerID)
 	SCHEMA_FIELD(CUtlSymbolLarge, m_target)
 	SCHEMA_FIELD(bool, m_bTakesDamage)
+	SCHEMA_FIELD(TakeDamageFlags_t, m_nTakeDamageFlags)
 	SCHEMA_FIELD(MoveType_t, m_MoveType)
 	SCHEMA_FIELD(MoveType_t, m_nActualMoveType)
 	SCHEMA_FIELD(Vector, m_vecBaseVelocity)

@@ -18,6 +18,7 @@ namespace KZ::debugmesh
 		TriggerInfo,
 		Collision,
 		EntityCollision,
+		Breakables,
 	};
 
 	struct Vertex

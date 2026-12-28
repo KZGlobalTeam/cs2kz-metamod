@@ -6,9 +6,6 @@
 #include "utils/logging.h"
 #include "bspflags.h"
 
-#include <cstring>
-#include <unordered_map>
-
 constexpr f32 STANDABLE_NORMAL = 0.7f;
 
 // What the movement traces of a player interact with.
@@ -21,24 +18,9 @@ constexpr u64 SHAPE_CONTENTS_MASK = CONTENTS_SOLID | CONTENTS_SKY | CONTENTS_PLA
 									| CONTENTS_PASS_BULLETS | CONTENTS_WATER | CONTENTS_SLIME;
 static_assert(SHAPE_CONTENTS_MASK == 0x1BDF9);
 
-// Everything that decides which faces of an entity are drawn, and where.
-struct EntityCollision
-{
-	CEntityHandle handle;
-	const CPhysAggregateData *aggregateData;
-	RnCollisionAttr_t attributes;
-	matrix3x4_t transform;
-
-	bool operator==(const EntityCollision &other) const
-	{
-		return handle == other.handle && aggregateData == other.aggregateData && !memcmp(&attributes, &other.attributes, sizeof(attributes))
-			   && !memcmp(&transform, &other.transform, sizeof(transform));
-	}
-};
-
 static_global bool clipsDrawn = false;
 static_global bool collisionDrawn = false;
-static_global std::unordered_map<i32, EntityCollision> drawnEntities;
+static_global KZ::debugdraw::EntityCollisions drawnEntities;
 
 void KZ::debugdraw::ResetPlayerClips()
 {
@@ -174,9 +156,9 @@ static_function bool IsSolidToPlayer(const RnCollisionAttr_t &entity, const RnCo
 	return IsGroupSolidToPlayer(group) && ((contents & PLAYER_INTERACTS_WITH) || entity.HasInteractsWithLayer(LAYER_INDEX_CONTENTS_PLAYER));
 }
 
-static_function void AddCollisionFace(KZ::debugmesh::Builder &builder, const std::vector<Vector> &points, const Vector &normal)
+static_function Color GetCollisionColor(const Vector &normal)
 {
-	builder.AddFace(points, normal, normal.z >= STANDABLE_NORMAL ? kz_collision_standable_color.Get() : kz_collision_wall_color.Get());
+	return normal.z >= STANDABLE_NORMAL ? kz_collision_standable_color.Get() : kz_collision_wall_color.Get();
 }
 
 static_function void DrawWorldCollision(CPhysicsGameSystem *gs)
@@ -190,17 +172,20 @@ static_function void DrawWorldCollision(CPhysicsGameSystem *gs)
 	collisionDrawn = ForEachWorldFace(
 		gs, [showClips](const RnCollisionAttr_t &attr)
 		{ return (showClips || !attr.HasInteractsAsLayer(LAYER_INDEX_CONTENTS_PLAYER_CLIP)) && IsSolidToPlayer(attr, attr); },
-		[&](const std::vector<Vector> &points, const Vector &normal) { AddCollisionFace(builder, points, normal); });
+		[&](const std::vector<Vector> &points, const Vector &normal) { builder.AddFace(points, normal, GetCollisionColor(normal)); });
 	builder.Draw(KZ::debugmesh::Group::Collision);
 }
 
-// False if the entity can't be solid or does not use the shapes of its model.
-static_function bool GetEntityCollision(CBaseEntity *entity, EntityCollision &collision)
+bool KZ::debugdraw::GetEntityCollision(CBaseEntity *entity, KZ::debugdraw::EntityCollision &collision)
 {
 	CCollisionProperty *property = entity->m_pCollision();
 	// Entity 0 is the map itself.
-	if (!property || entity->entindex() == 0 || property->m_nSolidType() != SOLID_VPHYSICS
-		|| !IsSolid(property->m_nSolidType(), property->m_usSolidFlags()))
+	if (!property || entity->entindex() == 0 || !IsSolid(property->m_nSolidType(), property->m_usSolidFlags()))
+	{
+		return false;
+	}
+	// Brushes with the `solid BSP` option use the shapes of their model too.
+	if (property->m_nSolidType() != SOLID_VPHYSICS && property->m_nSolidType() != SOLID_BSP)
 	{
 		return false;
 	}
@@ -215,31 +200,15 @@ static_function bool GetEntityCollision(CBaseEntity *entity, EntityCollision &co
 	return true;
 }
 
-// Entities can move, disappear or stop being solid, so this looks for changes every time.
-static_function void DrawEntityCollision()
+void KZ::debugdraw::DrawEntities(KZ::debugmesh::Group group, KZ::debugdraw::EntityCollisions &drawnEntities,
+								 KZ::debugdraw::EntityCollisions &&entities)
 {
-	if (!GameEntitySystem() || !KZ::debugmesh::IsAvailable())
-	{
-		return;
-	}
-	std::unordered_map<i32, EntityCollision> entities;
-	EntityInstanceIter_t iter;
-	for (CEntityInstance *pEnt = iter.First(); pEnt; pEnt = iter.Next())
-	{
-		CBaseEntity *entity = static_cast<CBaseEntity *>(pEnt);
-		EntityCollision collision;
-		if (GetEntityCollision(entity, collision))
-		{
-			entities[entity->entindex()] = collision;
-		}
-	}
-
 	for (const auto &[index, collision] : drawnEntities)
 	{
 		auto it = entities.find(index);
 		if (it == entities.end() || !(it->second == collision))
 		{
-			KZ::debugmesh::Clear(KZ::debugmesh::Group::EntityCollision, index);
+			KZ::debugmesh::Clear(group, index);
 		}
 	}
 	for (const auto &[index, collision] : entities)
@@ -250,13 +219,35 @@ static_function void DrawEntityCollision()
 			continue;
 		}
 		KZ::debugmesh::Builder builder;
-		const RnCollisionAttr_t &attributes = collision.attributes;
+		const KZ::debugdraw::EntityCollision &entity = collision;
 		KZ::debugmesh::ForEachFace(
-			collision.aggregateData, collision.transform, [&](const RnCollisionAttr_t &shape) { return IsSolidToPlayer(attributes, shape); },
-			[&](const std::vector<Vector> &points, const Vector &normal) { AddCollisionFace(builder, points, normal); });
-		builder.Draw(KZ::debugmesh::Group::EntityCollision, index);
+			entity.aggregateData, entity.transform, [&](const RnCollisionAttr_t &shape) { return IsSolidToPlayer(entity.attributes, shape); },
+			[&](const std::vector<Vector> &points, const Vector &normal)
+			{ builder.AddFace(points, normal, entity.color ? *entity.color : GetCollisionColor(normal)); });
+		builder.Draw(group, index);
 	}
 	drawnEntities = std::move(entities);
+}
+
+// Entities can move, disappear or stop being solid, so this looks for changes every time.
+static_function void DrawEntityCollision()
+{
+	if (!GameEntitySystem() || !KZ::debugmesh::IsAvailable())
+	{
+		return;
+	}
+	KZ::debugdraw::EntityCollisions entities;
+	EntityInstanceIter_t iter;
+	for (CEntityInstance *pEnt = iter.First(); pEnt; pEnt = iter.Next())
+	{
+		CBaseEntity *entity = static_cast<CBaseEntity *>(pEnt);
+		KZ::debugdraw::EntityCollision collision;
+		if (!KZ::debugdraw::IsDrawnAsBreakable(entity) && KZ::debugdraw::GetEntityCollision(entity, collision))
+		{
+			entities[entity->entindex()] = collision;
+		}
+	}
+	KZ::debugdraw::DrawEntities(KZ::debugmesh::Group::EntityCollision, drawnEntities, std::move(entities));
 }
 
 void KZ::debugdraw::DrawCollision(CPhysicsGameSystem *gs)

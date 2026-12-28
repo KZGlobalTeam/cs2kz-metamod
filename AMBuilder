@@ -118,6 +118,7 @@ def configure_main(sdk_target, sdk, cxx):
     os.path.join(builder.sourcePath, 'src', 'kz', 'checkpoint', 'commands.cpp'),
     
     os.path.join(builder.sourcePath, 'src', 'kz', 'debugdraw', 'kz_debugdraw.cpp'),
+    os.path.join(builder.sourcePath, 'src', 'kz', 'debugdraw', 'breakables.cpp'),
     os.path.join(builder.sourcePath, 'src', 'kz', 'debugdraw', 'collision.cpp'),
     os.path.join(builder.sourcePath, 'src', 'kz', 'debugdraw', 'debug_mesh.cpp'),
     os.path.join(builder.sourcePath, 'src', 'kz', 'debugdraw', 'triggers.cpp'),
