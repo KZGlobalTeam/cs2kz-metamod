@@ -846,7 +846,7 @@ void KZGlobalService::WS::OnErrorMessage(const ix::WebSocketErrorInfo &errorInfo
 		case 401:
 		case 403:
 		{
-			if (errorInfo.reason.find("already connected"))
+			if (errorInfo.reason.find("already connected") != std::string::npos)
 			{
 				KZGlobalService::WS::socket->enableAutomaticReconnection();
 				KZGlobalService::WS::socket->setMinWaitBetweenReconnectionRetries(60'000 /* ms */);
