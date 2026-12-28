@@ -214,7 +214,6 @@ void PlayerManager::OnValidateAuthTicket(ValidateAuthTicketResponse_t *pResponse
 	{
 		return;
 	}
-	uint64 iSteamId = pResponse->m_SteamID.ConvertToUint64();
 
 	for (Player *player : players)
 	{

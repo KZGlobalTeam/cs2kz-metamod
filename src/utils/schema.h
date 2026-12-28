@@ -123,7 +123,6 @@ inline constexpr uint64_t hash_64_fnv1a_const(const char *const str, const uint6
 		void Set(type& val)                                                                                                  \
 		{                                                                                                                    \
 			static const auto m_key = schema::GetOffset(m_className, m_classNameHash, #varName, m_varNameHash);              \
-			static const auto m_chain = schema::FindChainOffset(m_className, m_classNameHash);                               \
 			static const auto m_offset = offsetof(ThisClass, varName);                                                       \
 																															 \
 			uintptr_t pThisClass = ((uintptr_t)this - m_offset);                                                             \
