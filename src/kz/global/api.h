@@ -22,6 +22,14 @@ namespace KZ::api
 		return mode == Mode::Vanilla ? 1 : 0;
 	}
 
+	struct StyleInfo
+	{
+		std::string name;
+		std::string checksum;
+
+		bool ToJson(Json &json) const;
+	};
+
 	// The API's name for a style short name ("ABH" -> "auto-bhop"); unknown names are returned unchanged.
 	std::string_view GetStyleApiName(std::string_view shortName);
 

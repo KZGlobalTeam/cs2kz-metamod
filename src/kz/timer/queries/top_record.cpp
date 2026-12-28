@@ -36,6 +36,48 @@ struct TopRecordRequest : public BaseRequest
 		player->languageService->PrintConsole(false, false, "Top Record Command Usage - Console");
 	}
 
+	struct OnWorldRecordsQueried : public KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords>
+	{
+		u64 uid;
+
+		inline OnWorldRecordsQueried(u64 uid) : uid(uid) {}
+
+		virtual void OnSuccess(KZ::api::messages::WorldRecords &&records) override
+		{
+			TopRecordRequest *req = (TopRecordRequest *)TopRecordRequest::Find(this->uid);
+			if (!req)
+			{
+				return;
+			}
+
+			if (records.map.has_value() && records.course.has_value())
+			{
+				req->mapName = records.map->name.c_str();
+				req->courseName = records.course->name.c_str();
+				req->globalStatus = ResponseStatus::RECEIVED;
+			}
+			else
+			{
+				req->globalStatus = ResponseStatus::DISABLED;
+				return;
+			}
+
+			req->wrData.hasRecord = records.overall.has_value();
+			if (req->wrData.hasRecord)
+			{
+				req->wrData.holder = records.overall->player.name.c_str();
+				req->wrData.runTime = records.overall->time;
+				req->wrData.teleportsUsed = records.overall->teleports;
+			}
+			req->wrData.hasRecordPro = records.pro.has_value();
+			if (req->wrData.hasRecordPro)
+			{
+				req->wrData.holderPro = records.pro->player.name.c_str();
+				req->wrData.runTimePro = records.pro->time;
+			}
+		}
+	};
+
 	virtual void QueryGlobal()
 	{
 		if (this->requestingFirstCourse)
@@ -48,43 +90,7 @@ struct TopRecordRequest : public BaseRequest
 
 			std::string_view map = this->mapName;
 			std::string_view course = this->courseName;
-			KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords> callback(TopRecordRequest::OnWorldRecordsQueried, this->uid);
-			KZGlobalService::QueryWorldRecords(map, course, this->apiMode, std::move(callback));
-		}
-	}
-
-	static void OnWorldRecordsQueried(const KZ::api::messages::WorldRecords &records, u64 uid)
-	{
-		TopRecordRequest *req = (TopRecordRequest *)TopRecordRequest::Find(uid);
-		if (!req)
-		{
-			return;
-		}
-
-		if (records.map.has_value() && records.course.has_value())
-		{
-			req->mapName = records.map->name.c_str();
-			req->courseName = records.course->name.c_str();
-			req->globalStatus = ResponseStatus::RECEIVED;
-		}
-		else
-		{
-			req->globalStatus = ResponseStatus::DISABLED;
-			return;
-		}
-
-		req->wrData.hasRecord = records.overall.has_value();
-		if (req->wrData.hasRecord)
-		{
-			req->wrData.holder = records.overall->player.name.c_str();
-			req->wrData.runTime = records.overall->time;
-			req->wrData.teleportsUsed = records.overall->teleports;
-		}
-		req->wrData.hasRecordPro = records.pro.has_value();
-		if (req->wrData.hasRecordPro)
-		{
-			req->wrData.holderPro = records.pro->player.name.c_str();
-			req->wrData.runTimePro = records.pro->time;
+			KZGlobalService::QueryWorldRecords(map, course, this->apiMode, OnWorldRecordsQueried(this->uid));
 		}
 	}
 

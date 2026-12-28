@@ -29,7 +29,7 @@ void KZGlobalService::ReplayManager::RetryUpload(std::shared_ptr<PendingUpload> 
 	KZ_LOG_WARN(LogChannel::Global, "Failed to upload replay %s (%s); retrying.\n", upload->recordID.ToString().c_str(), reason);
 	upload->notBefore = std::chrono::steady_clock::now() + uploadRetryDelay;
 
-	std::lock_guard _guard(KZGlobalService::replayManager.mutex);
+	std::scoped_lock _guard(KZGlobalService::replayManager.mutex);
 	KZGlobalService::replayManager.pendingUploads.push_back(std::move(*upload));
 }
 
@@ -60,7 +60,7 @@ void KZGlobalService::ReplayManager::ProcessUploads()
 
 	std::string apiUrl;
 
-	if (!KZGlobalService::GetApiHttpUrl(apiUrl))
+	if (!KZGlobalService::GetApiUrl(apiUrl))
 	{
 		KZ_LOG_WARN(LogChannel::Global, "Dropping %zu replay upload(s) because `apiUrl` is invalid.\n", uploadsToProcess.size());
 		for (const PendingUpload &upload : uploadsToProcess)
@@ -68,6 +68,11 @@ void KZGlobalService::ReplayManager::ProcessUploads()
 			OnAPIUploadFinished(upload.recordID, false);
 		}
 		return;
+	}
+
+	if (apiUrl.back() != '/')
+	{
+		apiUrl += "/";
 	}
 
 	for (PendingUpload &pendingUpload : uploadsToProcess)

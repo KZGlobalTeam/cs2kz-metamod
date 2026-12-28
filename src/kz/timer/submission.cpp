@@ -90,7 +90,7 @@ RunSubmission::RunSubmission(KZPlayer *player)
 	if (this->apiMode.has_value())
 	{
 		// clang-format off
-		KZGlobalService::WithCurrentMapState([&](const std::optional<KZ::api::Map> &currentMapInfo, bool confirmed)
+		KZGlobalService::WithCurrentMap([&](const std::optional<KZ::api::Map> &currentMapInfo, bool confirmed)
 		{
 			if (!confirmed)
 			{
@@ -225,11 +225,14 @@ void RunSubmission::SubmitGlobal()
 	data.time = this->time;
 	data.teleports = this->teleports;
 	data.modeMD5 = this->mode.md5;
-	data.styles = this->styles;
+	for (const auto &style : this->styles)
+	{
+		data.styles.push_back({std::string(KZ::api::GetStyleApiName(style.name)), style.md5});
+	}
 	data.metadata = this->metadata;
 
-	KZGlobalService::MessageCallback<KZ::api::messages::NewRecordAck> callback(RunSubmission::OnGlobalRecordSubmitted, this->uid);
-	KZGlobalService::SubmitRecordResult submissionResult = player->globalService->SubmitRecord(std::move(data), std::move(callback));
+	KZGlobalService::SubmitRecordResult submissionResult =
+		player->globalService->SubmitRecord(std::move(data), RunSubmission::OnGlobalRecordSubmitted(this->uid));
 
 	if (kz_debug_announce_global.Get())
 	{
@@ -267,7 +270,7 @@ void RunSubmission::SubmitGlobal()
 			}
 			break;
 		}
-		case KZGlobalService::SubmitRecordResult::Submitted:
+		case KZGlobalService::SubmitRecordResult::QueuedAndWillProbablyBeSentVerySoon:
 		{
 			this->global = true;
 			break;
@@ -403,7 +406,7 @@ void RunSubmission::TryFinalize()
 		bool isGlobal = false;
 
 		// clang-format off
-		KZGlobalService::WithCurrentMapState([&](const std::optional<KZ::api::Map> &currentMapInfo, bool confirmed)
+		KZGlobalService::WithCurrentMap([&](const std::optional<KZ::api::Map> &currentMapInfo, bool confirmed)
 		{
 			if (!confirmed)
 			{
@@ -768,11 +771,13 @@ void RunSubmission::CheckAll()
 // Global API callback
 // ---------------------------------------------------------------------------
 
-void RunSubmission::OnGlobalRecordSubmitted(const KZ::api::messages::NewRecordAck &ack, u32 uid)
-{
-	KZ_LOG_INFO(LogChannel::Global, "[%u] Record submitted under ID %s\n", uid, ack.recordId.c_str());
+RunSubmission::OnGlobalRecordSubmitted::OnGlobalRecordSubmitted(u32 uid) : uid(uid) {}
 
-	RunSubmission *sub = RunSubmission::Get(uid);
+void RunSubmission::OnGlobalRecordSubmitted::OnSuccess(KZ::api::messages::NewRecordAck &&ack)
+{
+	KZ_LOG_INFO(LogChannel::Global, "[%u] Record submitted under ID %s\n", this->uid, ack.recordId.c_str());
+
+	RunSubmission *sub = RunSubmission::Get(this->uid);
 	if (!sub)
 	{
 		return;

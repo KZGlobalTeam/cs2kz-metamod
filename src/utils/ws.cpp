@@ -32,7 +32,18 @@ bool KZWebSocket::Handle::MayReconnect()
 	return socket && (socket->socket.getReadyState() == ix::ReadyState::Connecting || socket->socket.isAutomaticReconnectionEnabled());
 }
 
-size_t KZWebSocket::Handle::ReceiveMessages(std::vector<Message> &buf)
+bool KZWebSocket::Handle::EnableAutomaticReconnection()
+{
+	if (std::shared_ptr<KZWebSocket> socket = this->socket.lock())
+	{
+		socket->socket.enableAutomaticReconnection();
+		return true;
+	}
+
+	return false;
+}
+
+size_t KZWebSocket::Handle::ReceiveMessages(std::vector<Message> &buf, size_t limit)
 {
 	std::shared_ptr<KZWebSocket> socket = this->socket.lock();
 
@@ -41,16 +52,17 @@ size_t KZWebSocket::Handle::ReceiveMessages(std::vector<Message> &buf)
 		return 0;
 	}
 
-	if (buf.empty())
+	std::lock_guard<std::mutex> _guard(socket->mtx);
+
+	if (buf.empty() && socket->receiveQueue.size() <= limit)
 	{
-		std::lock_guard<std::mutex> _guard(socket->mtx);
 		buf.swap(socket->receiveQueue);
 		return buf.size();
 	}
 
 	size_t count = 0;
 
-	for (auto it = socket->receiveQueue.begin(); it != socket->receiveQueue.end(); it = socket->receiveQueue.erase(it))
+	for (auto it = socket->receiveQueue.begin(); count < limit && it != socket->receiveQueue.end(); it = socket->receiveQueue.erase(it))
 	{
 		buf.emplace_back(std::move(*it));
 		count += 1;
@@ -198,7 +210,20 @@ void KZWebSocket::RunDispatchLoop()
 void KZWebSocket::OnWebSocketMessage(const std::string &data, bool binary)
 {
 	KZ_LOG_INFO(LogChannel::WS, "received %s message\n", binary ? "binary" : "text");
-	KZ_LOG_DEBUG(LogChannel::WS, "message payload:\n```\n%s\n```\n", data.c_str());
+
+	if (!binary)
+	{
+		if (data.size() <= 1024)
+		{
+			KZ_LOG_DEBUG(LogChannel::WS, "message payload:\n```\n%s\n```\n", data.c_str());
+		}
+		else
+		{
+			std::string truncatedData(data);
+			truncatedData.resize(1024);
+			KZ_LOG_DEBUG(LogChannel::WS, "message payload:\n```\n%s...(truncated)\n```\n", truncatedData.c_str());
+		}
+	}
 
 	Json json(data);
 	Message message;

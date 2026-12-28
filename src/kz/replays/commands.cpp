@@ -665,6 +665,52 @@ namespace KZ::replaysystem::commands
 		}
 	};
 
+	struct OnWorldRecords : public KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords>
+	{
+		CPlayerUserId userID;
+		bool isPro;
+
+		OnWorldRecords(CPlayerUserId userID, bool isPro) : userID(userID), isPro(isPro) {}
+
+		virtual void OnSuccess(KZ::api::messages::WorldRecords &&records) override
+		{
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (!p)
+			{
+				return;
+			}
+			const auto &record = this->isPro ? records.pro : records.overall;
+			if (!record.has_value())
+			{
+				p->languageService->PrintChat(true, false, "Replay - WR Not Found");
+				return;
+			}
+			PlayReplayByID(p, record->id.c_str());
+		}
+
+		virtual void OnError(const KZ::api::messages::Error &error) override
+		{
+			KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords>::OnError(error);
+
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (p)
+			{
+				p->languageService->PrintChat(true, false, "Replay - WR Not Found");
+			}
+		}
+
+		virtual void OnCancelled() override
+		{
+			KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords>::OnCancelled();
+
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (p)
+			{
+				p->languageService->PrintChat(true, false, "Replay - WR Not Found");
+			}
+		}
+	};
+
 	static void LoadWRReplay(KZPlayer *player, bool isPro, const RecordContext &ctx)
 	{
 		if (!KZGlobalService::IsAvailable())
@@ -673,32 +719,7 @@ namespace KZ::replaysystem::commands
 			return;
 		}
 		player->languageService->PrintChat(true, false, "Replay - Querying WR");
-		// clang-format off
-		KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords> callback(
-			[userID = ctx.playerUserID, isPro](const KZ::api::messages::WorldRecords &records)
-			{
-				KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-				if (!p) return;
-				const auto &record = isPro ? records.pro : records.overall;
-				if (!record.has_value())
-				{
-					p->languageService->PrintChat(true, false, "Replay - WR Not Found");
-					return;
-				}
-				PlayReplayByID(p, record->id.c_str());
-			});
-		callback.OnError([userID = ctx.playerUserID](const KZ::api::messages::Error &)
-		{
-			KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-			if (p) p->languageService->PrintChat(true, false, "Replay - WR Not Found");
-		});
-		callback.OnCancelled([userID = ctx.playerUserID](KZGlobalService::MessageCallbackCancelReason)
-		{
-			KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-			if (p) p->languageService->PrintChat(true, false, "Replay - WR Not Found");
-		});
-		// clang-format on
-		KZGlobalService::QueryWorldRecords(ctx.mapName, ctx.courseName, ctx.apiMode, std::move(callback));
+		KZGlobalService::QueryWorldRecords(ctx.mapName, ctx.courseName, ctx.apiMode, OnWorldRecords(ctx.playerUserID, isPro));
 	}
 
 	static void LoadSRReplay(KZPlayer *player, bool isPro, const RecordContext &ctx)
@@ -728,6 +749,52 @@ namespace KZ::replaysystem::commands
 		KZDatabaseService::QueryRecords(ctx.mapName, ctx.courseName, ctx.localModeID, 1, 0, onSuccess, onFailure);
 	}
 
+	struct LoadGPBReplayOnPersonalBest : public KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>
+	{
+		CPlayerUserId userID;
+		bool isPro;
+
+		LoadGPBReplayOnPersonalBest(CPlayerUserId userID, bool isPro) : userID(userID), isPro(isPro) {}
+
+		virtual void OnSuccess(KZ::api::messages::PersonalBest &&pb) override
+		{
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (!p)
+			{
+				return;
+			}
+			const auto &record = this->isPro ? pb.pro : pb.overall;
+			if (!record.has_value())
+			{
+				p->languageService->PrintChat(true, false, "Replay - GPB Not Found");
+				return;
+			}
+			PlayReplayByID(p, record->id.c_str());
+		}
+
+		virtual void OnError(const KZ::api::messages::Error &error) override
+		{
+			KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>::OnError(error);
+
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (p)
+			{
+				p->languageService->PrintChat(true, false, "Replay - GPB Not Found");
+			}
+		}
+
+		virtual void OnCancelled() override
+		{
+			KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>::OnCancelled();
+
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (p)
+			{
+				p->languageService->PrintChat(true, false, "Replay - GPB Not Found");
+			}
+		}
+	};
+
 	static void LoadGPBReplay(KZPlayer *player, bool isPro, const RecordContext &ctx)
 	{
 		if (!KZGlobalService::IsAvailable())
@@ -741,32 +808,8 @@ namespace KZ::replaysystem::commands
 		params.map = ctx.mapName;
 		params.course = ctx.courseName;
 		params.mode = ctx.apiMode;
-		// clang-format off
-		KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest> callback(
-			[userID = ctx.playerUserID, isPro](const KZ::api::messages::PersonalBest &pb)
-			{
-				KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-				if (!p) return;
-				const auto &record = isPro ? pb.pro : pb.overall;
-				if (!record.has_value())
-				{
-					p->languageService->PrintChat(true, false, "Replay - GPB Not Found");
-					return;
-				}
-				PlayReplayByID(p, record->id.c_str());
-			});
-		callback.OnError([userID = ctx.playerUserID](const KZ::api::messages::Error &)
-		{
-			KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-			if (p) p->languageService->PrintChat(true, false, "Replay - GPB Not Found");
-		});
-		callback.OnCancelled([userID = ctx.playerUserID](KZGlobalService::MessageCallbackCancelReason)
-		{
-			KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-			if (p) p->languageService->PrintChat(true, false, "Replay - GPB Not Found");
-		});
-		// clang-format on
-		KZGlobalService::QueryPB(params, std::move(callback));
+
+		KZGlobalService::QueryPB(params, LoadGPBReplayOnPersonalBest(ctx.playerUserID, isPro));
 	}
 
 	static void LoadSPBReplay(KZPlayer *player, bool isPro, const RecordContext &ctx)
@@ -798,6 +841,61 @@ namespace KZ::replaysystem::commands
 		KZDatabaseService::QueryPBRankless(steamID64, ctx.mapName, ctx.courseName, ctx.localModeID, 0, onSuccess, onFailure);
 	}
 
+	struct LoadReplayOnPersonalBest : public KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>
+	{
+		CPlayerUserId userID;
+		bool isPro;
+		std::string mapName;
+		std::string courseName;
+		u32 localModeID;
+
+		LoadReplayOnPersonalBest(CPlayerUserId userID, bool isPro, const std::string &mapName, const std::string &courseName, u32 localModeID)
+			: userID(userID), isPro(isPro), mapName(mapName), courseName(courseName), localModeID(localModeID)
+		{
+		}
+
+		virtual void OnSuccess(KZ::api::messages::PersonalBest &&pb) override
+		{
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(this->userID);
+			if (!p)
+			{
+				return;
+			}
+			const auto &record = isPro ? pb.pro : pb.overall;
+			if (record.has_value())
+			{
+				PlayReplayByID(p, record->id.c_str());
+				return;
+			}
+			// GPB not found — fall back to server PB
+			RecordContext spbCtx(this->userID, this->mapName, this->courseName, {}, this->localModeID);
+			LoadSPBReplay(p, this->isPro, spbCtx);
+		}
+
+		virtual void OnError(const KZ::api::messages::Error &error) override
+		{
+			KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>::OnError(error);
+			this->SPBFallback();
+		}
+
+		virtual void OnCancelled() override
+		{
+			KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>::OnCancelled();
+			this->SPBFallback();
+		}
+
+		void SPBFallback()
+		{
+			KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
+			if (!p)
+			{
+				return;
+			}
+			RecordContext spbCtx(this->userID, this->mapName, this->courseName, {}, this->localModeID);
+			LoadSPBReplay(p, this->isPro, spbCtx);
+		}
+	};
+
 	static void LoadPBReplay(KZPlayer *player, bool isPro, bool isGlobalMode, const RecordContext &ctx)
 	{
 		if (!isGlobalMode || !KZGlobalService::IsAvailable())
@@ -811,34 +909,7 @@ namespace KZ::replaysystem::commands
 		params.map = ctx.mapName;
 		params.course = ctx.courseName;
 		params.mode = ctx.apiMode;
-		// clang-format off
-		KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest> callback(
-			[userID = ctx.playerUserID, isPro, mapName = ctx.mapName, courseName = ctx.courseName, localModeID = ctx.localModeID]
-			(const KZ::api::messages::PersonalBest &pb)
-			{
-				KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-				if (!p) return;
-				const auto &record = isPro ? pb.pro : pb.overall;
-				if (record.has_value())
-				{
-					PlayReplayByID(p, record->id.c_str());
-					return;
-				}
-				// GPB not found — fall back to server PB
-				RecordContext spbCtx(userID, mapName, courseName, {}, localModeID);
-				LoadSPBReplay(p, isPro, spbCtx);
-			});
-		auto spbFallback = [userID = ctx.playerUserID, isPro, mapName = ctx.mapName, courseName = ctx.courseName, localModeID = ctx.localModeID]()
-		{
-			KZPlayer *p = g_pKZPlayerManager->ToPlayer(userID);
-			if (!p) return;
-			RecordContext spbCtx(userID, mapName, courseName, {}, localModeID);
-			LoadSPBReplay(p, isPro, spbCtx);
-		};
-		callback.OnError([spbFallback](const KZ::api::messages::Error &) { spbFallback(); });
-		callback.OnCancelled([spbFallback](KZGlobalService::MessageCallbackCancelReason) { spbFallback(); });
-		// clang-format on
-		KZGlobalService::QueryPB(params, std::move(callback));
+		KZGlobalService::QueryPB(params, LoadReplayOnPersonalBest(ctx.playerUserID, isPro, ctx.mapName, ctx.courseName, ctx.localModeID));
 	}
 
 	void LoadReplayForRecord(KZPlayer *player, RecordType type, const char *courseArg, const char *modeArg)

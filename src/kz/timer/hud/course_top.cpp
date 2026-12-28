@@ -171,20 +171,8 @@ void CourseTopWindow::QueryCards()
 	}
 
 	const CPlayerUserId userID = this->player->GetClient()->GetUserID();
-	KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords> onWorldRecords(
-		[userID, serial](const KZ::api::messages::WorldRecords &records)
-		{
-			KZPlayer *player = g_pKZPlayerManager->ToPlayer(userID);
-			CourseTopWindow *window = player ? player->uiService->GetWindow<CourseTopWindow>() : nullptr;
-			if (!window || window->cardSerial != serial)
-			{
-				return;
-			}
-			window->worldRecord[Overall] = records.overall;
-			window->worldRecord[Pro] = records.pro;
-			window->Render();
-		});
-	KZGlobalService::QueryWorldRecords(this->result.map, this->result.course, mode, std::move(onWorldRecords));
+
+	KZGlobalService::QueryWorldRecords(this->result.map, this->result.course, mode, OnWorldRecords(userID, serial));
 
 	// The SteamID claimed by the client is good enough before Steam validates it because records are public.
 	const u64 steamId = this->player->GetSteamId64(false);
@@ -197,20 +185,33 @@ void CourseTopWindow::QueryCards()
 	params.map = this->result.map;
 	params.course = this->result.course;
 	params.mode = mode;
-	KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest> onPersonalBest(
-		[userID, serial](const KZ::api::messages::PersonalBest &pb)
-		{
-			KZPlayer *player = g_pKZPlayerManager->ToPlayer(userID);
-			CourseTopWindow *window = player ? player->uiService->GetWindow<CourseTopWindow>() : nullptr;
-			if (!window || window->cardSerial != serial)
-			{
-				return;
-			}
-			window->ownRecord[Overall] = pb.overall;
-			window->ownRecord[Pro] = pb.pro;
-			window->Render();
-		});
-	KZGlobalService::QueryPB(params, std::move(onPersonalBest));
+	KZGlobalService::QueryPB(params, OnPersonalBest(userID, serial));
+}
+
+void CourseTopWindow::OnWorldRecords::OnSuccess(KZ::api::messages::WorldRecords &&records)
+{
+	KZPlayer *player = g_pKZPlayerManager->ToPlayer(this->userID);
+	CourseTopWindow *window = player ? player->uiService->GetWindow<CourseTopWindow>() : nullptr;
+	if (!window || window->cardSerial != this->serial)
+	{
+		return;
+	}
+	window->worldRecord[Overall] = records.overall;
+	window->worldRecord[Pro] = records.pro;
+	window->Render();
+}
+
+void CourseTopWindow::OnPersonalBest::OnSuccess(KZ::api::messages::PersonalBest &&pb)
+{
+	KZPlayer *player = g_pKZPlayerManager->ToPlayer(this->userID);
+	CourseTopWindow *window = player ? player->uiService->GetWindow<CourseTopWindow>() : nullptr;
+	if (!window || window->cardSerial != this->serial)
+	{
+		return;
+	}
+	window->ownRecord[Overall] = pb.overall;
+	window->ownRecord[Pro] = pb.pro;
+	window->Render();
 }
 
 bool CourseTopWindow::IsCurrentMap()
@@ -252,19 +253,21 @@ void CourseTopWindow::QueryMapInfo()
 	{
 		return;
 	}
-	KZGlobalService::MessageCallback<std::optional<KZ::api::Map>> onMapInfo(
-		[userID, serial](const std::optional<KZ::api::Map> &map)
-		{
-			KZPlayer *player = g_pKZPlayerManager->ToPlayer(userID);
-			CourseTopWindow *window = player ? player->uiService->GetWindow<CourseTopWindow>() : nullptr;
-			if (!window || window->mapInfoSerial != serial)
-			{
-				return;
-			}
-			window->mapInfo = map;
-			window->Render();
-		});
-	KZGlobalService::QueryMapInfo(this->query.map, std::move(onMapInfo));
+	KZGlobalService::QueryMapInfo(this->query.map, OnMapInfo(userID, serial));
+}
+
+void CourseTopWindow::OnMapInfo::OnSuccess(KZ::api::messages::MapInfo &&mapInfo)
+{
+	const std::optional<KZ::api::Map> &map = mapInfo.map;
+
+	KZPlayer *player = g_pKZPlayerManager->ToPlayer(this->userID);
+	CourseTopWindow *window = player ? player->uiService->GetWindow<CourseTopWindow>() : nullptr;
+	if (!window || window->mapInfoSerial != this->serial)
+	{
+		return;
+	}
+	window->mapInfo = std::move(mapInfo.map);
+	window->Render();
 }
 
 std::vector<std::string> CourseTopWindow::GetMapCourseNames()

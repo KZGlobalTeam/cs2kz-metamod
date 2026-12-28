@@ -1,7 +1,9 @@
 #pragma once
 
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -67,12 +69,40 @@ public:
 		 */
 		bool MayReconnect();
 
+		bool EnableAutomaticReconnection();
+
+		template<typename Rep, typename Period>
+		bool SetMaxWaitBetweenReconnectionRetries(std::chrono::duration<Rep, Period> duration)
+		{
+			if (std::shared_ptr<KZWebSocket> socket = this->socket.lock())
+			{
+				socket->socket.setMaxWaitBetweenReconnectionRetries(
+					std::chrono::duration_cast<std::chrono::milliseconds, Rep, Period>(duration).count());
+				return true;
+			}
+
+			return false;
+		}
+
+		template<typename Rep, typename Period>
+		bool SetMinWaitBetweenReconnectionRetries(std::chrono::duration<Rep, Period> duration)
+		{
+			if (std::shared_ptr<KZWebSocket> socket = this->socket.lock())
+			{
+				socket->socket.setMinWaitBetweenReconnectionRetries(
+					std::chrono::duration_cast<std::chrono::milliseconds, Rep, Period>(duration).count());
+				return true;
+			}
+
+			return false;
+		}
+
 		/**
-		 * Receives as many messages as are currently available into the given buffer.
+		 * Receives up to `limit` messages into the given buffer.
 		 *
 		 * Returns how many messages have been received.
 		 */
-		size_t ReceiveMessages(std::vector<Message> &buf);
+		size_t ReceiveMessages(std::vector<Message> &buf, size_t limit = (std::numeric_limits<size_t>::max)());
 
 		/**
 		 * Enqueues a message to be sent as soon as possible.
@@ -109,6 +139,12 @@ public:
 	{
 		Configure(url, std::forward<F>(onMessageCallback));
 		this->socket.setExtraHeaders(extraHeaders);
+	}
+
+	template<class Rep = u64, class Period = std::ratio<1>>
+	inline void ConfigurePingInterval(std::chrono::duration<Rep, Period> duration)
+	{
+		this->socket.setPingInterval(std::chrono::duration_cast<std::chrono::seconds>(duration).count());
 	}
 
 	/**

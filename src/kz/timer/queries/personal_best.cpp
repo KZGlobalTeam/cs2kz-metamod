@@ -89,6 +89,58 @@ struct PBRequest : public BaseRequest
 		}
 	}
 
+	struct OnPBQueried : public KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>
+	{
+		u64 uid;
+
+		inline OnPBQueried(u64 uid) : uid(uid) {}
+
+		virtual void OnSuccess(KZ::api::messages::PersonalBest &&pb) override
+		{
+			PBRequest *req = (PBRequest *)PBRequest::Find(this->uid);
+			if (!req)
+			{
+				return;
+			}
+
+			if (req->requestingGlobalPlayer && req->localStatus == ResponseStatus::ENABLED && pb.player.has_value())
+			{
+				req->requestingGlobalPlayer = false;
+				req->queryLocalRanking = !pb.player->isBanned;
+			}
+
+			if (pb.map.has_value() && pb.course.has_value())
+			{
+				req->mapName = pb.map->name.c_str();
+				req->courseName = pb.course->name.c_str();
+				req->globalStatus = ResponseStatus::RECEIVED;
+			}
+			else
+			{
+				req->globalStatus = ResponseStatus::DISABLED;
+				return;
+			}
+
+			req->gpbData.hasPB = pb.overall.has_value();
+			if (req->gpbData.hasPB)
+			{
+				req->gpbData.runTime = pb.overall->time;
+				req->gpbData.rank = pb.overall->nubRank;
+				req->gpbData.maxRank = pb.overall->nubMaxRank;
+				req->gpbData.teleportsUsed = pb.overall->teleports;
+				req->gpbData.points = pb.overall->nubPoints;
+			}
+			req->gpbData.hasPBPro = pb.pro.has_value();
+			if (req->gpbData.hasPBPro)
+			{
+				req->gpbData.runTimePro = pb.pro->time;
+				req->gpbData.rankPro = pb.pro->proRank;
+				req->gpbData.maxRankPro = pb.pro->proMaxRank;
+				req->gpbData.pointsPro = pb.pro->proPoints;
+			}
+		}
+	};
+
 	virtual void QueryGlobal()
 	{
 		if (this->requestingLocalPlayer || this->requestingFirstCourse)
@@ -121,53 +173,7 @@ struct PBRequest : public BaseRequest
 			params.styles.emplace_back(style);
 		}
 
-		KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest> callback(PBRequest::OnPBQueried, this->uid);
-		KZGlobalService::QueryPB(std::move(params), std::move(callback));
-	}
-
-	static void OnPBQueried(const KZ::api::messages::PersonalBest &pb, u64 uid)
-	{
-		PBRequest *req = (PBRequest *)PBRequest::Find(uid);
-		if (!req)
-		{
-			return;
-		}
-
-		if (req->requestingGlobalPlayer && req->localStatus == ResponseStatus::ENABLED && pb.player.has_value())
-		{
-			req->requestingGlobalPlayer = false;
-			req->queryLocalRanking = !pb.player->isBanned;
-		}
-
-		if (pb.map.has_value() && pb.course.has_value())
-		{
-			req->mapName = pb.map->name.c_str();
-			req->courseName = pb.course->name.c_str();
-			req->globalStatus = ResponseStatus::RECEIVED;
-		}
-		else
-		{
-			req->globalStatus = ResponseStatus::DISABLED;
-			return;
-		}
-
-		req->gpbData.hasPB = pb.overall.has_value();
-		if (req->gpbData.hasPB)
-		{
-			req->gpbData.runTime = pb.overall->time;
-			req->gpbData.rank = pb.overall->nubRank;
-			req->gpbData.maxRank = pb.overall->nubMaxRank;
-			req->gpbData.teleportsUsed = pb.overall->teleports;
-			req->gpbData.points = pb.overall->nubPoints;
-		}
-		req->gpbData.hasPBPro = pb.pro.has_value();
-		if (req->gpbData.hasPBPro)
-		{
-			req->gpbData.runTimePro = pb.pro->time;
-			req->gpbData.rankPro = pb.pro->proRank;
-			req->gpbData.maxRankPro = pb.pro->proMaxRank;
-			req->gpbData.pointsPro = pb.pro->proPoints;
-		}
+		KZGlobalService::QueryPB(std::move(params), OnPBQueried(this->uid));
 	}
 
 	virtual void Reply()

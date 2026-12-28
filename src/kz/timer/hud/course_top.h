@@ -1,5 +1,6 @@
 #pragma once
 #include "kz/global/api.h"
+#include "kz/global/kz_global.h"
 #include "kz/mappingapi/hud/course_chips.h"
 #include "kz/ui/kz_ui.h"
 #include "kz/ui/player_layout.h"
@@ -94,10 +95,43 @@ private:
 	static void SendQuery(KZPlayer *player, const Query &query, u32 serial);
 
 	void Navigate(const std::string &course, const std::string &mode, u64 offset);
+
 	void QueryCards();
+
+	struct OnWorldRecords : public KZGlobalService::MessageCallback<KZ::api::messages::WorldRecords>
+	{
+		CPlayerUserId userID;
+		u32 serial;
+
+		inline OnWorldRecords(CPlayerUserId userID, u32 serial) : userID(userID), serial(serial) {}
+
+		virtual void OnSuccess(KZ::api::messages::WorldRecords &&) override;
+	};
+
+	struct OnPersonalBest : public KZGlobalService::MessageCallback<KZ::api::messages::PersonalBest>
+	{
+		CPlayerUserId userID;
+		u32 serial;
+
+		inline OnPersonalBest(CPlayerUserId userID, u32 serial) : userID(userID), serial(serial) {}
+
+		virtual void OnSuccess(KZ::api::messages::PersonalBest &&) override;
+	};
+
 	// Fetches another map's course chips and workshop ID from the API.
 	// The course names come from the server's database instead if the API doesn't know the map.
 	void QueryMapInfo();
+
+	struct OnMapInfo : public KZGlobalService::MessageCallback<KZ::api::messages::MapInfo>
+	{
+		CPlayerUserId userID;
+		u32 serial;
+
+		inline OnMapInfo(CPlayerUserId userID, u32 serial) : userID(userID), serial(serial) {}
+
+		virtual void OnSuccess(KZ::api::messages::MapInfo &&) override;
+	};
+
 	// Another map's course names from the server's database or at least the shown course.
 	std::vector<std::string> GetMapCourseNames();
 	bool IsCurrentMap();

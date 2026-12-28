@@ -13,6 +13,7 @@
 #pragma once
 
 #include "kz/timer/kz_timer.h"
+#include "kz/global/kz_global.h"
 #include "kz/global/messages.h"
 #include "utils/uuid.h"
 
@@ -256,9 +257,17 @@ private:
 	void AnnounceLocal();
 	void AnnounceGlobal();
 
-	static void OnGlobalRecordSubmitted(const KZ::api::messages::NewRecordAck &ack, u32 uid);
+	struct OnGlobalRecordSubmitted : public KZGlobalService::MessageCallback<KZ::api::messages::NewRecordAck>
+	{
+		u32 uid;
+
+		OnGlobalRecordSubmitted(u32 uid);
+
+		virtual void OnSuccess(KZ::api::messages::NewRecordAck &&) override;
+	};
 
 	static inline std::vector<RunSubmission *> submissions;
+
 	static inline u32 idCount = 0;
 	// Bumped by OnMapChange().
 	// Compared against each submission's snapshotted mapGeneration to tell whether it predates the current map.
