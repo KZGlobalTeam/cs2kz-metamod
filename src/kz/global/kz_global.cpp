@@ -4,6 +4,7 @@
 #include "kz/mode/kz_mode.h"
 #include "kz/option/kz_option.h"
 #include "kz/timer/kz_timer.h"
+#include "utils/ctimer.h"
 #include "utils/json.h"
 
 #include "kz_global.h"
@@ -432,6 +433,24 @@ void KZGlobalService::OnServerGamePostSimulate()
 		}
 		break;
 
+		case KZGlobalService::State::Reconnecting:
+		{
+			// Timers can only be started on the main thread.
+			if (KZGlobalService::WS::alreadyConnected.exchange(false))
+			{
+				// clang-format off
+				StartTimer([]() -> f64 {
+					if (KZGlobalService::state.load() == KZGlobalService::State::Reconnecting)
+					{
+						KZGlobalService::ReloadConfig();
+					}
+					return 0.0;
+				}, 30.0, true, true);
+				// clang-format on
+			}
+		}
+		break;
+
 		case KZGlobalService::State::HandshakeCompleted:
 		{
 			{
@@ -703,6 +722,14 @@ void KZGlobalService::WS::OnMessage(const ix::WebSocketMessagePtr &message)
 				 "\n----------------------------------------\n",
 				 message->str.c_str());
 
+	// The API closes the connection right after this. A valid `hello_ack` may have arrived before it.
+	if (message->str.find("\"message\":\"already connected\"") != std::string::npos)
+	{
+		KZ_LOG_WARN(LogChannel::Global, "The API still has an older connection from this server. Reconnecting in 30 seconds.\n");
+		KZGlobalService::WS::alreadyConnected.store(true);
+		return;
+	}
+
 	Json payload(message->str);
 
 	if (!payload.IsValid())
@@ -798,6 +825,12 @@ void KZGlobalService::WS::OnCloseMessage(const ix::WebSocketCloseInfo &closeInfo
 			if (closeInfo.reason.find("heartbeat timeout") != -1)
 			{
 				KZGlobalService::WS::socket->enableAutomaticReconnection();
+				KZGlobalService::state.store(KZGlobalService::State::Reconnecting);
+			}
+			else if (KZGlobalService::WS::alreadyConnected.load())
+			{
+				// IXWebSocket would reconnect immediately, so `OnServerGamePostSimulate()` starts a timer instead.
+				KZGlobalService::WS::socket->disableAutomaticReconnection();
 				KZGlobalService::state.store(KZGlobalService::State::Reconnecting);
 			}
 			else

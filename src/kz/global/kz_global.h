@@ -281,6 +281,9 @@ private:
 		// INVARIANT: should be `nullptr` when `state == Uninitialized`, and a valid pointer otherwise
 		static inline std::unique_ptr<ix::WebSocket> socket = nullptr;
 
+		// The API refused this connection because it still has an older one from us.
+		static inline std::atomic<bool> alreadyConnected = false;
+
 		/**
 		 * WebSocket messages we have received but not yet processed.
 		 *
