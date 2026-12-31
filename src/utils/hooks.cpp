@@ -444,6 +444,7 @@ static KHook::Return<void> StartupServerPost(INetworkServerService *pThis, const
 {
 	VPROF_BUDGET(__func__, "CS2KZ");
 	g_KZPlugin.AddonInit();
+	KZAwayService::OnStartupServer();
 	KZ::course::ClearCourses();
 	KZ::mapapi::Init();
 	KZ::replaysystem::Init();

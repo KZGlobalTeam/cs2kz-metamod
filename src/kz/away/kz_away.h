@@ -122,6 +122,7 @@ public:
 	// CS2 would otherwise respawn the persistent pawn.
 	static void OnClientActivePre(CPlayerSlot slot);
 	static void OnClientActivePost(CPlayerSlot slot);
+	static void OnStartupServer();
 	static void OnGameFrame();
 	static void OnServerGamePostSimulate();
 

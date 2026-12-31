@@ -288,6 +288,17 @@ void KZAwayService::OnClientActivePost(CPlayerSlot slot)
 	}
 }
 
+void KZAwayService::OnStartupServer()
+{
+	// The host of a listen server is not reported as disconnected when the server shuts down.
+	// OnGameFrame would take the missing pawn on the next map for one that died and move the host to spectators.
+	// CS2 crashes if that happens on the main menu's map before it has created the pawn.
+	for (KZPlayer *player : g_pKZPlayerManager->GetAllSlots())
+	{
+		player->awayService->observingWithPersistentPawn = false;
+	}
+}
+
 void KZAwayService::OnGameFrame()
 {
 	KZAwayService::KeepSlotFree();
