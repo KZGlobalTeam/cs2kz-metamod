@@ -200,7 +200,7 @@
 		"ru"		"{darkred}Не удалось получить таблицу лидеров маршрута. {grey}(Неверное название маршрута {default}{course_name}{grey})"
 		"sv"		"{darkred}Det gick inte att hämta banans toppinformation. {grey}(Ogiltigt namn av bana {default}{course_name}{grey})"
 		"tr"		"{darkred}Süre bilgisi alınırken hata. {grey}(Bilinmeyen harita ismi {default}{course_name}{grey})"
-		"ua"		"{darkred}Не вдалося отримати інформацію про таблицю лідерів курсу. {grey}(Невірна назва курсу {default}{course_name}{grey})"
+		"ua"		"{darkred}Не вдалося отримати інформацію про таблицю лідерів курсу. {grey}(Некоректна назва курсу {default}{course_name}{grey})"
 		"it"		"{darkred}Impossibile recuperare informazioni sulla classifica. {grey}(Nome della mappa non valido {default}{course_name}{grey})"
 		"es"		"{darkred}Fallo al buscar la información del top del recorrido. {grey}(Nombre de recorrido no válido {default}{course_name}{grey})"
 		"de"		"{darkred}Fehler beim Abrufen der Strecken-Topinformationen. {grey}(Ungültiger Streckenname {default}{course_name}{grey})"
@@ -254,7 +254,7 @@
 		"ru"		"Применение: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nПример: \"kz_ctop map=kz_map c=Main o=10 l=20\". Добавьте 'g' или 's' перед суффиксом 'top', чтобы указать глобальную/серверную таблицу лидеров (например kz_gctop)."
 		"sv"		"Användning: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nTill exempel: \"kz_ctop map=kz_map c=Main o=10 l=20\". Lägg till 'g' eller 's' före 'top' suffixet för att specifikt visa globala/server tider (eg. kz_gctop)."
 		"tr"		"Kullanım: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nÖrnek: \"kz_ctop map=kz_map c=Main o=10 l=20\". Ctop'un başına 'g' veya 's' ekleyerek sunucu ve global olarak belirtebilirsin.(örn. kz_gctop)."
-		"ua"		"Використання: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nНаприклад: \"kz_ctop map=kz_map c=Main o=10 l=20\". Додайте 'g' або 's' напочатку перед суфіксом 'top' щоб отримати лише світову(g)/сервера(s) таблицю лідерів курсу (напр. kz_gctop)."
+		"ua"		"Використання: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nНаприклад: \"kz_ctop map=kz_map c=Main o=10 l=20\". Додайте 'g' або 's' на початку перед суфіксом 'top', щоб отримати лише світову (g) / сервера (s) таблицю лідерів курсу (напр. kz_gctop)."
 		"it"		"Utilizzo: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nEsempio: \"kz_ctop map=kz_map c=Main o=10 l=20\". Aggiungi 'g' o 's' all'inizio prima di 'top' per specificare globale/server (es. kz_gctop)."
 		"es"		"Uso: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nEjemplo: \"kz_ctop map=kz_map c=Main o=10 l=20\". Añada 'g' o 's' al principio antes del sufijo 'top' para especificar solo global/servidor (Por ej. kz_gctop)."
 		"de"		"Verwendung: kz_ctop/kz_coursetop/kz_maptop/ <c/course/map/mode=...>\nBeispiel: \"kz_ctop map=kz_map c=Main o=10 l=20\". Fügen Sie 'g' oder 's' am Anfang vor dem 'top'-Suffix hinzu, um nur global/server anzugeben (z.B. kz_gctop)."
@@ -275,7 +275,7 @@
 	{
 		"en"		"Overall"
 		"chi"		"总体"
-		"ua"		"Загальний"
+		"ua"		"Всі"
 		"nl"		"Algemeen"
 	}
 	"Course Top - Window Pro"
@@ -289,7 +289,7 @@
 	{
 		"en"		"Global"
 		"chi"		"全球"
-		"ua"		"Глобальний"
+		"ua"		"Світ"
 		"nl"		"Globaal"
 	}
 	"Course Top - Window Server"
@@ -303,7 +303,7 @@
 	{
 		"en"		"Rank"
 		"chi"		"排名"
-		"ua"		"Позиція"
+		"ua"		"Місце"
 		"nl"		"Rang"
 	}
 	"Course Top - Window Player"
@@ -324,7 +324,7 @@
 	{
 		"en"		"Overall Pts"
 		"chi"		"总体积分"
-		"ua"		"Загальні очки"
+		"ua"		"Заг. очки"
 		"nl"		"Algemene ptn."
 	}
 	"Course Top - Window Pro Points"

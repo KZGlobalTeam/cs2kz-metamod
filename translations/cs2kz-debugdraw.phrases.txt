@@ -3,19 +3,23 @@
 	"Trigger Info - Not Found"
 	{
 		"en"		"{darkred}No trigger found where you are aiming."
+		"ua"		"{darkred}Не знайдено тригера там, куди ви цілитесь."
 	}
 	"Trigger Info - Printed"
 	{
 		"#format"	"classname:s,index:i"
 		"en"		"{grey}Info for {default}{classname} #{index}{grey} printed to console."
+		"ua"		"{grey}Інформацію для {default}{classname} #{index}{grey} виведено в консоль."
 	}
 	"Trigger Info - Printed Multiple"
 	{
 		"#format"	"count:i"
 		"en"		"{grey}Info for {default}{count}{grey} triggers printed to console."
+		"ua"		"{grey}Інформацію про {default}{count}{grey} тригерів виведено в консоль."
 	}
 	"Trigger Info - Hidden"
 	{
 		"en"		"{grey}Trigger info hidden."
+		"ua"		"{grey}Інформація про тригери прихована."
 	}
 }

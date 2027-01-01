@@ -19,7 +19,7 @@
 		"chi"		"{darkred}无效的 FOV \"{fov}\" (允许范围 {min} - {max})."
 		"zho"		"{darkred}無效的 FOV \"{fov}\"（允許範圍：{min} - {max}）。"
 		"ru"		"{darkred}Неверный FOV \"{fov}\" (допустимо {min} - {max})."
-		"ua"		"{darkred}Невірний FOV \"{fov}\" (дозволено {min} - {max})."
+		"ua"		"{darkred}Некоректний FOV \"{fov}\" (дозволено {min} - {max})."
 		"es"		"{darkred}Campo de visión inválido \"{fov}\" (rango {min} - {max})."
 		"ko"		"{darkred}유효하지 않은 FOV \"{fov}\" (허용 범위: {min} - {max})."
 		"nl"		"{darkred}Ongeldige FOV \"{fov}\" (toegestaan {min} - {max})."

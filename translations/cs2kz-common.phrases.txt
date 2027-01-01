@@ -120,7 +120,7 @@
 	{
 		"en"		"{grey}Welcome back! Your player and run were kept while you were away. Your timer is paused, {default}!pause {grey}to resume."
 		"chi"		"{grey}欢迎回来！你暂离期间，角色和跑图进度已保留。计时器已暂停，输入 {default}!pause {grey}继续."
-		"ua"		"{grey}З поверненням! Ваш персонаж та проходження були збережені, поки вас не було. Ваш таймер на паузі, {default}!pause {grey}, щоб відновити."
+		"ua"		"{grey}З поверненням! Ваш персонаж та проходження збережено. Таймер на паузі — введіть {default}!pause{grey}, щоб відновити."
 		"nl"		"{grey}Welkom terug! Je speler en run zijn bewaard terwijl je weg was. Je timer is gepauzeerd, typ {default}!pause {grey}om te hervatten."
 	}
 	"Command Cooldown (Time Remaining)"
@@ -129,7 +129,7 @@
 		"en"		"{grey}Please wait {default}{time}{grey} seconds before using another command."
 		"chi"		"{grey}请稍等 {default}{time}{grey} 秒后再使用另一个指令."
 		"zho"		"{grey}請等待 {default}{time}{grey} 秒後再使用其他指令。"
-		"ua"		"{grey}Будь ласка, зачекайте {default}{time}{grey} секунд перед викорстанням наступної команди."
+		"ua"		"{grey}Будь ласка, зачекайте {default}{time}{grey} секунд перед використанням наступної команди."
 		"ru"		"{grey}Пожалуйста, подождите {default}{time}{grey} секунд перед использованием другой команды."
 		"nl"		"{grey}Wacht {default}{time}{grey} seconden voordat je een ander commando gebruikt."
 	}

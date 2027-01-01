@@ -127,7 +127,7 @@
 		"chi"		"{grey}区域秒表: 落地时停止已{darkred}禁用{grey}."
 		"zho"		"{grey}區域計時器: 落地時停止已{darkred}停用{grey}."
 		"ru"		"{grey}Zone Stopwatch: Стоп при приземлении {darkred}выключен{grey}."
-		"ua"		"{grey}Zone Stopwatch: Зупинка при приземленні {darkred}вимкнена{grey}"
+		"ua"		"{grey}Zone Stopwatch: Зупинка при приземленні {darkred}вимкнена{grey}."
 		"ko"		"{grey}존 스톱워치: 착지 시 정지가 {darkred}비활성화{grey}되었습니다."
 		"nl"		"{grey}Zone Stopwatch: Stoppen bij landen {darkred}uitgeschakeld{grey}."
 	}

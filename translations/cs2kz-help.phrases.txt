@@ -6,7 +6,7 @@
 		"en"		"Command Help"
 		"chi"		"指令帮助"
 		"zho"		"指令說明"
-		"ua" 		"Довідка щодо команд"
+		"ua"		"Довідка щодо команд"
 		"nl"		"Commandohulp"
 	}
 	"Help - Hint"
@@ -55,7 +55,7 @@
 		"en"		"Measurement"
 		"chi"		"测量"
 		"zho"		"測量"
-		"ua"		"Вимірювання дистанції"
+		"ua"		"Вимірювання"
 		"nl"		"Meten"
 	}
 	"Help - Category - ModeStyle"
@@ -95,7 +95,7 @@
 		"en"		"Saved locations"
 		"chi"		"已保存的位置"
 		"zho"		"已儲存的位置"
-		"ua"		"Меню збережених позицій (Saveloc)"
+		"ua"		"Збережені позиції"
 		"nl"		"Opgeslagen locaties"
 	}
 	"Help - Category - Spec"

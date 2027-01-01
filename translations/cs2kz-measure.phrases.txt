@@ -8,7 +8,7 @@
 		"pl"		"{darkred}Nie celujesz w żaden solidny obiekt!"
 		"ru"		"{darkred}Вы не целитесь на что-то твердое!"
 		"sv"		"{darkred}Du siktar inte på något fast!"
-		"ua"		"{darkred}Ви не націлюєтеся на щось тверде!"
+		"ua"		"{darkred}Ви не цілитеся у тверду поверхню!"
 		"de"		"{darkred}Du zielst auf nichts Festes!"
 		"es"		"{darkred}¡No estas apuntando a nada solido!"
 		"ko"		"{darkred}고체(솔리드) 대상을 조준하고 있지 않습니다!"
