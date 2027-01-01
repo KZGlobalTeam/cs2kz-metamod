@@ -664,13 +664,6 @@ void KZGlobalService::OnClientDisconnect()
 		return;
 	}
 
-	// The API replaces the stored preferences with whatever this message carries and will not take one without them.
-	// Before the join ack arrives there is nothing safe to send and the next join covers the API's session bookkeeping.
-	if (!this->player->optionService->CanSaveGlobalPrefs())
-	{
-		return;
-	}
-
 	u64 steamID = this->player->GetSteamId64();
 	std::string stringifiedSteamID = std::to_string(steamID);
 
@@ -678,12 +671,17 @@ void KZGlobalService::OnClientDisconnect()
 	message.id = stringifiedSteamID;
 	message.name = this->player->GetOriginalName();
 
-	std::string getPrefsError;
-	std::string getPrefsResult;
-	this->player->optionService->GetPreferencesAsJSON(&getPrefsError, &getPrefsResult);
-	if (getPrefsError.empty())
+	// The API counts the player until this message arrives, so it has to go out even before the join ack.
+	// It replaces the stored preferences with the ones in here and keeps them if there are none.
+	if (this->player->optionService->CanSaveGlobalPrefs())
 	{
-		message.preferences = Json(getPrefsResult.c_str());
+		std::string getPrefsError;
+		std::string getPrefsResult;
+		this->player->optionService->GetPreferencesAsJSON(&getPrefsError, &getPrefsResult);
+		if (getPrefsError.empty())
+		{
+			message.preferences = Json(getPrefsResult.c_str());
+		}
 	}
 
 	KZGlobalService::WS::SendMessage(message);
@@ -941,7 +939,8 @@ void KZGlobalService::WS::InitiateHandshake()
 
 	for (Player *player : g_pPlayerManager->GetAllSlots())
 	{
-		if (player->IsAuthenticated())
+		// Away players already left the API and join it again once they are back.
+		if (player->IsAuthenticated() && !player->IsAway())
 		{
 			hello.AddPlayer(player->GetSteamId64(), player->GetOriginalName());
 		}
