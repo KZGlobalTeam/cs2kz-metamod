@@ -11,7 +11,7 @@ Automated translation linter reports for cs2kz-metamod.
 | **Total Languages** | 15 |
 | **Total Phrases** | 1276 |
 | **Phrases Missing Translations** | 1058 |
-| **Total Missing Entries** | 8357 |
+| **Total Missing Entries** | 8350 |
 | **Menu Files** | 11 |
 
 ## Language Coverage (Phrases)
@@ -30,7 +30,7 @@ Automated translation linter reports for cs2kz-metamod.
   ru (russian)         [███████████████░░░░░]  78.1% (996/1276)
   sv (swedish)         [██████░░░░░░░░░░░░░░]  30.8% (393/1276)
   tr (turkish)         [████░░░░░░░░░░░░░░░░]  20.7% (264/1276)
-  ua (ukrainian)       [███████████████████░]  99.5% (1269/1276)
+  ua (ukrainian)       [████████████████████] 100.0% (1276/1276)
   zho (tchinese)       [████████████████░░░░]  83.8% (1069/1276)
 ```
 
@@ -81,9 +81,9 @@ Automated translation linter reports for cs2kz-metamod.
 
 ## Last Updated
 
-- **Commit:** [`b26cefe5`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/b26cefe59d0b42ab6f27e8f139e9d219afd85a1f)
-- **Time:** 2026-12-28 19:33:41 UTC
-- **Message:** Fix chinese translations in course info (#700)
+- **Commit:** [`22f3bae5`](https://github.com/KZGlobalTeam/cs2kz-metamod/commit/22f3bae5e0d84ad6a7368519bdbcf3ea46eaf694)
+- **Time:** 2027-01-01 17:41:16 UTC
+- **Message:** Ukrainian translations (#702)
 
 ---
 
